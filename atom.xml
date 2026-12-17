@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>和ミカの秘密学習小屋</title>
+  
+  <subtitle>不能告诉别人哦？</subtitle>
+  <link href="https://www.swissroll.homes/atom.xml" rel="self"/>
+  
+  <link href="https://www.swissroll.homes/"/>
+  <updated>2025-10-27T16:03:04.571Z</updated>
+  <id>https://www.swissroll.homes/</id>
+  
+  <author>
+    <name>ylnxwlp</name>
+    
+  </author>
+  
+  <generator uri="https://hexo.io/">Hexo</generator>
+  
+  <entry>
+    <title>Elasticsearch八股文汇总</title>
+    <link href="https://www.swissroll.homes/2025/10/27/Elasticsearch-%E5%85%AB%E8%82%A1%E6%96%87%E6%B1%87%E6%80%BB/"/>
+    <id>https://www.swissroll.homes/2025/10/27/Elasticsearch-%E5%85%AB%E8%82%A1%E6%96%87%E6%B1%87%E6%80%BB/</id>
+    <published>2025-10-28T03:28:27.000Z</published>
+    <updated>2025-10-27T16:03:04.571Z</updated>
+    
+    
+    <summary type="html">总结面试常见ES题目，不用再到处寻觅了！</summary>
+    
+    
+    
+    <category term="Elasticsearch" scheme="https://www.swissroll.homes/categories/Elasticsearch/"/>
+    
+    
+    <category term="底层原理" scheme="https://www.swissroll.homes/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>Elasticsearch和kibana的docker单实例部署</title>
+    <link href="https://www.swissroll.homes/2025/10/07/Elasticsearch%E5%88%9D%E5%85%A5%E9%97%A8%E2%80%94%E2%80%94es%E5%92%8Ckibana%E7%9A%84%E9%83%A8%E7%BD%B2/"/>
+    <id>https://www.swissroll.homes/2025/10/07/Elasticsearch%E5%88%9D%E5%85%A5%E9%97%A8%E2%80%94%E2%80%94es%E5%92%8Ckibana%E7%9A%84%E9%83%A8%E7%BD%B2/</id>
+    <published>2025-10-07T21:43:28.000Z</published>
+    <updated>2025-10-26T08:17:36.974Z</updated>
+    
+    
+    <summary type="html">详细讲清Elasticsearch和kibana的docker单实例部署方法，直接cv解放大脑</summary>
+    
+    
+    
+    <category term="Elasticsearch" scheme="https://www.swissroll.homes/categories/Elasticsearch/"/>
+    
+    
+    <category term="部署方法" scheme="https://www.swissroll.homes/tags/%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>手写Spring框架day5</title>
+    <link href="https://www.swissroll.homes/2025/10/05/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day5/"/>
+    <id>https://www.swissroll.homes/2025/10/05/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day5/</id>
+    <published>2025-10-06T02:51:18.000Z</published>
+    <updated>2025-10-06T14:22:16.696Z</updated>
+    
+    
+    <summary type="html">深入浅出春天的原理，扒光Spring的底裤</summary>
+    
+    
+    
+    <category term="Spring" scheme="https://www.swissroll.homes/categories/Spring/"/>
+    
+    
+    <category term="底层原理" scheme="https://www.swissroll.homes/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>FactoryBean？BeanFactory？Spring中的那些有意思的内容</title>
+    <link href="https://www.swissroll.homes/2025/10/04/FactoryBean%EF%BC%9FBeanFactory%EF%BC%9FSpring%E4%B8%AD%E7%9A%84%E9%82%A3%E4%BA%9B%E6%9C%89%E6%84%8F%E6%80%9D%E7%9A%84%E5%86%85%E5%AE%B9/"/>
+    <id>https://www.swissroll.homes/2025/10/04/FactoryBean%EF%BC%9FBeanFactory%EF%BC%9FSpring%E4%B8%AD%E7%9A%84%E9%82%A3%E4%BA%9B%E6%9C%89%E6%84%8F%E6%80%9D%E7%9A%84%E5%86%85%E5%AE%B9/</id>
+    <published>2025-10-05T02:19:59.000Z</published>
+    <updated>2025-10-26T08:16:30.727Z</updated>
+    
+    
+    <summary type="html">一文学会Spring里面有意思的内容，再也不怕面试官对Spring掏心掏肺了</summary>
+    
+    
+    
+    <category term="Spring" scheme="https://www.swissroll.homes/categories/Spring/"/>
+    
+    
+    <category term="底层原理" scheme="https://www.swissroll.homes/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>手写Spring框架day4</title>
+    <link href="https://www.swissroll.homes/2025/10/04/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day4/"/>
+    <id>https://www.swissroll.homes/2025/10/04/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day4/</id>
+    <published>2025-10-05T00:45:13.000Z</published>
+    <updated>2026-12-17T06:30:49.310Z</updated>
+    
+    
+    <summary type="html">深入浅出春天的原理，扒光Spring的底裤</summary>
+    
+    
+    
+    <category term="Spring" scheme="https://www.swissroll.homes/categories/Spring/"/>
+    
+    
+    <category term="底层原理" scheme="https://www.swissroll.homes/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>循环依赖——为什么是三级缓存？</title>
+    <link href="https://www.swissroll.homes/2025/10/04/%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96%E2%80%94%E2%80%94%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E4%B8%89%E7%BA%A7%E7%BC%93%E5%AD%98%EF%BC%9F/"/>
+    <id>https://www.swissroll.homes/2025/10/04/%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96%E2%80%94%E2%80%94%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E4%B8%89%E7%BA%A7%E7%BC%93%E5%AD%98%EF%BC%9F/</id>
+    <published>2025-10-04T05:17:26.000Z</published>
+    <updated>2025-10-04T07:20:04.774Z</updated>
+    
+    
+    <summary type="html">绝对详细通俗理解循环依赖问题的本质和解决核心</summary>
+    
+    
+    
+    <category term="Spring" scheme="https://www.swissroll.homes/categories/Spring/"/>
+    
+    
+    <category term="底层原理" scheme="https://www.swissroll.homes/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>手写Spring框架Day3</title>
+    <link href="https://www.swissroll.homes/2025/10/03/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day3/"/>
+    <id>https://www.swissroll.homes/2025/10/03/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day3/</id>
+    <published>2025-10-03T16:44:57.000Z</published>
+    <updated>2026-12-17T06:30:49.296Z</updated>
+    
+    
+    <summary type="html">深入浅出春天的原理，扒光Spring的底裤</summary>
+    
+    
+    
+    <category term="Spring" scheme="https://www.swissroll.homes/categories/Spring/"/>
+    
+    
+    <category term="底层原理" scheme="https://www.swissroll.homes/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>手写Spring框架Day2</title>
+    <link href="https://www.swissroll.homes/2025/10/02/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6Day2/"/>
+    <id>https://www.swissroll.homes/2025/10/02/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6Day2/</id>
+    <published>2025-10-02T15:56:20.000Z</published>
+    <updated>2025-10-02T17:13:19.747Z</updated>
+    
+    
+    <summary type="html">深入浅出春天的原理，扒光Spring的底裤</summary>
+    
+    
+    
+    <category term="Spring" scheme="https://www.swissroll.homes/categories/Spring/"/>
+    
+    
+    <category term="底层原理" scheme="https://www.swissroll.homes/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>手写Spring框架Day1</title>
+    <link href="https://www.swissroll.homes/2025/10/01/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day1/"/>
+    <id>https://www.swissroll.homes/2025/10/01/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day1/</id>
+    <published>2025-10-01T21:24:20.000Z</published>
+    <updated>2025-10-02T07:00:17.383Z</updated>
+    
+    
+    <summary type="html">深入浅出春天的原理，扒光Spring的底裤</summary>
+    
+    
+    
+    <category term="Spring" scheme="https://www.swissroll.homes/categories/Spring/"/>
+    
+    
+    <category term="底层原理" scheme="https://www.swissroll.homes/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/"/>
+    
+  </entry>
+  
+  <entry>
+    <title>SQL窗口函数的使用</title>
+    <link href="https://www.swissroll.homes/2025/06/17/SQL%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0/"/>
+    <id>https://www.swissroll.homes/2025/06/17/SQL%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0/</id>
+    <published>2025-06-18T00:00:00.000Z</published>
+    <updated>2025-10-06T03:40:49.922Z</updated>
+    
+    
+    <summary type="html">SQL高级编写——窗口函数的理解和使用</summary>
+    
+    
+    
+    <category term="关系型数据库" scheme="https://www.swissroll.homes/categories/%E5%85%B3%E7%B3%BB%E5%9E%8B%E6%95%B0%E6%8D%AE%E5%BA%93/"/>
+    
+    
+    <category term="SQL编写" scheme="https://www.swissroll.homes/tags/SQL%E7%BC%96%E5%86%99/"/>
+    
+  </entry>
+  
+</feed>

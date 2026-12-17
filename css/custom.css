@@ -1,0 +1,515 @@
+/* ============================================================================
+ * Starlight Sakura Study — Immersive Theme Polish for Hexo Redefine v2.9.0
+ * ============================================================================ */
+
+/* 1. Cohesive Light / Dark Surface & Accent Palette */
+html.light {
+  --primary-color: #db5a94;
+  --selection-color: rgba(219, 90, 148, 0.28);
+  --background-color: #fcfbfe;
+  --background-color-transparent: rgba(252, 251, 254, 0.66);
+  --background-color-transparent-80: rgba(255, 252, 255, 0.78);
+  --background-color-transparent-40: rgba(255, 252, 255, 0.5);
+  --background-color-transparent-15: rgba(255, 252, 255, 0.25);
+  --second-background-color: #f6f2f9;
+  --third-background-color: #efe9f4;
+  --third-background-color-transparent: rgba(246, 242, 249, 0.72);
+  --default-text-color: #363842;
+  --first-text-color: #1f2029;
+  --second-text-color: #2c2e38;
+  --third-text-color: #6b6e7f;
+  --border-color: rgba(168, 120, 160, 0.16);
+  --glass-highlight: rgba(255, 255, 255, 0.72);
+  --glass-shadow: 0 10px 32px rgba(45, 28, 56, 0.08), 0 1px 2px rgba(45, 28, 56, 0.05);
+  --glass-shadow-hover: 0 18px 42px rgba(219, 90, 148, 0.14), 0 2px 8px rgba(45, 28, 56, 0.07);
+  --accent-tint: rgba(219, 90, 148, 0.08);
+  --accent-border: rgba(219, 90, 148, 0.34);
+  --inline-code-bg: rgba(219, 90, 148, 0.09);
+  --inline-code-color: #be3b77;
+}
+
+html.dark {
+  --primary-color: #f472b6;
+  --selection-color: rgba(244, 114, 182, 0.34);
+  --background-color: #15161f;
+  --background-color-transparent: rgba(21, 22, 31, 0.56);
+  --background-color-transparent-80: rgba(23, 24, 34, 0.72);
+  --background-color-transparent-40: rgba(23, 24, 34, 0.48);
+  --background-color-transparent-15: rgba(23, 24, 34, 0.24);
+  --second-background-color: #1c1d29;
+  --third-background-color: #252737;
+  --third-background-color-transparent: rgba(34, 36, 52, 0.68);
+  --default-text-color: #d6d7e4;
+  --first-text-color: #f5f3ff;
+  --second-text-color: #ebe9f6;
+  --third-text-color: #989ab0;
+  --border-color: rgba(244, 114, 182, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 12px 36px rgba(5, 6, 12, 0.36), 0 1px 0 rgba(255, 255, 255, 0.05) inset;
+  --glass-shadow-hover: 0 20px 46px rgba(5, 6, 12, 0.5), 0 0 24px rgba(244, 114, 182, 0.12);
+  --accent-tint: rgba(244, 114, 182, 0.09);
+  --accent-border: rgba(244, 114, 182, 0.36);
+  --inline-code-bg: rgba(244, 114, 182, 0.13);
+  --inline-code-color: #f9a8d4;
+}
+
+/* 2. Typography Stack & Sleek Scrollbars */
+html {
+  scroll-behavior: smooth;
+}
+
+html body {
+  font-family: "Geist Variable", "LXGW WenKai Screen", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+html body code,
+html body pre,
+html body kbd,
+html body .highlight,
+html body .highlight pre,
+html body .highlight code {
+  font-family: "GeistMono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+html body .navbar-container .logo-title,
+html body .navbar-container .logo-title h1,
+html body .home-sidebar-container .site-name {
+  font-family: "LXGW WenKai Screen", "Chillax-Variable", sans-serif;
+  letter-spacing: 0.02em;
+}
+
+html::-webkit-scrollbar,
+html body::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+html::-webkit-scrollbar-track,
+html body::-webkit-scrollbar-track {
+  background: transparent;
+  border: none;
+}
+
+html::-webkit-scrollbar-thumb,
+html body::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.35);
+  border: none;
+  border-radius: 999px;
+}
+
+html::-webkit-scrollbar-thumb:hover,
+html body::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+html body ::selection {
+  background: var(--selection-color);
+  color: inherit;
+}
+
+/* 3. Reading Progress Bar & Swup Progress Bar */
+html body .progress-bar-container .scroll-progress-bar {
+  height: 2.5px;
+  background: linear-gradient(90deg, #f472b6 0%, #a78bfa 55%, #60a5fa 100%);
+  box-shadow: 0 0 10px rgba(244, 114, 182, 0.45);
+}
+
+html body .swup-progress-bar {
+  background: linear-gradient(90deg, #f472b6 0%, #a78bfa 55%, #60a5fa 100%);
+}
+
+/* 4. Frosted Crystal Navbar */
+html body header.navbar-container {
+  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  backdrop-filter: blur(20px) saturate(165%);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 24px rgba(15, 16, 26, 0.06);
+}
+
+html.light body header.navbar-container {
+  background: linear-gradient(
+    120deg,
+    rgba(255, 246, 251, 0.82) 0%,
+    rgba(243, 245, 255, 0.82) 100%
+  );
+  border-bottom: 1px solid rgba(168, 120, 160, 0.18);
+  box-shadow: 0 4px 20px rgba(45, 28, 56, 0.06);
+}
+
+html.dark body header.navbar-container {
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.28);
+}
+
+html body header.navbar-container .logo-image img {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+}
+
+html.light body header.navbar-container .logo-image img {
+  filter: invert(0.82) opacity(0.88);
+}
+
+html body header.navbar-container .logo-image:hover img {
+  transform: scale(1.08) rotate(-4deg);
+  filter: drop-shadow(0 0 8px rgba(244, 114, 182, 0.45));
+}
+
+html.light body header.navbar-container .logo-image:hover img {
+  transform: scale(1.08) rotate(-4deg);
+  filter: invert(0.82) opacity(0.95) drop-shadow(0 0 6px rgba(219, 90, 148, 0.4));
+}
+
+html body header.navbar-container .navbar-list .navbar-item .sub-menu {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+html body header.navbar-container .navbar-list .navbar-item:hover .sub-menu {
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  backdrop-filter: blur(18px) saturate(160%);
+  background-color: var(--background-color-transparent-80);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--glass-shadow);
+}
+
+/* 5. Immersive Hero Banner */
+html body .home-banner-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(16, 15, 28, 0.14) 0%, rgba(16, 15, 28, 0.42) 100%),
+    linear-gradient(to bottom, rgba(16, 15, 28, 0.24) 0%, rgba(16, 15, 28, 0.06) 45%, rgba(16, 15, 28, 0.42) 100%);
+}
+
+html.light body .home-banner-background::after {
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(30, 20, 44, 0.24) 0%, rgba(28, 22, 40, 0.38) 100%),
+    linear-gradient(to bottom, rgba(28, 22, 40, 0.16) 0%, rgba(28, 22, 40, 0.12) 52%, rgba(252, 251, 254, 0.32) 100%);
+}
+
+html body .home-banner-container {
+  overflow: hidden;
+}
+
+html body .home-banner-container .ambient-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+html body .home-banner-container .content {
+  position: relative;
+  z-index: 2;
+}
+
+html body .home-banner-container .content .description {
+  font-family: "LXGW WenKai Screen", "Chillax-Variable", sans-serif;
+  letter-spacing: 0.06em;
+  padding: 0 1.25rem;
+  box-sizing: border-box;
+  text-shadow:
+    0 2px 18px rgba(15, 12, 28, 0.52),
+    0 0 36px rgba(244, 114, 182, 0.22);
+}
+
+html body .home-banner-container .content .description p {
+  margin-top: 0.85rem;
+  font-family: "LXGW WenKai Screen", "Geist Variable", sans-serif;
+  letter-spacing: 0.05em;
+  text-shadow:
+    0 2px 14px rgba(15, 12, 28, 0.68),
+    0 0 24px rgba(24, 16, 40, 0.48);
+}
+
+@media (max-width: 768px) {
+  html body .home-banner-container .content .description {
+    font-size: 2.45rem;
+    line-height: 1.35;
+  }
+
+  html body .home-banner-container .content .description p i {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  html body .home-banner-container .content .description {
+    font-size: 1.95rem;
+    letter-spacing: 0.04em;
+  }
+
+  html body .home-banner-container .content .description p i {
+    font-size: 1rem;
+  }
+}
+
+/* Subtle breathing cue on hero scroll button & social capsule */
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+html body .home-banner-container .fa-arrow-down {
+  animation: gentle-float 2.8s ease-in-out infinite;
+}
+
+html body .home-banner-container .social-contacts {
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  box-shadow: 0 8px 24px rgba(12, 10, 24, 0.22);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+html body .home-banner-container .social-contacts:hover {
+  border-color: var(--accent-border);
+  box-shadow: 0 10px 28px rgba(244, 114, 182, 0.22);
+}
+
+html body .home-banner-container .social-contact-item a {
+  transition: color 0.22s ease, transform 0.22s ease;
+  display: inline-flex;
+  align-items: center;
+}
+
+html body .home-banner-container .social-contact-item a:hover {
+  color: var(--primary-color);
+  transform: translateY(-2px);
+}
+
+/* 6. Liquid Frosted-Glass Cards & Sidebar Elevation */
+html body .home-content-container .home-article-list .home-article-item,
+html body .home-sidebar-container .sidebar-content,
+html body .home-sidebar-container .sidebar-links,
+html body footer.footer {
+  -webkit-backdrop-filter: blur(18px) saturate(155%);
+  backdrop-filter: blur(18px) saturate(155%);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--glass-shadow);
+}
+
+html body .home-content-container .home-article-list .home-article-item {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.32s ease,
+              border-color 0.32s ease;
+}
+
+html body .home-content-container .home-article-list .home-article-item:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-border);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+html body .home-content-container .home-article-list .home-article-item .home-article-title a {
+  transition: color 0.22s ease;
+}
+
+html body .home-content-container .home-article-list .home-article-item:hover .home-article-title a {
+  color: var(--primary-color);
+}
+
+html body .home-sidebar-container .sidebar-content .avatar img {
+  border-radius: 50%;
+  border: 2px solid var(--accent-border);
+  padding: 2px;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+
+html body .home-sidebar-container .sidebar-content .avatar img:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 22px rgba(244, 114, 182, 0.34);
+}
+
+html body .home-sidebar-container .sidebar-links .links {
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+html body .home-sidebar-container .sidebar-links .links:hover {
+  transform: translateX(3px);
+}
+
+/* 7. Editorial Article Reading Immersion */
+html body .post-page-container .article-content-container {
+  border: 1px solid var(--border-color);
+  box-shadow: var(--glass-shadow);
+}
+
+html body .article-content.markdown-body {
+  letter-spacing: 0.02em;
+}
+
+html body .article-content.markdown-body p:not(.not-markdown) {
+  line-height: 1.82;
+  margin-bottom: 1.2rem;
+}
+
+html body .article-content.markdown-body ul:not(.not-markdown) > li,
+html body .article-content.markdown-body ol:not(.not-markdown) > li {
+  line-height: 1.85;
+  margin-bottom: 0.35rem;
+}
+
+html body .article-content.markdown-body h2:not(.not-markdown) {
+  font-size: 1.68rem;
+  line-height: 1.35;
+  padding: 0.2rem 0 0.55rem 0.85rem;
+  border-bottom: 1px solid var(--border-color);
+  position: relative;
+}
+
+html body .article-content.markdown-body h2:not(.not-markdown)::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.28rem;
+  bottom: 0.65rem;
+  width: 4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f472b6 0%, #818cf8 100%);
+}
+
+html body .article-content.markdown-body h3:not(.not-markdown) {
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+html body .article-content.markdown-body blockquote:not(.not-markdown) {
+  border-left: 4px solid var(--primary-color);
+  background: linear-gradient(90deg, var(--accent-tint) 0%, var(--third-background-color) 100%);
+  padding: 0.75rem 1.15rem;
+  border-radius: 0 12px 12px 0;
+  margin: 1.4rem 0;
+}
+
+html body .article-content.markdown-body blockquote:not(.not-markdown) p:last-child {
+  margin-bottom: 0;
+}
+
+html body .article-content.markdown-body :not(pre) > code {
+  background: var(--inline-code-bg);
+  color: var(--inline-code-color);
+  padding: 0.14em 0.45em;
+  border-radius: 6px;
+  font-size: 0.88em;
+  border: 1px solid var(--border-color);
+}
+
+html body .article-content.markdown-body a:not(.not-markdown) {
+  color: var(--primary-color);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--accent-border);
+  padding-bottom: 1px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+html body .article-content.markdown-body a:not(.not-markdown):hover {
+  text-decoration: none !important;
+  border-bottom-style: solid;
+  border-bottom-color: var(--primary-color);
+  background-color: var(--accent-tint);
+  border-radius: 3px;
+}
+
+html body .article-content.markdown-body img:not(.not-markdown) {
+  box-shadow: 0 8px 26px rgba(15, 16, 28, 0.12);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+html.dark body .article-content.markdown-body img:not(.not-markdown) {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+}
+
+html body .article-content.markdown-body img:not(.not-markdown):hover {
+  transform: translateY(-2px);
+}
+
+html body .article-content.markdown-body table {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+
+html body .article-content.markdown-body table tr:hover td {
+  background-color: var(--accent-tint);
+}
+
+/* Code blocks polish (single crisp outer frame + subtle horizontal scrollbar) */
+html body .code-container {
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 8px 24px rgba(10, 12, 22, 0.16);
+  overflow: hidden;
+}
+
+html body .code-container figure.highlight {
+  border: none;
+  box-shadow: none;
+  margin: 0;
+  border-radius: 0;
+}
+
+html body .code-container figure.highlight::-webkit-scrollbar {
+  height: 6px;
+}
+
+html body .code-container figure.highlight::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html body .code-container figure.highlight::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.35);
+  border-radius: 999px;
+}
+
+html body .code-container figure.highlight::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+/* 8. TOC, Footer Spacing & Floating Side Tools Polish */
+html body .post-page-container .toc-content-container {
+  background: transparent;
+}
+
+html body .post-toc-wrap .post-toc .nav-item a:hover .nav-text,
+html body .post-toc-wrap .post-toc .nav-item a:hover .nav-number {
+  color: var(--primary-color);
+}
+
+html body .right-bottom-tools {
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid var(--border-color);
+}
+
+/* Prevent floating side-tools from overlapping right-aligned footer counters on desktop */
+@media (min-width: 1024px) {
+  html body footer.footer .info-container > div[class*="right-"] {
+    right: 84px;
+  }
+}
+
+/* 9. Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  html body .home-banner-container .fa-arrow-down {
+    animation: none;
+  }
+
+  html body .home-content-container .home-article-list .home-article-item:hover {
+    transform: none;
+  }
+}
