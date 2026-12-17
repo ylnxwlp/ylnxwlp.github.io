@@ -162,7 +162,7 @@
     <link href="https://www.swissroll.homes/2025/10/04/%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96%E2%80%94%E2%80%94%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E4%B8%89%E7%BA%A7%E7%BC%93%E5%AD%98%EF%BC%9F/"/>
     <id>https://www.swissroll.homes/2025/10/04/%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96%E2%80%94%E2%80%94%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E4%B8%89%E7%BA%A7%E7%BC%93%E5%AD%98%EF%BC%9F/</id>
     <published>2025-10-04T05:17:26.000Z</published>
-    <updated>2026-12-17T07:07:16.820Z</updated>
+    <updated>2026-12-17T07:30:03.463Z</updated>
     
     
     <summary type="html">从零推演 Spring 三级缓存设计动机，剖析早期对象暴露、AOP 提前代理、@Async 冲突原因以及 @Lazy 解决构造器与多例循环依赖的原理。</summary>

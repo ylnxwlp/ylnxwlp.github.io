@@ -7,25 +7,26 @@ html.light {
   --primary-color: #db5a94;
   --selection-color: rgba(219, 90, 148, 0.28);
   --background-color: #fcfbfe;
-  --background-color-transparent: rgba(252, 251, 254, 0.66);
-  --background-color-transparent-80: rgba(255, 252, 255, 0.78);
-  --background-color-transparent-40: rgba(255, 252, 255, 0.5);
-  --background-color-transparent-15: rgba(255, 252, 255, 0.25);
+  --background-color-transparent: rgba(252, 251, 254, 0.68);
+  --background-color-transparent-80: rgba(255, 253, 255, 0.82);
+  --background-color-transparent-40: rgba(255, 253, 255, 0.56);
+  --background-color-transparent-15: rgba(255, 253, 255, 0.28);
   --second-background-color: #f6f2f9;
   --third-background-color: #efe9f4;
-  --third-background-color-transparent: rgba(246, 242, 249, 0.72);
+  --third-background-color-transparent: rgba(246, 242, 249, 0.76);
   --default-text-color: #363842;
   --first-text-color: #1f2029;
   --second-text-color: #2c2e38;
   --third-text-color: #6b6e7f;
   --border-color: rgba(168, 120, 160, 0.16);
-  --glass-highlight: rgba(255, 255, 255, 0.72);
-  --glass-shadow: 0 10px 32px rgba(45, 28, 56, 0.08), 0 1px 2px rgba(45, 28, 56, 0.05);
-  --glass-shadow-hover: 0 18px 42px rgba(219, 90, 148, 0.14), 0 2px 8px rgba(45, 28, 56, 0.07);
+  --glass-highlight: rgba(255, 255, 255, 0.78);
+  --glass-shadow: 0 10px 32px rgba(45, 28, 56, 0.07), 0 1px 2px rgba(45, 28, 56, 0.04);
+  --glass-shadow-hover: 0 18px 42px rgba(219, 90, 148, 0.14), 0 2px 8px rgba(45, 28, 56, 0.06);
   --accent-tint: rgba(219, 90, 148, 0.08);
   --accent-border: rgba(219, 90, 148, 0.34);
   --inline-code-bg: rgba(219, 90, 148, 0.09);
   --inline-code-color: #be3b77;
+  --spotlight-color: rgba(219, 90, 148, 0.12);
 }
 
 html.dark {
@@ -51,9 +52,25 @@ html.dark {
   --accent-border: rgba(244, 114, 182, 0.36);
   --inline-code-bg: rgba(244, 114, 182, 0.13);
   --inline-code-color: #f9a8d4;
+  --spotlight-color: rgba(244, 114, 182, 0.14);
 }
 
-/* 2. Typography Stack & Sleek Scrollbars */
+/* 2. View Transitions Ripple for Light / Dark Mode Switch */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* 3. Typography Stack & Sleek Scrollbars */
 html {
   scroll-behavior: smooth;
 }
@@ -110,7 +127,7 @@ html body ::selection {
   color: inherit;
 }
 
-/* 3. Reading Progress Bar & Swup Progress Bar */
+/* 4. Reading Progress Bar & Swup Smooth Page Transition */
 html body .progress-bar-container .scroll-progress-bar {
   height: 2.5px;
   background: linear-gradient(90deg, #f472b6 0%, #a78bfa 55%, #60a5fa 100%);
@@ -121,22 +138,32 @@ html body .swup-progress-bar {
   background: linear-gradient(90deg, #f472b6 0%, #a78bfa 55%, #60a5fa 100%);
 }
 
-/* 4. Frosted Crystal Navbar */
+html.is-changing .main-content-body {
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.is-animating .main-content-body {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+/* 5. Frosted Crystal Navbar */
 html body header.navbar-container {
   -webkit-backdrop-filter: blur(20px) saturate(165%);
   backdrop-filter: blur(20px) saturate(165%);
   border-bottom: 1px solid var(--border-color);
   box-shadow: 0 4px 24px rgba(15, 16, 26, 0.06);
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, opacity 0.3s ease;
 }
 
 html.light body header.navbar-container {
   background: linear-gradient(
     120deg,
-    rgba(255, 246, 251, 0.82) 0%,
-    rgba(243, 245, 255, 0.82) 100%
+    rgba(255, 250, 253, 0.84) 0%,
+    rgba(245, 248, 255, 0.84) 100%
   );
-  border-bottom: 1px solid rgba(168, 120, 160, 0.18);
-  box-shadow: 0 4px 20px rgba(45, 28, 56, 0.06);
+  border-bottom: 1px solid rgba(168, 120, 160, 0.14);
+  box-shadow: 0 4px 20px rgba(45, 28, 56, 0.05);
 }
 
 html.dark body header.navbar-container {
@@ -172,7 +199,7 @@ html body header.navbar-container .navbar-content .left {
 }
 
 html body header.navbar-container .navbar-list {
-  gap: 16px;
+  gap: 18px;
 }
 
 html body header.navbar-container .navbar-list .navbar-item {
@@ -204,29 +231,45 @@ html body header.navbar-container .navbar-list .navbar-item:hover .sub-menu {
   box-shadow: var(--glass-shadow);
 }
 
-/* 5. Immersive Hero Banner */
+/* 6. Immersive Hero Banner (Bright Luminous Light Mode + Starry Dark Mode) */
 html body .home-banner-background {
-  transform: scale(1.04) !important;
+  transform: scale(1.05) translate3d(var(--hero-px, 0px), var(--hero-py, 0px), 0) !important;
+  will-change: transform;
 }
 
 html body .home-banner-background img {
   image-rendering: -webkit-optimize-contrast;
+  transition: filter 0.4s ease;
 }
 
-html body .home-banner-background::after {
+html.light body .home-banner-background img {
+  filter: brightness(1.18) saturate(1.06) contrast(0.97);
+}
+
+html.dark body .home-banner-background::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% 42%, rgba(16, 15, 28, 0.14) 0%, rgba(16, 15, 28, 0.42) 100%),
-    linear-gradient(to bottom, rgba(16, 15, 28, 0.24) 0%, rgba(16, 15, 28, 0.06) 45%, rgba(16, 15, 28, 0.42) 100%);
+    radial-gradient(ellipse at 50% 44%, rgba(16, 15, 28, 0.1) 0%, rgba(16, 15, 28, 0.38) 100%),
+    linear-gradient(to bottom, rgba(16, 15, 28, 0.2) 0%, rgba(16, 15, 28, 0.04) 48%, rgba(16, 15, 28, 0.36) 100%);
 }
 
+/* Keep Light Mode crisp, bright and airy — zero dark gloomy overlay */
 html.light body .home-banner-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
   background:
-    radial-gradient(ellipse at 50% 48%, rgba(30, 20, 44, 0.24) 0%, rgba(28, 22, 40, 0.38) 100%),
-    linear-gradient(to bottom, rgba(28, 22, 40, 0.16) 0%, rgba(28, 22, 40, 0.12) 52%, rgba(252, 251, 254, 0.32) 100%);
+    linear-gradient(
+      to bottom,
+      rgba(255, 252, 255, 0.14) 0%,
+      rgba(255, 252, 255, 0.02) 40%,
+      rgba(255, 252, 255, 0.04) 76%,
+      rgba(252, 251, 254, 0.38) 100%
+    );
 }
 
 html body .home-banner-container {
@@ -245,6 +288,8 @@ html body .home-banner-container .ambient-canvas {
 html body .home-banner-container .content {
   position: relative;
   z-index: 2;
+  transform: translate3d(var(--hero-tx, 0px), var(--hero-ty, 0px), 0);
+  will-change: transform;
 }
 
 html body .home-banner-container .content .description {
@@ -257,13 +302,26 @@ html body .home-banner-container .content .description {
     0 0 36px rgba(244, 114, 182, 0.22);
 }
 
+html.light body .home-banner-container .content .description {
+  text-shadow:
+    0 2px 16px rgba(72, 42, 88, 0.42),
+    0 1px 4px rgba(48, 28, 66, 0.34),
+    0 0 30px rgba(255, 240, 248, 0.35);
+}
+
 html body .home-banner-container .content .description p {
   margin-top: 0.85rem;
   font-family: "LXGW WenKai Screen", "Geist Variable", sans-serif;
   letter-spacing: 0.05em;
   text-shadow:
-    0 2px 14px rgba(15, 12, 28, 0.68),
-    0 0 24px rgba(24, 16, 40, 0.48);
+    0 2px 14px rgba(15, 12, 28, 0.65),
+    0 0 24px rgba(24, 16, 40, 0.42);
+}
+
+html.light body .home-banner-container .content .description p {
+  text-shadow:
+    0 2px 12px rgba(68, 38, 84, 0.52),
+    0 1px 3px rgba(44, 24, 62, 0.42);
 }
 
 @media (max-width: 768px) {
@@ -305,13 +363,13 @@ html body .home-banner-container .fa-arrow-down {
 html body .home-banner-container .social-contacts {
   -webkit-backdrop-filter: blur(16px) saturate(160%);
   backdrop-filter: blur(16px) saturate(160%);
-  box-shadow: 0 8px 24px rgba(12, 10, 24, 0.22);
+  box-shadow: 0 8px 24px rgba(12, 10, 24, 0.18);
   transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
 }
 
 html body .home-banner-container .social-contacts:hover {
   border-color: var(--accent-border);
-  box-shadow: 0 10px 28px rgba(244, 114, 182, 0.22);
+  box-shadow: 0 10px 28px rgba(244, 114, 182, 0.24);
 }
 
 html body .home-banner-container .social-contact-item a {
@@ -325,7 +383,7 @@ html body .home-banner-container .social-contact-item a:hover {
   transform: translateY(-2px);
 }
 
-/* 6. Liquid Frosted-Glass Cards & Sidebar Elevation */
+/* 7. Liquid Frosted-Glass Cards, Cursor Spotlight & Scroll Reveal */
 html body .home-content-container .home-article-list .home-article-item,
 html body .home-sidebar-container .sidebar-content,
 html body .home-sidebar-container .sidebar-links,
@@ -334,6 +392,53 @@ html body footer.footer {
   backdrop-filter: blur(18px) saturate(155%);
   border: 1px solid var(--border-color);
   box-shadow: var(--glass-shadow);
+}
+
+/* Cursor-tracking spotlight sheen */
+html body .spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+html body .spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    var(--spotlight-color),
+    transparent 65%
+  );
+  z-index: 0;
+}
+
+html body .spotlight-card:hover::before {
+  opacity: 1;
+}
+
+html body .spotlight-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Smooth scroll-triggered reveal */
+html body .reveal-pending {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+html body .reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    box-shadow 0.32s ease,
+    border-color 0.32s ease;
 }
 
 html body .home-content-container .home-article-list .home-article-item {
@@ -376,10 +481,11 @@ html body .home-sidebar-container .sidebar-links .links:hover {
   transform: translateX(3px);
 }
 
-/* 7. Editorial Article Reading Immersion */
+/* 8. Editorial Article Reading Immersion */
 html body .post-page-container .article-content-container {
   border: 1px solid var(--border-color);
   box-shadow: var(--glass-shadow);
+  transition: max-width 0.4s cubic-bezier(0.22, 1, 0.36, 1), width 0.4s cubic-bezier(0.22, 1, 0.36, 1), margin 0.4s ease, box-shadow 0.4s ease;
 }
 
 html body .article-content.markdown-body {
@@ -419,6 +525,35 @@ html body .article-content.markdown-body h2:not(.not-markdown)::before {
 html body .article-content.markdown-body h3:not(.not-markdown) {
   font-size: 1.35rem;
   line-height: 1.4;
+}
+
+/* Subtle clickable heading anchor button */
+html body .heading-anchor-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 0.45rem;
+  font-size: 0.82em;
+  color: var(--third-text-color);
+  opacity: 0;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  padding: 0 0.2rem;
+  vertical-align: middle;
+  transition: opacity 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+html body .article-content.markdown-body h2:hover .heading-anchor-btn,
+html body .article-content.markdown-body h3:hover .heading-anchor-btn,
+html body .heading-anchor-btn:focus-visible {
+  opacity: 0.85;
+}
+
+html body .heading-anchor-btn:hover {
+  opacity: 1;
+  color: var(--primary-color);
+  transform: scale(1.1);
 }
 
 html body .article-content.markdown-body blockquote:not(.not-markdown) {
@@ -481,7 +616,7 @@ html body .article-content.markdown-body table tr:hover td {
   background-color: var(--accent-tint);
 }
 
-/* Code blocks polish (single crisp outer frame + subtle horizontal scrollbar) */
+/* Code blocks polish */
 html body .code-container {
   border-radius: 14px;
   border: 1px solid var(--border-color);
@@ -513,7 +648,104 @@ html body .code-container figure.highlight::-webkit-scrollbar-thumb:hover {
   background: var(--primary-color);
 }
 
-/* 8. TOC, Footer Spacing & Floating Side Tools Polish */
+/* 9. Zen Focus Reading Mode */
+html body .post-tools-container .article-tools-list li.zen-mode-toggle {
+  cursor: pointer;
+  transition: color 0.22s ease, background-color 0.22s ease, transform 0.22s ease;
+}
+
+html body .post-tools-container .article-tools-list li.zen-mode-toggle:hover {
+  color: var(--primary-color);
+  transform: scale(1.06);
+}
+
+html.zen-mode body header.navbar-container {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+html.zen-mode body .toc-content-container,
+html.zen-mode body .post-tools-container,
+html.zen-mode body footer.footer {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.32s ease;
+}
+
+html.zen-mode body .toc-content-container {
+  display: none !important;
+}
+
+html.zen-mode body .post-page-container .article-content-container {
+  width: 100% !important;
+  max-width: 820px;
+  margin: 0 auto 2rem auto;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.24);
+}
+
+html body .zen-exit-pill {
+  position: fixed;
+  top: 20px;
+  right: 24px;
+  z-index: 1050;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--first-text-color);
+  background: var(--background-color-transparent-80);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--glass-shadow);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+html.zen-mode body .zen-exit-pill {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+html body .zen-exit-pill:hover {
+  color: var(--primary-color);
+}
+
+/* 10. Minimal Glass Toast Notification */
+html body .immersive-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 1100;
+  transform: translate(-50%, 14px);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  color: var(--first-text-color);
+  background: var(--background-color-transparent-80);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
+  backdrop-filter: blur(16px) saturate(165%);
+  border: 1px solid var(--accent-border);
+  box-shadow: var(--glass-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.26s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html body .immersive-toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* 11. TOC, Footer Spacing & Bookmarks Polish */
 html body .post-page-container .toc-content-container {
   background: transparent;
 }
@@ -529,27 +761,23 @@ html body .right-bottom-tools {
   border: 1px solid var(--border-color);
 }
 
-/* Prevent floating side-tools from overlapping right-aligned footer counters on desktop */
 @media (min-width: 1024px) {
   html body footer.footer .info-container > div[class*="right-"] {
     right: 84px;
   }
 }
 
-/* Bookmarks & Links card polish */
-html body .friends-link-container li a > div,
 html body a.group > div.redefine-box-shadow-flat {
   border: 1px solid var(--border-color);
   transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
 }
 
-html body .friends-link-container li:hover a > div,
 html body a.group:hover > div.redefine-box-shadow-flat {
   border-color: var(--accent-border);
   box-shadow: var(--glass-shadow-hover);
 }
 
-/* 9. Accessibility: Respect Reduced Motion */
+/* 12. Accessibility: Respect Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -557,6 +785,11 @@ html body a.group:hover > div.redefine-box-shadow-flat {
 
   html body .home-banner-container .fa-arrow-down {
     animation: none;
+  }
+
+  html body .reveal-pending {
+    opacity: 1;
+    transform: none;
   }
 
   html body .home-content-container .home-article-list .home-article-item:hover {
