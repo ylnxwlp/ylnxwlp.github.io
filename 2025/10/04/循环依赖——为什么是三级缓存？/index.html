@@ -87,18 +87,22 @@
         
         <meta name="description" content="记录后端开发、Spring、Elasticsearch 与计算机基础的学习笔记与思考。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="循环依赖——为什么是三级缓存？">
+<meta property="og:title" content="Spring 循环依赖：为什么需要三级缓存？">
 <meta property="og:url" content="https://www.swissroll.homes/2025/10/04/%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96%E2%80%94%E2%80%94%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E4%B8%89%E7%BA%A7%E7%BC%93%E5%AD%98%EF%BC%9F/index.html">
 <meta property="og:site_name" content="和ミカの秘密学習小屋">
 <meta property="og:description" content="记录后端开发、Spring、Elasticsearch 与计算机基础的学习笔记与思考。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg">
+<meta property="og:image" content="https://www.swissroll.homes/images/banner-dark.jpg">
 <meta property="article:published_time" content="2025-10-04T05:17:26.000Z">
-<meta property="article:modified_time" content="2025-10-04T07:20:04.774Z">
+<meta property="article:modified_time" content="2026-12-17T07:07:16.820Z">
 <meta property="article:author" content="ylnxwlp">
-<meta property="article:tag" content="底层原理">
+<meta property="article:tag" content="面试高频">
+<meta property="article:tag" content="Spring">
+<meta property="article:tag" content="循环依赖">
+<meta property="article:tag" content="三级缓存">
+<meta property="article:tag" content="AOP">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg">
+<meta name="twitter:image" content="https://www.swissroll.homes/images/banner-dark.jpg">
     
     
     <!--- Icon Part-->
@@ -110,7 +114,7 @@
     
     <title>
         
-            循环依赖——为什么是三级缓存？ | 和ミカの秘密学習小屋
+            Spring 循环依赖：为什么需要三级缓存？ | 和ミカの秘密学習小屋
         
     </title>
 
@@ -159,7 +163,7 @@
 
     <script id="hexo-configurations">
     window.config = {"hostname":"www.swissroll.homes","root":"/","language":"zh-CN","path":"search.json"};
-    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.78,"image_border_radius":"14px","image_alignment":"center","image_caption":true,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":["菲比啾比！"]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"tokyo-night-dark"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":true,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#F472B6","secondary":null,"default_mode":"dark"},"global":{"fonts":{"chinese":{"enable":true,"family":"LXGW WenKai Screen","url":"https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaiscreen/result.css"},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":true,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":"什亭之匣连接中……"},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg","dark":"https://pro11.oss-cn-hangzhou.aliyuncs.com/2f2043da655648bab2ef85094213aad.jpg"},"title":"秘密学習小屋の使用日記","subtitle":{"text":["这次又该记录些什么呢？","在安静的角落，记下每一次思考与成长。"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":95,"backing_speed":65,"starting_delay":500,"backing_delay":2400,"loop":true,"smart_backspace":true},"text_color":{"light":"#FFFFFF","dark":"#F5F3FF"},"text_style":{"title_size":"3.5rem","subtitle_size":"1.35rem","line_height":1.3},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":[{"icon":"fa-brands fa-github","url":"https://github.com/ylnxwlp"},{"icon":"fa-brands fa-twitter","url":null},{"icon":"fa-solid fa-at","url":"ylnxwlp0102@gmail.com"},{"icon":"fa-brands fa-telegram","url":null},{"icon":"/images/custom-icon.svg","url":null}],"qrs":[{"icon":"fa-brands fa-weixin","qr":null},{"icon":"/images/custom-icon.svg","qr":null}]}},"plugins":{"feed":{"enable":true},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":true,"version":"11.4.1","theme":{"light":"default","dark":"dark"}}},"version":"2.9.0","navbar":{"auto_hide":true,"color":{"left":"#f472b6","right":"#818cf8","transparency":18},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"标签":{"path":"/tags/","icon":"fa-solid fa-tags"},"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"书签":{"icon":"fa-solid fa-bookmark","path":"/bookmarks/"},"面试":{"icon":"fa-solid fa-book","submenus":{"小林coding":"https://xiaolincoding.com/","沉默王二":"https://javabetter.cn/","算法":"https://codetop.cc/"}}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":3,"tags_style":"blur","masonry":{"batch_size":12,"initial_batch_size":24}},"home":{"sidebar":{"enable":true,"position":"left","first_item":"info","announcement":"今天也是瑞士卷！","show_on_mobile":true,"links":{"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"标签":{"path":"/tags/","icon":"fa-regular fa-tags"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"书签":{"path":"/bookmarks/","icon":"fa-regular fa-bookmark"}}},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footer":{"runtime":true,"icon":"<i class=\"fa-solid fa-heart fa-beat\" style=\"--fa-animation-duration: 0.5s; color: #f54545\"></i>","start":"2025/6/9 00:00:00","statistics":true,"customize":"嘘……要是被别人发现你在这里，一定不太好吧？","icp":{"enable":false,"number":null,"url":null}},"footerStart":"2025/6/9 00:00:00","mermaid":{"style":{"light":"default","dark":"dark"}}};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.78,"image_border_radius":"14px","image_alignment":"center","image_caption":true,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":["菲比啾比！"]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"tokyo-night-dark"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":true,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#F472B6","secondary":null,"default_mode":"dark"},"global":{"fonts":{"chinese":{"enable":true,"family":"LXGW WenKai Screen","url":"https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaiscreen/result.css"},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":true,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":"什亭之匣连接中……"},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/banner-dark.jpg","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"/images/banner-light.jpg","dark":"/images/banner-dark.jpg"},"title":"秘密学習小屋の使用日記","subtitle":{"text":["这次又该记录些什么呢？","在安静的角落，记下每一次思考与成长。"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":95,"backing_speed":65,"starting_delay":500,"backing_delay":2400,"loop":true,"smart_backspace":true},"text_color":{"light":"#FFFFFF","dark":"#F5F3FF"},"text_style":{"title_size":"3.5rem","subtitle_size":"1.35rem","line_height":1.3},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":[{"icon":"fa-brands fa-github","url":"https://github.com/ylnxwlp"},{"icon":"fa-brands fa-twitter","url":null},{"icon":"fa-solid fa-at","url":"ylnxwlp0102@gmail.com"},{"icon":"fa-brands fa-telegram","url":null},{"icon":"/images/custom-icon.svg","url":null}],"qrs":[{"icon":"fa-brands fa-weixin","qr":null},{"icon":"/images/custom-icon.svg","qr":null}]}},"plugins":{"feed":{"enable":true},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":true,"version":"11.4.1","theme":{"light":"default","dark":"dark"}}},"version":"2.9.0","navbar":{"auto_hide":true,"color":{"left":"#f472b6","right":"#818cf8","transparency":18},"width":{"home":"1200px","pages":"1200px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"标签":{"path":"/tags/","icon":"fa-solid fa-tags"},"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"书签":{"icon":"fa-solid fa-bookmark","path":"/bookmarks/"},"友链":{"path":"/links/","icon":"fa-regular fa-link"},"关于":{"path":"/about/","icon":"fa-regular fa-user"}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":3,"tags_style":"cloud","masonry":{"batch_size":12,"initial_batch_size":24}},"home":{"sidebar":{"enable":true,"position":"left","first_item":"info","announcement":"今天也是瑞士卷！","show_on_mobile":true,"links":{"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"标签":{"path":"/tags/","icon":"fa-regular fa-tags"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"书签":{"path":"/bookmarks/","icon":"fa-regular fa-bookmark"},"友链":{"path":"/links/","icon":"fa-regular fa-link"},"关于":{"path":"/about/","icon":"fa-regular fa-user"}}},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footer":{"runtime":true,"icon":"<i class=\"fa-solid fa-heart fa-beat\" style=\"--fa-animation-duration: 0.5s; color: #f54545\"></i>","start":"2025/6/9 00:00:00","statistics":true,"customize":"嘘……要是被别人发现你在这里，一定不太好吧？","icp":{"enable":false,"number":null,"url":null}},"footerStart":"2025/6/9 00:00:00","mermaid":{"style":{"light":"default","dark":"dark"}}};
     window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
     window.i18n = {"search":"站内搜索您需要的内容...","toc":"目录","prev":"上一页","next":"下一页","prev_posts":"上一篇","next_posts":"下一篇","page":"第 %d 页","recent_posts":"最新文章","share":"分享","powered_by":"由 %s 驱动","theme":"主题","rss_feed":"RSS Feed","category":"分类","categories":"分类","tag":"标签","tags":"标签","post":"文章","posts":"文章","tagcloud":"标签云","comment":"评论","comments":"评论","top":"置顶","sticky":"置顶","go-back-home":"回到首页","masonry_loading":"照片加载中...","image_viewer":"图片查看器","close":"关闭","exif":{"title":"EXIF","cards":{"camera":"相机","lens":"镜头","exposure":"曝光","other":"其他"},"fields":{"make":"品牌","model":"机型","date_taken":"拍摄时间","lens_model":"镜头","focal_length":"焦距","focus_mode":"对焦模式","shutter":"快门","aperture":"光圈","iso":"感光度","exposure_program":"曝光程序","exposure_compensation":"曝光补偿","metering_mode":"测光模式","flash":"闪光灯","white_balance":"白平衡","latitude":"纬度","longitude":"经度","altitude":"海拔"},"status":{"loading":"加载中...","no_exif":"无 EXIF 信息","library_missing":"EXIF 库未加载","image_source_missing":"图片地址不可用","unavailable":"EXIF 不可用（可能被 CORS 阻止或缺少元数据）","flag_unavailable":"EXIF 不可用"}},"home":"首页","archive":"归档","archives":"归档","about":"关于","links":"链接","link":"链接","friends":"友情链接","friend":"友情链接","timeline":"时间轴","shuoshuo":"说说","bookmarks":"书签","site_uv":"访问人数","site_pv":"总访问量","read_more":"阅读全文","wordcount":"字","min2read":"分钟","changelog":"更新日志","status":"状态","runtime":"博客已运行","days":"天","hours":"小时","minutes":"分钟","seconds":"秒","optimized_by":"并由 Evan 进行优化","rights":"版权所有","site_posts":"共撰写了 %s 篇文章","site_wordcount":"共 %s 字","copyright":{"title":"标题","author":"作者","link":"链接","create_time":"创建于","update_time":"更新于","license_title":"版权声明","license_content":"本文章采用 %s 进行许可。","all_rights_reserved":"版权所有 &#169 %s，禁止转载。","public_domain":"本文为公有领域作品，可自由转载、引用。"},"ago":{"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"},"create_time":"创建","update_time":"更新","expired":"这篇文章最后更新于 %s 天前，内容可能已经过时。"};
     window.data = {"masonry":false};
@@ -316,37 +320,32 @@
 
                             <li class="navbar-item">
                                 <!-- Menu -->
-                                <a class="has-dropdown"
-                                   href="#"
-                                        onClick=&#34;return false;&#34;>
-                                    <i class="fa-solid fa-book fa-fw"></i>
-                                    面试
-                                    <i class="fa-solid fa-chevron-down fa-fw"></i>
+                                <a class=""
+                                   href="/links/"
+                                        >
+                                    <i class="fa-regular fa-link fa-fw"></i>
+                                    友链
+                                    
                                 </a>
 
                                 <!-- Submenu -->
                                 
-                                    <ul class="sub-menu">
-                                        
-                                            <li>
-                                                <a target="_blank" rel="noopener" href="https://xiaolincoding.com/">
-                                                    小林CODING
-                                                </a>
-                                            </li>
-                                        
-                                            <li>
-                                                <a target="_blank" rel="noopener" href="https://javabetter.cn/">
-                                                    沉默王二
-                                                </a>
-                                            </li>
-                                        
-                                            <li>
-                                                <a target="_blank" rel="noopener" href="https://codetop.cc/">
-                                                    算法
-                                                </a>
-                                            </li>
-                                        
-                                    </ul>
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/about/"
+                                        >
+                                    <i class="fa-regular fa-user fa-fw"></i>
+                                    关于
+                                    
+                                </a>
+
+                                <!-- Submenu -->
                                 
                             </li>
                     
@@ -477,39 +476,40 @@
                 
                     
 
-                    <li class="drawer-navbar-item-sub text-base my-1.5 flex flex-col w-full">
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
                         
-                        <div class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary cursor-pointer text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
-                             navbar-data-toggle="submenu-面试"
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/links/"
                         >
                             <span>
-                                面试
+                                友链
                             </span>
                             
-                                <i class="fa-solid fa-chevron-right fa-sm fa-fw transition-all"></i>
+                                <i class="fa-regular fa-link fa-sm fa-fw"></i>
                             
-                        </div>
+                        </a>
                         
 
                         
-                            <div class="flex-col items-start px-2 py-2 hidden" data-target="submenu-面试">
-                                
-                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
-                                        <a class=" text-third-text-color text-xl"
-                                           target="_blank" rel="noopener" href="https://xiaolincoding.com/">小林CODING</a>
-                                    </div>
-                                
-                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
-                                        <a class=" text-third-text-color text-xl"
-                                           target="_blank" rel="noopener" href="https://javabetter.cn/">沉默王二</a>
-                                    </div>
-                                
-                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
-                                        <a class=" text-third-text-color text-xl"
-                                           target="_blank" rel="noopener" href="https://codetop.cc/">算法</a>
-                                    </div>
-                                
-                            </div>
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/about/"
+                        >
+                            <span>
+                                关于
+                            </span>
+                            
+                                <i class="fa-regular fa-user fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
                         
                     </li>
             
@@ -521,16 +521,18 @@
                     
                     
                     
+                    
+                    
             
         </ul>
 
         <div class="statistics flex justify-around my-2.5">
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">3</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">30</div>
         <div class="label text-third-text-color text-sm">标签</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">3</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">6</div>
         <div class="label text-third-text-color text-sm">分类</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
@@ -557,7 +559,7 @@
 		<div class="article-title relative w-full">
 			
 			<div class="w-full flex items-center pt-6 justify-start">
-				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">循环依赖——为什么是三级缓存？</h1>
+				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">Spring 循环依赖：为什么需要三级缓存？</h1>
 			</div>
 			
 		</div>
@@ -585,8 +587,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2025-10-04 03:20:04</span>
-            <span class="mobile">2025-10-04 03:20:04</span>
+            <span class="desktop">2026-12-17 02:07:16</span>
+            <span class="mobile">2026-12-17 02:07:16</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -600,7 +602,17 @@
                     
                         
                         <li>
-                            <a href="/categories/Spring/">Spring</a>&nbsp;
+                            <a href="/categories/Java-%E5%90%8E%E7%AB%AF/">Java 后端</a>&nbsp;
+                        </li>
+                    
+                    
+                
+                    
+                        
+                            <li>></li>
+                        
+                        <li>
+                            <a href="/categories/Java-%E5%90%8E%E7%AB%AF/Spring-%E6%BA%90%E7%A0%81/">Spring 源码</a>&nbsp;
                         </li>
                     
                     
@@ -614,7 +626,23 @@
             <ul>
                 
                     <li>
-                        <a href="/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/">底层原理</a>&nbsp;
+                        <a href="/tags/%E9%9D%A2%E8%AF%95%E9%AB%98%E9%A2%91/">面试高频</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/Spring/">Spring</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96/">循环依赖</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E4%B8%89%E7%BA%A7%E7%BC%93%E5%AD%98/">三级缓存</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/AOP/">AOP</a>&nbsp;
                     </li>
                 
             </ul>
@@ -624,12 +652,12 @@
     
     
         <span class="article-wordcount article-meta-item">
-            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>3k 字</span>
+            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>2.5k 字</span>
         </span>
     
     
         <span class="article-min2read article-meta-item">
-            <i class="fa-regular fa-clock"></i>&nbsp;<span>10 分钟</span>
+            <i class="fa-regular fa-clock"></i>&nbsp;<span>8 分钟</span>
         </span>
     
     
@@ -648,57 +676,86 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<p>针对循环依赖，应该我们都不陌生，就是beanA依赖于beanB，注入时候发现beanB里面又依赖beanA，导致双方都不能进行DI。那我们就来认真考虑并拆解一下Spring为什么使用了三级缓存来解决这个问题。</p>
-<p>首先我们自己先想一想这个问题应该要怎么解决。要破除循环，肯定某一方要先给出一个可以先注入的实例吧，这样才能让另一方去正常走完bean的生命周期，然后回头先给出的那一方就可以在单例池里面找到需要的成熟bean，也可以进行完整的bean生命周期了。</p>
-<p>我们可能会担心给出实例的一方还并未成熟，就注入到另一方去。没有关系，因为是引用传递，只要后面给出实例的一方也走完了生命周期，自然另一方里面的也就成熟了。</p>
-<p>那我们要在什么时候去给出一个暂时可以用来注入的实例呢？其实实例化完了之后就可以了，我们完全可以用一个Map去存储这个类型的一个暂时不成熟的bean，然后在DI另一方，碰到循环依赖的时候就把这个Map里面的暂不成熟bean先注入，就打破了循环。</p>
-<p>这样就万无一失了吗？这个方法只是打破了循环而已，还存在不少问题。其中最大的问题就是：如果这个暂不成熟的bean后续是要通过动态代理的，那另一方注入的岂不是变为原生实例，而不是动态代理的实例？</p>
-<p>为了解决这个问题，我们似乎要把AOP动态代理的创建提前一下，在用Map存储之前就创建动态代理，然后把代理对象放入Map，这样另一方拿到的就是代理对象了，也就是提前AOP。似乎这样就可以了，<strong>但是在实例化的时候，Spring还不能判断是否出现了循环依赖</strong>，得在DI的时候才会知道，所以AOP的提前不能提前到实例化之后马上进行。</p>
-<p>那好，那我们就先不用这个Map了，也就是先暂时不打破这个循环，我们得判断出是否出现了循环依赖。我们用一个CreationSet在bean生命周期的最开始保存有哪些bean还在生命周期中，在放入单例池后把他去掉。这样在DI注入的时候，另一方一查CreationSet，就知道有了循环依赖。这个时候，我们再创建AOP动态代理，把动态代理对象注入给另一方，似乎就可以了。</p>
-<p>那现在就有两个问题：</p>
-<p>1、我的AOP代理都创建好了，什么时候放入单例池里面呢？要知道，现在里面的被代理对象还是不成熟的，直接放进去会有很大的问题，那怎么办？</p>
-<p>2、我在创建AOP代理对象的时候，要怎么拿到原生对象？我们知道代理是要有原生的target的，用什么方法拿到呢？</p>
-<p>我们先再来考虑一个问题。如果A和B循环依赖；A和C也同时循环依赖，那么，在A和B之间注入的时候，A的动态代理被创建了一次（假设是A先执行DI）；但是，在A和C之间注入的时候，A的动态代理又被创建了一次，这就造成了代理对象不一致的问题。</p>
-<p>为了解决这个问题，我们考虑又用一个earlyMap，存储生成的代理对象，这样就可以保证唯一性。那我们有了这个Map，再回头看一下的那个放入单例池问题，我们就有思路了：在A原生实例生命周期执行完成，马上要加入单例池的时候，我把这个earlyMap里面的代理对象拿出来放入单例池，不就可以了吗？</p>
-<p>现在就剩下怎么拿到原生对象的问题了。我们发现，现在的做法还并没有打破循环，也就是原生对象还并没有提供方法让AOP创建的时候拿到。</p>
-<p>那就再来一个factoriesMap！我直接往里面丢实例化完了的对象不就好了吗？</p>
-<p>但是值得注意的是，Spring没有之间放一个实例化对象作为value。他是放了一个<strong>函数式接口</strong>也就是lambda表达式进去；当DI循环依赖需要动态代理的时候，从这个factoriesMap一取，就是这个lambda表达式。这个lambda表达式会决定是否执行动态代理的创建。</p>
-<p>现在，一个完美的循环依赖解决方案就出来了！现在我们分析一下这个解决方法对应于Spring里面的哪些内容：</p>
-<p>正在创建集合singletonsCurrentlyInCreation：保存有哪些bean还在生命周期中，对应讲到的CreationSet。</p>
-<p>三级缓存singletonFactories：实例化后，放入beanName作为键，lambda作为值的Map，对应讲到的factoriesMap。</p>
-<p>二级缓存earlySingletonObjects：存储生成的代理对象，避免在多个循环依赖中创建多个不同的代理对象，对应讲到的earlyMap。</p>
-<p>一级缓存singletonObjects：单例池。</p>
-<div class="callout callout--titled blue mb-4 rounded-small shadow-redefine-flat bg-(--callout-bg-color) p-3 pl-1 relative flex flex-row gap-2"><div role="none" class="rounded-full self-stretch w-0.5 bg-(--callout-primary-color) shrink-0 opacity-60"></div><div class="flex flex-col gap-2"><div class="callout__title flex items-center gap-2 font-semibold tracking-tight">注意</div><div class="callout__content markdown-body flex-1 min-w-0"><p>Spring本身并不关心循环不循环的问题。他只是想能否通过暴露早期对象，解决同时创建两个互相需要的bean的问题。</p></div></div></div>
-<p>完整流程：</p>
-<p>beanA进入生命周期，标记为正在创建，进入singletonsCurrentlyInCreation集合。A被实例化，A的ObjectFactory放入三级缓存。进行DI，发现了依赖beanB。会先进入一级缓存查找是否有成熟beanB。没有的话，开始进行B的创建（getBean()），由于singletonsCurrentlyInCreation集合中没有B，不提前暴露早期对象。</p>
-<p>beanB进入生命周期，和A一样的流程。在DI时，发现依赖A。Spring通过查询singletonsCurrentlyInCreation发现A也在创建，<strong>决定提前暴露早期对象</strong>。</p>
-<p>查询一级缓存单例池，发现没有，加锁读二三级缓存，如果支持循环依赖，就会在其中一个缓存读到A。取出，就是A的代理对象（如果需要动态代理增强）因为二级缓存之中就是经过三级缓存决定是否创建代理之后产生的对象，三级缓存就是lambda，决定是否创建代理对象。然后A在同步块中被同步放入二级缓存，删除三级缓存内容，避免错误。</p>
-<p>B打破了循环，有了出口。这样A也就可以走完他的生命周期，循环依赖解决。</p>
-<p>那有的问题就来了：在循环依赖中，我们做到了代理对象的生成，那后面的初始化之后，Spring是怎么知道不要再创建一次动态代理的呢？</p>
-<p>其实在循环依赖提前AOP的时候，Spring把他放入了一个<strong>earlyProxyReference</strong>的一个Map中。这样就知道哪些bean是提前AOP的了；在后面的初始化之后，一调用这个Map的remove方法，返回的就是这个bean对象，一作比对就知道已经提前AOP过了，就不再进行动态代理的创建。</p>
-<div class="callout callout--titled blue mb-4 rounded-small shadow-redefine-flat bg-(--callout-bg-color) p-3 pl-1 relative flex flex-row gap-2"><div role="none" class="rounded-full self-stretch w-0.5 bg-(--callout-primary-color) shrink-0 opacity-60"></div><div class="flex flex-col gap-2"><div class="callout__title flex items-center gap-2 font-semibold tracking-tight">注意</div><div class="callout__content markdown-body flex-1 min-w-0"><p>即使没有循环依赖，这个三级缓存依然会在正常流程中使用到，比如每一次实例化都会加入三级缓存。<br>不过二级缓存就基本不会使用了，因为二级缓存暴露了早期的对象，平常正常生命周期是不需要暴露的。</p></div></div></div>
-<p>我们可以想想：为什么是三级缓存，两级缓存不行吗？</p>
-<p>如果bean无需AOP，自然也就不用这么多级缓存了；直接把实例化后的对象丢到二级缓存里面就行了，这样另一方拿到的也是正确的原生实例对象。</p>
-<p>但是问题就出在某些bean需要AOP代理创建！如果只有二级缓存，要么你拿到的就是原生的实例，而不是代理对象；要么就是直接创建代理对象，但是这就违反了生命周期原则。因为我们知道直接创建代理对象，会导致被代理的target没有进行依赖注入而不是成熟的bean。所以，<strong>只有在真正需要早期引用时才决定是否创建代理对象，否则就应该遵守正常的生命周期流程</strong>。</p>
-<p>到这里，循环依赖的本质和解决核心我们都了解了。</p>
-<p>那我们再来考虑一个东西：@Async注解。</p>
-<p>假设我有这么一段代码：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@EnableAsync</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Appconfig</span>&#123;</span><br><span class="line">    某某逻辑……</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="meta">@Async</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">test</span><span class="params">()</span>&#123;</span><br><span class="line">    某某逻辑……</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>并且这个test方法写在一个A类中，<strong>A类本身无需AOP创建动态代理，而且A类和B类构成了循环依赖</strong>。那我们现在考虑一下，Spring是否会正常解决循环依赖问题呢？</p>
-<p>在得出答案之前，我们需要知道一个前提：<strong>@Async不是基于AOP创建的动态代理</strong>。如@Transactional注解就是基于AOP创建的动态代理，但@Async不是。他是另一个bean的后置处理器进行的动态代理创建。</p>
-<p>那有了这个前提，答案也就很清晰了：Spring会直接报错，因为用循环依赖解决方案出现了问题。具体出现在哪里呢？</p>
-<p>刚才说到，@Async不是基于AOP创建的动态代理。那回头看看我们的循环依赖解决流程中，如果正常走下来，二级缓存应该放的是<strong>A的原生实例，并且已经赋值给了B</strong>。但是，当走到初始化后的逻辑，由于@Async的动态代理还没有创建，就需要创建一个不是基于AOP的动态代理。创建完后，Spring把这个创建出的动态代理对象和二级缓存里面的原生对象一比较，发现不一样，直接就报错了，因为已经出现了错误。</p>
-<p>这个时候只能请另一个老祖出山了：@Lazy。<strong>@Lazy又是一个不是基于AOP创建的动态代理，实际上，他也不是跟@Async一样bean后置处理器创建的动态代理</strong>。那这个@Lazy是怎么破除这个问题的呢？</p>
-<p>实际上，@Lazy不止能破除这个问题，他还能本质上解决循环依赖问题。我们再来看一个场景：</p>
-<p>假设某类A的构造函数注入的时候依赖的必须bean就已经和某类B形成了循环依赖，那岂不是连实例化都实例化不了？更何谈起三级缓存的早期对象存储，这个情况连Spring都无法解决。</p>
-<p>但是@Lazy老祖就可以。举个例子：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Lazy</span></span><br><span class="line"><span class="keyword">public</span> <span class="title function_">A</span><span class="params">(B b)</span>&#123;</span><br><span class="line">    <span class="built_in">this</span>.b = b;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>他的原理是：先把一个假的对象，实际上是一个他创建出的代理对象先塞到A里面的b中，这样A就有了出口，就可以正常创建bean。那什么时候把假的换成真的呢？当<strong>真正要使用到这个beanB的时候</strong>。这个时候去创建B的bean，也不会出现循环依赖，因为单例池里面已经有了A的bean。正如其名：@Lazy，也就是懒加载。</p>
-<p>好了，到这里，循环依赖的本质就被我们摸清了。</p>
-<p>我们还可以想想一个新问题：多例bean循环依赖问题能解决吗？</p>
-<p>当然不行啦，因为Spring不会去保存多例bean的早期对象。而且，如果两方允许创建，会直接导致<strong>死锁</strong>，因为多例Bean只有在被请求时才创建。</p>
-<p>那怎么办？多例bean就失去了循环依赖的解决方案吗？</p>
-<p>@Lazy老祖：又要我出山了吗？</p>
+			<p>提到 Spring 面试高频题，循环依赖一定榜上有名：简单来说，就是 <code>Bean A</code> 依赖 <code>Bean B</code>，在给 <code>A</code> 做依赖注入（DI）时创建 <code>B</code>，而 <code>B</code> 又反过来依赖 <code>A</code>，导致双方互相等待、无法完成创建。</p>
+<p>下面我们不直接背诵结论，而是<strong>一步步从最朴素的思路出发，推演出 Spring 为什么最终设计了“三级缓存”</strong>。</p>
+<h2 id="一、从最朴素的思路开始推演"><a href="#一、从最朴素的思路开始推演" class="headerlink" title="一、从最朴素的思路开始推演"></a>一、从最朴素的思路开始推演</h2><h3 id="1-先暴露一个半成品对象"><a href="#1-先暴露一个半成品对象" class="headerlink" title="1. 先暴露一个半成品对象"></a>1. 先暴露一个半成品对象</h3><p>想要打破死循环，最直观的想法就是：让先开始创建的一方（<code>A</code>）提前暴露一个“可以先被注入的半成品引用”。这样 <code>B</code> 拿到 <code>A</code> 的引用后就能顺利走完自己的生命周期并进入单例池；等控制权回到 <code>A</code> 时，<code>A</code> 就能从单例池拿到完整的 <code>B</code>，继续走完自己的剩余流程。</p>
+<p>你可能会担心：<code>B</code> 拿到的 <code>A</code> 还没初始化完，会不会有问题？其实不会——Java 中传递的是对象引用，只要 <code>A</code> 随后完成了属性注入和初始化，<code>B</code> 内部持有的 <code>A</code> 自然也就变成了完整可用的 Bean。</p>
+<p>那么什么时候暴露这个半成品呢？<strong>实例化（<code>new</code>）之后就可以</strong>。我们可以用一个 <code>Map</code> 存放刚实例化好的早期对象，在依赖注入遇到循环依赖时，直接从这个 <code>Map</code> 中取出来注入，循环就被打破了。</p>
+<h3 id="2-当遇到-AOP-动态代理时"><a href="#2-当遇到-AOP-动态代理时" class="headerlink" title="2. 当遇到 AOP 动态代理时"></a>2. 当遇到 AOP 动态代理时</h3><p>问题并没有这么简单。如果 <code>A</code> 需要被 AOP 增强，最终放入单例池的应该是一个<strong>动态代理对象</strong>，而不是原始对象。如果 <code>B</code> 拿到的是原始对象，就会出现“容器里存的是代理对象，<code>B</code> 里注入的却是原始对象”的不一致问题。</p>
+<p>那能不能在实例化之后立刻就创建 AOP 代理放进 <code>Map</code> 呢？<strong>不行</strong>——在正常 Bean 生命周期中，AOP 是在初始化之后（<code>BeanPostProcessor#postProcessAfterInitialization</code>）才进行的；而在实例化刚结束时，Spring 根本不知道接下来会不会发生循环依赖。如果无脑提前 AOP，就会破坏所有正常 Bean 的生命周期顺序。</p>
+<h3 id="3-识别循环依赖与提前-AOP"><a href="#3-识别循环依赖与提前-AOP" class="headerlink" title="3. 识别循环依赖与提前 AOP"></a>3. 识别循环依赖与提前 AOP</h3><p>既然如此，我们需要先判断<strong>是否真的发生了循环依赖</strong>：</p>
+<p>用一个集合 <code>CreationSet</code> 记录当前正在创建中的 Bean（进入生命周期时加入，放入单例池后移除）。当 <code>B</code> 依赖注入需要 <code>A</code> 时，一查 <code>CreationSet</code> 发现 <code>A</code> 也在创建中，就说明发生了循环依赖——<strong>只有此时，才触发 <code>A</code> 的提前 AOP</strong>。</p>
+<p>紧接着又会浮现两个新问题：</p>
+<ol>
+<li><strong>代理对象唯一性问题</strong>：如果 <code>A</code> 同时与 <code>B</code> 和 <code>C</code> 发生循环依赖，注入给 <code>B</code> 时创建一次代理，注入给 <code>C</code> 时又创建一次代理，就会产生两个不同的代理实例；此外，当 <code>A</code> 自己走完生命周期准备放入单例池时，也必须把之前暴露出去的那同一个代理对象放进去，而不是重新放原始对象。</li>
+<li><strong>如何拿到原始目标对象（<code>target</code>）</strong>：触发提前 AOP 时，需要拿到 <code>A</code> 刚实例化好的原始对象。</li>
+</ol>
+<h3 id="4-补齐“二级缓存”与“三级缓存”"><a href="#4-补齐“二级缓存”与“三级缓存”" class="headerlink" title="4. 补齐“二级缓存”与“三级缓存”"></a>4. 补齐“二级缓存”与“三级缓存”</h3><p>针对上述两个问题，思路水到渠成：</p>
+<ul>
+<li><strong>引入 <code>earlyMap</code>（二级缓存）</strong>：一旦因循环依赖生成了早期对象（可能是代理对象，也可能是原始对象），就存入 <code>earlyMap</code>。后续其他 Bean 再依赖 <code>A</code>、以及 <code>A</code> 最终进入单例池时，都统一取 <code>earlyMap</code> 中的同一份引用，保证单例唯一性。</li>
+<li><strong>引入 <code>factoriesMap</code>（三级缓存）</strong>：在 <code>A</code> 实例化完成后，把一个<strong>函数式接口（<code>ObjectFactory</code> Lambda 表达式）</strong>放入 <code>factoriesMap</code>。这个 Lambda 捕获了 <code>A</code> 的原始对象、Bean 名称和定义；只有真正在发生循环依赖需要获取早期引用时，才会回调该 Lambda 决定是否创建 AOP 代理。</li>
+</ul>
+<h2 id="二、对应到-Spring-源码中的核心结构"><a href="#二、对应到-Spring-源码中的核心结构" class="headerlink" title="二、对应到 Spring 源码中的核心结构"></a>二、对应到 Spring 源码中的核心结构</h2><p>上面推演出的结构，与 Spring 源码 <code>DefaultSingletonBeanRegistry</code> 中的定义一一对应：</p>
+<table>
+<thead>
+<tr>
+<th align="left">推演结构</th>
+<th align="left">Spring 源码字段</th>
+<th align="left">职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><code>CreationSet</code></td>
+<td align="left"><code>singletonsCurrentlyInCreation</code></td>
+<td align="left">记录当前正在创建中的单例 Bean 名称</td>
+</tr>
+<tr>
+<td align="left">一级缓存（单例池）</td>
+<td align="left"><code>singletonObjects</code></td>
+<td align="left">存放完整走完生命周期的成熟单例 Bean</td>
+</tr>
+<tr>
+<td align="left">二级缓存（<code>earlyMap</code>）</td>
+<td align="left"><code>earlySingletonObjects</code></td>
+<td align="left">存放因循环依赖提前暴露的早期 Bean（含提前代理对象），保证引用唯一</td>
+</tr>
+<tr>
+<td align="left">三级缓存（<code>factoriesMap</code>）</td>
+<td align="left"><code>singletonFactories</code></td>
+<td align="left">存放实例化后注册的 <code>ObjectFactory</code> Lambda，用于按需执行提前 AOP</td>
+</tr>
+</tbody></table>
+<div class="callout callout--titled info mb-4 rounded-small shadow-redefine-flat bg-(--callout-bg-color) p-3 pl-1 relative flex flex-row gap-2"><div role="none" class="rounded-full self-stretch w-0.5 bg-(--callout-primary-color) shrink-0 opacity-60"></div><div class="flex flex-col gap-2"><div class="callout__title flex items-center gap-2 font-semibold tracking-tight">本质视角</div><div class="callout__content markdown-body flex-1 min-w-0"><p>Spring 的缓存机制并不是专门为了“检测有没有环”，而是为了解决“当两个互相依赖的单例 Bean 同时处于创建过程中时，如何按需、安全地暴露早期引用”这一问题。</p></div></div></div>
+
+<h3 id="完整执行流程"><a href="#完整执行流程" class="headerlink" title="完整执行流程"></a>完整执行流程</h3><ol>
+<li><strong><code>A</code> 开始创建</strong>：将 <code>A</code> 加入 <code>singletonsCurrentlyInCreation</code>，完成实例化后，把生成早期对象的 <code>ObjectFactory</code> 放入三级缓存 <code>singletonFactories</code>。</li>
+<li>**<code>A</code> 属性注入发现依赖 <code>B</code>**：在一级缓存找不到 <code>B</code>，于是递归触发 <code>getBean(&quot;b&quot;)</code>。</li>
+<li>**<code>B</code> 开始创建并依赖 <code>A</code>**：<code>B</code> 同样完成实例化并将自身工厂放入三级缓存；在给 <code>B</code> 注入 <code>A</code> 时，一级缓存没有 <code>A</code>，但检查 <code>singletonsCurrentlyInCreation</code> 发现 <code>A</code> 正在创建中。</li>
+<li>**提前暴露 <code>A</code>**：加锁依次查找二、三级缓存。在三级缓存中拿到 <code>A</code> 的 <code>ObjectFactory</code> 并执行 <code>getObject()</code>（若需要 AOP 则在此处提前生成代理对象），随后将结果写入二级缓存 <code>earlySingletonObjects</code>，并移除三级缓存中对应的工厂。</li>
+<li><strong>破环完成</strong>：<code>B</code> 拿到 <code>A</code> 的早期引用，走完初始化并进入一级缓存；回到 <code>A</code> 的流程，<code>A</code> 拿到完整的 <code>B</code> 完成自身初始化，最终将二级缓存中那份引用迁入一级缓存，循环依赖解决。</li>
+</ol>
+<h3 id="避免重复创建代理：earlyProxyReferences"><a href="#避免重复创建代理：earlyProxyReferences" class="headerlink" title="避免重复创建代理：earlyProxyReferences"></a>避免重复创建代理：<code>earlyProxyReferences</code></h3><p>既然 <code>A</code> 在循环依赖过程中已经提前创建了 AOP 代理，那么等 <code>A</code> 正常走到初始化后的 <code>BeanPostProcessor</code> 时，Spring 如何避免再代理一次？</p>
+<p>答案在于 <code>AbstractAutoProxyCreator</code> 中维护的 <code>earlyProxyReferences</code> 集合：提前创建代理时会将 <code>A</code> 记入 <code>earlyProxyReferences</code>；等到初始化后执行 <code>postProcessAfterInitialization</code> 时，会先调用 <code>earlyProxyReferences.remove(cacheKey)</code> 核对——若发现已经提前代理过，便直接跳过，不再重复包装。</p>
+<div class="callout callout--titled info mb-4 rounded-small shadow-redefine-flat bg-(--callout-bg-color) p-3 pl-1 relative flex flex-row gap-2"><div role="none" class="rounded-full self-stretch w-0.5 bg-(--callout-primary-color) shrink-0 opacity-60"></div><div class="flex flex-col gap-2"><div class="callout__title flex items-center gap-2 font-semibold tracking-tight">常见误区提示</div><div class="callout__content markdown-body flex-1 min-w-0"><p>即使项目中<strong>没有任何循环依赖</strong>，三级缓存依然会在每个单例 Bean 实例化后被写入；而<strong>二级缓存</strong>只有在真正发生循环依赖、需要暴露早期对象时才会被用到。</p></div></div></div>
+
+<h2 id="三、为什么不能只用两级缓存？"><a href="#三、为什么不能只用两级缓存？" class="headerlink" title="三、为什么不能只用两级缓存？"></a>三、为什么不能只用两级缓存？</h2><p>如果所有 Bean 都不涉及 AOP，确实只需要两级缓存（一级存成品、二级存刚实例化的原始对象）就能解决循环依赖。</p>
+<p>但只要引入了 AOP：</p>
+<ul>
+<li>若只有二级缓存且直接存原始对象，那么注入给 <code>B</code> 的将是未增强的原生对象，与最终进入单例池的代理对象不一致；</li>
+<li>若只有二级缓存且每次实例化完就立刻创建代理，则违背了 Spring 的生命周期设计（让本应初始化后再代理的 Bean 在无循环依赖时也全部提前代理）。</li>
+</ul>
+<p>因此，<strong>第三级缓存 <code>ObjectFactory</code> 的核心价值就是“延迟决策”</strong>：只有在真正发生循环依赖、需要早期引用时，才按需触发提前 AOP，最大限度维持正常的 Bean 生命周期。</p>
+<h2 id="四、进阶思考：三级缓存搞不定的三种场景"><a href="#四、进阶思考：三级缓存搞不定的三种场景" class="headerlink" title="四、进阶思考：三级缓存搞不定的三种场景"></a>四、进阶思考：三级缓存搞不定的三种场景</h2><h3 id="1-Async-导致的循环依赖报错"><a href="#1-Async-导致的循环依赖报错" class="headerlink" title="1. @Async 导致的循环依赖报错"></a>1. <code>@Async</code> 导致的循环依赖报错</h3><p>假设 <code>A</code> 类本身不需要常规 AOP 代理，与 <code>B</code> 构成循环依赖，但 <code>A</code> 中有一个方法标注了 <code>@Async</code>：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@EnableAsync</span></span><br><span class="line"><span class="meta">@Configuration</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">AppConfig</span> &#123;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="meta">@Component</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">A</span> &#123;</span><br><span class="line">    <span class="meta">@Autowired</span></span><br><span class="line">    <span class="keyword">private</span> B b;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Async</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">test</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="comment">// 异步逻辑</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<p>这种情况下 Spring 会直接报错。原因在于：**<code>@Async</code> 并不是由常规 AOP 的 <code>AbstractAutoProxyCreator</code> 创建代理的**，而是由独立的 <code>AsyncAnnotationBeanPostProcessor</code> 在初始化后阶段创建的。</p>
+<p>当 <code>B</code> 提前获取 <code>A</code> 的早期引用时，三级缓存返回的是 <code>A</code> 的<strong>原始对象</strong>并注入给了 <code>B</code>；而等 <code>A</code> 走到初始化后，<code>AsyncAnnotationBeanPostProcessor</code> 又为 <code>A</code> 新建了一个代理对象。最终 Spring 校验发现暴露给 <code>B</code> 的早期对象与初始化后的最终对象不一致，于是抛出异常。</p>
+<h3 id="2-构造器注入引发的循环依赖"><a href="#2-构造器注入引发的循环依赖" class="headerlink" title="2. 构造器注入引发的循环依赖"></a>2. 构造器注入引发的循环依赖</h3><p>如果 <code>A</code> 通过构造方法依赖 <code>B</code>，且 <code>B</code> 又依赖 <code>A</code>，此时 <code>A</code> 连实例化都无法完成，根本走不到“注册三级缓存”这一步，三级缓存自然无能为力。</p>
+<p>解决上述 <code>@Async</code> 冲突与构造器循环依赖的通用利器，就是 <strong><code>@Lazy</code> 注解</strong>：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Component</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">A</span> &#123;</span><br><span class="line">    <span class="keyword">private</span> <span class="keyword">final</span> B b;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="title function_">A</span><span class="params">(<span class="meta">@Lazy</span> B b)</span> &#123;</span><br><span class="line">        <span class="built_in">this</span>.b = b;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<p><code>@Lazy</code> 既不依赖常规 AOP，也不依赖后置处理器，而是在依赖解析阶段直接为目标属性生成一个<strong>延迟加载代理对象</strong>注入进去，让 <code>A</code> 顺利完成实例化并进入单例池；直到真正调用 <code>b</code> 的方法时，才会触发容器去获取或创建真正的 <code>B</code>，从而彻底规避循环依赖。</p>
+<h3 id="3-多例（Prototype）Bean-的循环依赖"><a href="#3-多例（Prototype）Bean-的循环依赖" class="headerlink" title="3. 多例（Prototype）Bean 的循环依赖"></a>3. 多例（Prototype）Bean 的循环依赖</h3><p>多例 Bean 同样无法通过三级缓存解决：Spring 不会缓存多例 Bean 的早期对象，因为每次请求多例都会新建实例，若相互依赖会导致无限递归创建。如果确实存在这类依赖关系，通常应优先重构拆分职责，或结合 <code>@Lazy</code> &#x2F; <code>ObjectProvider</code> 延迟获取。</p>
 
 		</div>
 
@@ -706,14 +763,14 @@
 		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
 			<div class="article-copyright-info-container">
     <ul>
-        <li><strong>标题:</strong> 循环依赖——为什么是三级缓存？</li>
+        <li><strong>标题:</strong> Spring 循环依赖：为什么需要三级缓存？</li>
         <li><strong>作者:</strong> ylnxwlp</li>
         <li><strong>创建于
                 :</strong> 2025-10-04 01:17:26</li>
         
             <li>
                 <strong>更新于
-                    :</strong> 2025-10-04 03:20:04
+                    :</strong> 2026-12-17 02:07:16
             </li>
         
         <li>
@@ -739,7 +796,23 @@
 		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
 			
 			<li class="tag-item mx-0.5">
-				<a href="/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/">#底层原理</a>&nbsp;
+				<a href="/tags/%E9%9D%A2%E8%AF%95%E9%AB%98%E9%A2%91/">#面试高频</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/Spring/">#Spring</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96/">#循环依赖</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E4%B8%89%E7%BA%A7%E7%BC%93%E5%AD%98/">#三级缓存</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/AOP/">#AOP</a>&nbsp;
 			</li>
 			
 		</ul>
@@ -756,7 +829,7 @@
 						<i class="fa-solid fa-chevron-left"></i>
 					</span>
 					<span class="title flex justify-center items-center">
-						<span class="post-nav-title-item truncate max-w-48">手写Spring框架day4</span>
+						<span class="post-nav-title-item truncate max-w-48">手写 Spring 框架（Day 4）：从零实现 Spring 整合 MyBatis</span>
 						<span class="post-nav-item">上一篇</span>
 					</span>
 				</a>
@@ -766,7 +839,7 @@
 			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
 				<a class="next" rel="next" href="/2025/10/03/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day3/">
 					<span class="title flex justify-center items-center">
-						<span class="post-nav-title-item truncate max-w-48">手写Spring框架Day3</span>
+						<span class="post-nav-title-item truncate max-w-48">手写 Spring 框架（Day 3）：Bean 生命周期细节、事务失效与 @Configuration 原理</span>
 						<span class="post-nav-item">下一篇</span>
 					</span>
 					<span class="right arrow-icon flex justify-center items-center">
@@ -849,8 +922,8 @@
 		<div class="post-toc-wrap">
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
-		<div class="page-title">循环依赖——为什么是三级缓存？</div>
-		
+		<div class="page-title">Spring 循环依赖：为什么需要三级缓存？</div>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E4%BB%8E%E6%9C%80%E6%9C%B4%E7%B4%A0%E7%9A%84%E6%80%9D%E8%B7%AF%E5%BC%80%E5%A7%8B%E6%8E%A8%E6%BC%94"><span class="nav-text">一、从最朴素的思路开始推演</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E5%85%88%E6%9A%B4%E9%9C%B2%E4%B8%80%E4%B8%AA%E5%8D%8A%E6%88%90%E5%93%81%E5%AF%B9%E8%B1%A1"><span class="nav-text">1. 先暴露一个半成品对象</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%BD%93%E9%81%87%E5%88%B0-AOP-%E5%8A%A8%E6%80%81%E4%BB%A3%E7%90%86%E6%97%B6"><span class="nav-text">2. 当遇到 AOP 动态代理时</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E8%AF%86%E5%88%AB%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96%E4%B8%8E%E6%8F%90%E5%89%8D-AOP"><span class="nav-text">3. 识别循环依赖与提前 AOP</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-%E8%A1%A5%E9%BD%90%E2%80%9C%E4%BA%8C%E7%BA%A7%E7%BC%93%E5%AD%98%E2%80%9D%E4%B8%8E%E2%80%9C%E4%B8%89%E7%BA%A7%E7%BC%93%E5%AD%98%E2%80%9D"><span class="nav-text">4. 补齐“二级缓存”与“三级缓存”</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%AF%B9%E5%BA%94%E5%88%B0-Spring-%E6%BA%90%E7%A0%81%E4%B8%AD%E7%9A%84%E6%A0%B8%E5%BF%83%E7%BB%93%E6%9E%84"><span class="nav-text">二、对应到 Spring 源码中的核心结构</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%AE%8C%E6%95%B4%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B"><span class="nav-text">完整执行流程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%81%BF%E5%85%8D%E9%87%8D%E5%A4%8D%E5%88%9B%E5%BB%BA%E4%BB%A3%E7%90%86%EF%BC%9AearlyProxyReferences"><span class="nav-text">避免重复创建代理：earlyProxyReferences</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E8%83%BD%E5%8F%AA%E7%94%A8%E4%B8%A4%E7%BA%A7%E7%BC%93%E5%AD%98%EF%BC%9F"><span class="nav-text">三、为什么不能只用两级缓存？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E8%BF%9B%E9%98%B6%E6%80%9D%E8%80%83%EF%BC%9A%E4%B8%89%E7%BA%A7%E7%BC%93%E5%AD%98%E6%90%9E%E4%B8%8D%E5%AE%9A%E7%9A%84%E4%B8%89%E7%A7%8D%E5%9C%BA%E6%99%AF"><span class="nav-text">四、进阶思考：三级缓存搞不定的三种场景</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-Async-%E5%AF%BC%E8%87%B4%E7%9A%84%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96%E6%8A%A5%E9%94%99"><span class="nav-text">1. @Async 导致的循环依赖报错</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E6%9E%84%E9%80%A0%E5%99%A8%E6%B3%A8%E5%85%A5%E5%BC%95%E5%8F%91%E7%9A%84%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96"><span class="nav-text">2. 构造器注入引发的循环依赖</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E5%A4%9A%E4%BE%8B%EF%BC%88Prototype%EF%BC%89Bean-%E7%9A%84%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96"><span class="nav-text">3. 多例（Prototype）Bean 的循环依赖</span></a></li></ol></li></ol>
 
 	</div>
 </div>
@@ -884,7 +957,7 @@
                     </span>
                     
                         <span>
-                            共 22.9k 字
+                            共 18.4k 字
                         </span>
                     
                 </p>

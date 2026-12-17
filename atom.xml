@@ -6,7 +6,7 @@
   <link href="https://www.swissroll.homes/atom.xml" rel="self"/>
   
   <link href="https://www.swissroll.homes/"/>
-  <updated>2025-10-27T16:03:04.571Z</updated>
+  <updated>2026-12-17T07:09:24.958Z</updated>
   <id>https://www.swissroll.homes/</id>
   
   <author>
@@ -17,192 +17,284 @@
   <generator uri="https://hexo.io/">Hexo</generator>
   
   <entry>
-    <title>Elasticsearch八股文汇总</title>
+    <title>Elasticsearch 核心原理与高频面试汇总</title>
     <link href="https://www.swissroll.homes/2025/10/27/Elasticsearch-%E5%85%AB%E8%82%A1%E6%96%87%E6%B1%87%E6%80%BB/"/>
     <id>https://www.swissroll.homes/2025/10/27/Elasticsearch-%E5%85%AB%E8%82%A1%E6%96%87%E6%B1%87%E6%80%BB/</id>
     <published>2025-10-28T03:28:27.000Z</published>
-    <updated>2025-10-27T16:03:04.571Z</updated>
+    <updated>2026-12-17T07:09:24.958Z</updated>
     
     
-    <summary type="html">总结面试常见ES题目，不用再到处寻觅了！</summary>
+    <summary type="html">系统梳理 Elasticsearch 基础概念、倒排索引与存储机制、集群选举与分片路由、读写流程、深度分页、性能调优及数据同步方案。</summary>
     
     
     
-    <category term="Elasticsearch" scheme="https://www.swissroll.homes/categories/Elasticsearch/"/>
+    <category term="中间件" scheme="https://www.swissroll.homes/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/"/>
+    
+    <category term="Elasticsearch" scheme="https://www.swissroll.homes/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/Elasticsearch/"/>
     
     
-    <category term="底层原理" scheme="https://www.swissroll.homes/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/"/>
+    <category term="Elasticsearch" scheme="https://www.swissroll.homes/tags/Elasticsearch/"/>
+    
+    <category term="倒排索引" scheme="https://www.swissroll.homes/tags/%E5%80%92%E6%8E%92%E7%B4%A2%E5%BC%95/"/>
+    
+    <category term="分布式架构" scheme="https://www.swissroll.homes/tags/%E5%88%86%E5%B8%83%E5%BC%8F%E6%9E%B6%E6%9E%84/"/>
+    
+    <category term="性能调优" scheme="https://www.swissroll.homes/tags/%E6%80%A7%E8%83%BD%E8%B0%83%E4%BC%98/"/>
+    
+    <category term="面试高频" scheme="https://www.swissroll.homes/tags/%E9%9D%A2%E8%AF%95%E9%AB%98%E9%A2%91/"/>
     
   </entry>
   
   <entry>
-    <title>Elasticsearch和kibana的docker单实例部署</title>
+    <title>Elasticsearch 与 Kibana Docker 单实例部署指南</title>
     <link href="https://www.swissroll.homes/2025/10/07/Elasticsearch%E5%88%9D%E5%85%A5%E9%97%A8%E2%80%94%E2%80%94es%E5%92%8Ckibana%E7%9A%84%E9%83%A8%E7%BD%B2/"/>
     <id>https://www.swissroll.homes/2025/10/07/Elasticsearch%E5%88%9D%E5%85%A5%E9%97%A8%E2%80%94%E2%80%94es%E5%92%8Ckibana%E7%9A%84%E9%83%A8%E7%BD%B2/</id>
     <published>2025-10-07T21:43:28.000Z</published>
-    <updated>2025-10-26T08:17:36.974Z</updated>
+    <updated>2026-12-17T07:07:16.803Z</updated>
     
     
-    <summary type="html">详细讲清Elasticsearch和kibana的docker单实例部署方法，直接cv解放大脑</summary>
+    <summary type="html">完整整理 Elasticsearch 7.x 与 8.x 搭配 Kibana 的 Docker 单节点部署步骤，涵盖网络配置、持久化挂载、密码与 Keystore 安全设置。</summary>
     
     
     
-    <category term="Elasticsearch" scheme="https://www.swissroll.homes/categories/Elasticsearch/"/>
+    <category term="中间件" scheme="https://www.swissroll.homes/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/"/>
+    
+    <category term="Elasticsearch" scheme="https://www.swissroll.homes/categories/%E4%B8%AD%E9%97%B4%E4%BB%B6/Elasticsearch/"/>
     
     
-    <category term="部署方法" scheme="https://www.swissroll.homes/tags/%E9%83%A8%E7%BD%B2%E6%96%B9%E6%B3%95/"/>
+    <category term="Elasticsearch" scheme="https://www.swissroll.homes/tags/Elasticsearch/"/>
+    
+    <category term="Kibana" scheme="https://www.swissroll.homes/tags/Kibana/"/>
+    
+    <category term="Docker" scheme="https://www.swissroll.homes/tags/Docker/"/>
+    
+    <category term="环境部署" scheme="https://www.swissroll.homes/tags/%E7%8E%AF%E5%A2%83%E9%83%A8%E7%BD%B2/"/>
     
   </entry>
   
   <entry>
-    <title>手写Spring框架day5</title>
+    <title>手写 Spring 框架（Day 5）：包扫描流程、ASM 元数据与过滤器机制</title>
     <link href="https://www.swissroll.homes/2025/10/05/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day5/"/>
     <id>https://www.swissroll.homes/2025/10/05/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day5/</id>
     <published>2025-10-06T02:51:18.000Z</published>
-    <updated>2025-10-06T14:22:16.696Z</updated>
+    <updated>2026-12-17T07:10:21.883Z</updated>
     
     
-    <summary type="html">深入浅出春天的原理，扒光Spring的底裤</summary>
+    <summary type="html">深入 Spring 组件扫描底层：解析 BeanNameGenerator、ScopeProxyMode、ASM 字节码读取、两重过滤机制与 @Lookup 原理。</summary>
     
     
     
-    <category term="Spring" scheme="https://www.swissroll.homes/categories/Spring/"/>
+    <category term="Java 后端" scheme="https://www.swissroll.homes/categories/Java-%E5%90%8E%E7%AB%AF/"/>
+    
+    <category term="Spring 源码" scheme="https://www.swissroll.homes/categories/Java-%E5%90%8E%E7%AB%AF/Spring-%E6%BA%90%E7%A0%81/"/>
     
     
-    <category term="底层原理" scheme="https://www.swissroll.homes/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/"/>
+    <category term="Spring" scheme="https://www.swissroll.homes/tags/Spring/"/>
+    
+    <category term="手写框架" scheme="https://www.swissroll.homes/tags/%E6%89%8B%E5%86%99%E6%A1%86%E6%9E%B6/"/>
+    
+    <category term="包扫描" scheme="https://www.swissroll.homes/tags/%E5%8C%85%E6%89%AB%E6%8F%8F/"/>
+    
+    <category term="ASM" scheme="https://www.swissroll.homes/tags/ASM/"/>
     
   </entry>
   
   <entry>
-    <title>FactoryBean？BeanFactory？Spring中的那些有意思的内容</title>
+    <title>BeanFactory 与 FactoryBean 辨析及 Spring 核心扩展点</title>
     <link href="https://www.swissroll.homes/2025/10/04/FactoryBean%EF%BC%9FBeanFactory%EF%BC%9FSpring%E4%B8%AD%E7%9A%84%E9%82%A3%E4%BA%9B%E6%9C%89%E6%84%8F%E6%80%9D%E7%9A%84%E5%86%85%E5%AE%B9/"/>
     <id>https://www.swissroll.homes/2025/10/04/FactoryBean%EF%BC%9FBeanFactory%EF%BC%9FSpring%E4%B8%AD%E7%9A%84%E9%82%A3%E4%BA%9B%E6%9C%89%E6%84%8F%E6%80%9D%E7%9A%84%E5%86%85%E5%AE%B9/</id>
     <published>2025-10-05T02:19:59.000Z</published>
-    <updated>2025-10-26T08:16:30.727Z</updated>
+    <updated>2026-12-17T07:09:24.997Z</updated>
     
     
-    <summary type="html">一文学会Spring里面有意思的内容，再也不怕面试官对Spring掏心掏肺了</summary>
+    <summary type="html">辨析 BeanFactory 与 FactoryBean 的本质差异，梳理 BeanDefinitionRegistryPostProcessor、BeanFactoryPostProcessor、ImportBeanDefinitionRegistrar 与 Spring AOP 核心机制。</summary>
     
     
     
-    <category term="Spring" scheme="https://www.swissroll.homes/categories/Spring/"/>
+    <category term="Java 后端" scheme="https://www.swissroll.homes/categories/Java-%E5%90%8E%E7%AB%AF/"/>
+    
+    <category term="Spring 源码" scheme="https://www.swissroll.homes/categories/Java-%E5%90%8E%E7%AB%AF/Spring-%E6%BA%90%E7%A0%81/"/>
     
     
-    <category term="底层原理" scheme="https://www.swissroll.homes/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/"/>
+    <category term="面试高频" scheme="https://www.swissroll.homes/tags/%E9%9D%A2%E8%AF%95%E9%AB%98%E9%A2%91/"/>
+    
+    <category term="Spring" scheme="https://www.swissroll.homes/tags/Spring/"/>
+    
+    <category term="FactoryBean" scheme="https://www.swissroll.homes/tags/FactoryBean/"/>
+    
+    <category term="BeanFactory" scheme="https://www.swissroll.homes/tags/BeanFactory/"/>
+    
+    <category term="扩展点" scheme="https://www.swissroll.homes/tags/%E6%89%A9%E5%B1%95%E7%82%B9/"/>
     
   </entry>
   
   <entry>
-    <title>手写Spring框架day4</title>
+    <title>手写 Spring 框架（Day 4）：从零实现 Spring 整合 MyBatis</title>
     <link href="https://www.swissroll.homes/2025/10/04/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day4/"/>
     <id>https://www.swissroll.homes/2025/10/04/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day4/</id>
     <published>2025-10-05T00:45:13.000Z</published>
-    <updated>2026-12-17T06:30:49.310Z</updated>
+    <updated>2026-12-17T07:10:21.841Z</updated>
     
     
-    <summary type="html">深入浅出春天的原理，扒光Spring的底裤</summary>
+    <summary type="html">不使用 mybatis-spring，通过 FactoryBean、ImportBeanDefinitionRegistrar 与自定义 ClassPathBeanDefinitionScanner 实现 Spring 与 MyBatis 的动态集成。</summary>
     
     
     
-    <category term="Spring" scheme="https://www.swissroll.homes/categories/Spring/"/>
+    <category term="Java 后端" scheme="https://www.swissroll.homes/categories/Java-%E5%90%8E%E7%AB%AF/"/>
+    
+    <category term="Spring 源码" scheme="https://www.swissroll.homes/categories/Java-%E5%90%8E%E7%AB%AF/Spring-%E6%BA%90%E7%A0%81/"/>
     
     
-    <category term="底层原理" scheme="https://www.swissroll.homes/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/"/>
+    <category term="Spring" scheme="https://www.swissroll.homes/tags/Spring/"/>
+    
+    <category term="FactoryBean" scheme="https://www.swissroll.homes/tags/FactoryBean/"/>
+    
+    <category term="扩展点" scheme="https://www.swissroll.homes/tags/%E6%89%A9%E5%B1%95%E7%82%B9/"/>
+    
+    <category term="手写框架" scheme="https://www.swissroll.homes/tags/%E6%89%8B%E5%86%99%E6%A1%86%E6%9E%B6/"/>
+    
+    <category term="MyBatis" scheme="https://www.swissroll.homes/tags/MyBatis/"/>
     
   </entry>
   
   <entry>
-    <title>循环依赖——为什么是三级缓存？</title>
+    <title>Spring 循环依赖：为什么需要三级缓存？</title>
     <link href="https://www.swissroll.homes/2025/10/04/%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96%E2%80%94%E2%80%94%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E4%B8%89%E7%BA%A7%E7%BC%93%E5%AD%98%EF%BC%9F/"/>
     <id>https://www.swissroll.homes/2025/10/04/%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96%E2%80%94%E2%80%94%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E4%B8%89%E7%BA%A7%E7%BC%93%E5%AD%98%EF%BC%9F/</id>
     <published>2025-10-04T05:17:26.000Z</published>
-    <updated>2025-10-04T07:20:04.774Z</updated>
+    <updated>2026-12-17T07:07:16.820Z</updated>
     
     
-    <summary type="html">绝对详细通俗理解循环依赖问题的本质和解决核心</summary>
+    <summary type="html">从零推演 Spring 三级缓存设计动机，剖析早期对象暴露、AOP 提前代理、@Async 冲突原因以及 @Lazy 解决构造器与多例循环依赖的原理。</summary>
     
     
     
-    <category term="Spring" scheme="https://www.swissroll.homes/categories/Spring/"/>
+    <category term="Java 后端" scheme="https://www.swissroll.homes/categories/Java-%E5%90%8E%E7%AB%AF/"/>
+    
+    <category term="Spring 源码" scheme="https://www.swissroll.homes/categories/Java-%E5%90%8E%E7%AB%AF/Spring-%E6%BA%90%E7%A0%81/"/>
     
     
-    <category term="底层原理" scheme="https://www.swissroll.homes/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/"/>
+    <category term="面试高频" scheme="https://www.swissroll.homes/tags/%E9%9D%A2%E8%AF%95%E9%AB%98%E9%A2%91/"/>
+    
+    <category term="Spring" scheme="https://www.swissroll.homes/tags/Spring/"/>
+    
+    <category term="循环依赖" scheme="https://www.swissroll.homes/tags/%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96/"/>
+    
+    <category term="三级缓存" scheme="https://www.swissroll.homes/tags/%E4%B8%89%E7%BA%A7%E7%BC%93%E5%AD%98/"/>
+    
+    <category term="AOP" scheme="https://www.swissroll.homes/tags/AOP/"/>
     
   </entry>
   
   <entry>
-    <title>手写Spring框架Day3</title>
+    <title>手写 Spring 框架（Day 3）：Bean 生命周期细节、事务失效与 @Configuration 原理</title>
     <link href="https://www.swissroll.homes/2025/10/03/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day3/"/>
     <id>https://www.swissroll.homes/2025/10/03/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day3/</id>
     <published>2025-10-03T16:44:57.000Z</published>
-    <updated>2026-12-17T06:30:49.296Z</updated>
+    <updated>2026-12-17T07:10:21.808Z</updated>
     
     
-    <summary type="html">深入浅出春天的原理，扒光Spring的底裤</summary>
+    <summary type="html">剖析推断构造方法、@PostConstruct、CGLIB 代理 target 机制、内部调用导致 @Transactional 失效及 @Configuration 动态代理原理。</summary>
     
     
     
-    <category term="Spring" scheme="https://www.swissroll.homes/categories/Spring/"/>
+    <category term="Java 后端" scheme="https://www.swissroll.homes/categories/Java-%E5%90%8E%E7%AB%AF/"/>
+    
+    <category term="Spring 源码" scheme="https://www.swissroll.homes/categories/Java-%E5%90%8E%E7%AB%AF/Spring-%E6%BA%90%E7%A0%81/"/>
     
     
-    <category term="底层原理" scheme="https://www.swissroll.homes/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/"/>
+    <category term="Spring" scheme="https://www.swissroll.homes/tags/Spring/"/>
+    
+    <category term="手写框架" scheme="https://www.swissroll.homes/tags/%E6%89%8B%E5%86%99%E6%A1%86%E6%9E%B6/"/>
+    
+    <category term="Bean生命周期" scheme="https://www.swissroll.homes/tags/Bean%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/"/>
+    
+    <category term="事务管理" scheme="https://www.swissroll.homes/tags/%E4%BA%8B%E5%8A%A1%E7%AE%A1%E7%90%86/"/>
+    
+    <category term="动态代理" scheme="https://www.swissroll.homes/tags/%E5%8A%A8%E6%80%81%E4%BB%A3%E7%90%86/"/>
     
   </entry>
   
   <entry>
-    <title>手写Spring框架Day2</title>
+    <title>手写 Spring 框架（Day 2）：依赖注入、生命周期回调与 AOP 代理</title>
     <link href="https://www.swissroll.homes/2025/10/02/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6Day2/"/>
     <id>https://www.swissroll.homes/2025/10/02/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6Day2/</id>
     <published>2025-10-02T15:56:20.000Z</published>
-    <updated>2025-10-02T17:13:19.747Z</updated>
+    <updated>2026-12-17T07:09:25.032Z</updated>
     
     
-    <summary type="html">深入浅出春天的原理，扒光Spring的底裤</summary>
+    <summary type="html">手写实现 @Autowired 依赖注入、Aware 与 InitializingBean 回调、BeanPostProcessor 后置处理器及 JDK 动态代理模拟 AOP。</summary>
     
     
     
-    <category term="Spring" scheme="https://www.swissroll.homes/categories/Spring/"/>
+    <category term="Java 后端" scheme="https://www.swissroll.homes/categories/Java-%E5%90%8E%E7%AB%AF/"/>
+    
+    <category term="Spring 源码" scheme="https://www.swissroll.homes/categories/Java-%E5%90%8E%E7%AB%AF/Spring-%E6%BA%90%E7%A0%81/"/>
     
     
-    <category term="底层原理" scheme="https://www.swissroll.homes/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/"/>
+    <category term="Spring" scheme="https://www.swissroll.homes/tags/Spring/"/>
+    
+    <category term="AOP" scheme="https://www.swissroll.homes/tags/AOP/"/>
+    
+    <category term="依赖注入" scheme="https://www.swissroll.homes/tags/%E4%BE%9D%E8%B5%96%E6%B3%A8%E5%85%A5/"/>
+    
+    <category term="BeanPostProcessor" scheme="https://www.swissroll.homes/tags/BeanPostProcessor/"/>
+    
+    <category term="手写框架" scheme="https://www.swissroll.homes/tags/%E6%89%8B%E5%86%99%E6%A1%86%E6%9E%B6/"/>
     
   </entry>
   
   <entry>
-    <title>手写Spring框架Day1</title>
+    <title>手写 Spring 框架（Day 1）：容器创建与 Bean 扫描</title>
     <link href="https://www.swissroll.homes/2025/10/01/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day1/"/>
     <id>https://www.swissroll.homes/2025/10/01/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day1/</id>
     <published>2025-10-01T21:24:20.000Z</published>
-    <updated>2025-10-02T07:00:17.383Z</updated>
+    <updated>2026-12-17T07:09:25.015Z</updated>
     
     
-    <summary type="html">深入浅出春天的原理，扒光Spring的底裤</summary>
+    <summary type="html">从零实现简易 Spring IoC 容器：深入理解包扫描、BeanDefinition、单例池与 getBean 核心流程。</summary>
     
     
     
-    <category term="Spring" scheme="https://www.swissroll.homes/categories/Spring/"/>
+    <category term="Java 后端" scheme="https://www.swissroll.homes/categories/Java-%E5%90%8E%E7%AB%AF/"/>
+    
+    <category term="Spring 源码" scheme="https://www.swissroll.homes/categories/Java-%E5%90%8E%E7%AB%AF/Spring-%E6%BA%90%E7%A0%81/"/>
     
     
-    <category term="底层原理" scheme="https://www.swissroll.homes/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/"/>
+    <category term="Spring" scheme="https://www.swissroll.homes/tags/Spring/"/>
+    
+    <category term="手写框架" scheme="https://www.swissroll.homes/tags/%E6%89%8B%E5%86%99%E6%A1%86%E6%9E%B6/"/>
+    
+    <category term="IoC" scheme="https://www.swissroll.homes/tags/IoC/"/>
+    
+    <category term="BeanDefinition" scheme="https://www.swissroll.homes/tags/BeanDefinition/"/>
     
   </entry>
   
   <entry>
-    <title>SQL窗口函数的使用</title>
+    <title>SQL 窗口函数详解与实战</title>
     <link href="https://www.swissroll.homes/2025/06/17/SQL%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0/"/>
     <id>https://www.swissroll.homes/2025/06/17/SQL%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0/</id>
     <published>2025-06-18T00:00:00.000Z</published>
-    <updated>2025-10-06T03:40:49.922Z</updated>
+    <updated>2026-12-17T07:07:16.785Z</updated>
     
     
-    <summary type="html">SQL高级编写——窗口函数的理解和使用</summary>
+    <summary type="html">通俗讲解 SQL 窗口函数的核心原理与语法，对比 RANK、DENSE_RANK、ROW_NUMBER 差异及聚合窗口用法，并附实战例题。</summary>
     
     
     
-    <category term="关系型数据库" scheme="https://www.swissroll.homes/categories/%E5%85%B3%E7%B3%BB%E5%9E%8B%E6%95%B0%E6%8D%AE%E5%BA%93/"/>
+    <category term="数据库" scheme="https://www.swissroll.homes/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/"/>
+    
+    <category term="SQL 进阶" scheme="https://www.swissroll.homes/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/SQL-%E8%BF%9B%E9%98%B6/"/>
     
     
-    <category term="SQL编写" scheme="https://www.swissroll.homes/tags/SQL%E7%BC%96%E5%86%99/"/>
+    <category term="SQL" scheme="https://www.swissroll.homes/tags/SQL/"/>
+    
+    <category term="窗口函数" scheme="https://www.swissroll.homes/tags/%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0/"/>
+    
+    <category term="MySQL" scheme="https://www.swissroll.homes/tags/MySQL/"/>
+    
+    <category term="查询优化" scheme="https://www.swissroll.homes/tags/%E6%9F%A5%E8%AF%A2%E4%BC%98%E5%8C%96/"/>
     
   </entry>
   

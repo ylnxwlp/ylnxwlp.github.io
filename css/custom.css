@@ -161,6 +161,35 @@ html.light body header.navbar-container .logo-image:hover img {
   filter: invert(0.82) opacity(0.95) drop-shadow(0 0 6px rgba(219, 90, 148, 0.4));
 }
 
+html body header.navbar-container .logo-title,
+html body header.navbar-container .logo-title h1 {
+  white-space: nowrap;
+  font-size: 1.38rem;
+}
+
+html body header.navbar-container .navbar-content .left {
+  flex-shrink: 0;
+}
+
+html body header.navbar-container .navbar-list {
+  gap: 16px;
+}
+
+html body header.navbar-container .navbar-list .navbar-item {
+  flex-shrink: 0;
+}
+
+html body header.navbar-container .navbar-list .navbar-item a {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+html body header.navbar-container .navbar-list .navbar-item.search {
+  margin-left: 10px;
+}
+
 html body header.navbar-container .navbar-list .navbar-item .sub-menu {
   border: 0;
   background: transparent;
@@ -176,6 +205,14 @@ html body header.navbar-container .navbar-list .navbar-item:hover .sub-menu {
 }
 
 /* 5. Immersive Hero Banner */
+html body .home-banner-background {
+  transform: scale(1.04) !important;
+}
+
+html body .home-banner-background img {
+  image-rendering: -webkit-optimize-contrast;
+}
+
 html body .home-banner-background::after {
   content: "";
   position: absolute;
@@ -497,6 +534,19 @@ html body .right-bottom-tools {
   html body footer.footer .info-container > div[class*="right-"] {
     right: 84px;
   }
+}
+
+/* Bookmarks & Links card polish */
+html body .friends-link-container li a > div,
+html body a.group > div.redefine-box-shadow-flat {
+  border: 1px solid var(--border-color);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.26s ease, box-shadow 0.26s ease;
+}
+
+html body .friends-link-container li:hover a > div,
+html body a.group:hover > div.redefine-box-shadow-flat {
+  border-color: var(--accent-border);
+  box-shadow: var(--glass-shadow-hover);
 }
 
 /* 9. Accessibility: Respect Reduced Motion */

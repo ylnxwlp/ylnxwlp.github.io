@@ -87,18 +87,21 @@
         
         <meta name="description" content="记录后端开发、Spring、Elasticsearch 与计算机基础的学习笔记与思考。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="手写Spring框架Day1">
+<meta property="og:title" content="手写 Spring 框架（Day 1）：容器创建与 Bean 扫描">
 <meta property="og:url" content="https://www.swissroll.homes/2025/10/01/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day1/index.html">
 <meta property="og:site_name" content="和ミカの秘密学習小屋">
 <meta property="og:description" content="记录后端开发、Spring、Elasticsearch 与计算机基础的学习笔记与思考。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg">
+<meta property="og:image" content="https://www.swissroll.homes/images/banner-dark.jpg">
 <meta property="article:published_time" content="2025-10-01T21:24:20.000Z">
-<meta property="article:modified_time" content="2025-10-02T07:00:17.383Z">
+<meta property="article:modified_time" content="2026-12-17T07:09:25.015Z">
 <meta property="article:author" content="ylnxwlp">
-<meta property="article:tag" content="底层原理">
+<meta property="article:tag" content="Spring">
+<meta property="article:tag" content="手写框架">
+<meta property="article:tag" content="IoC">
+<meta property="article:tag" content="BeanDefinition">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg">
+<meta name="twitter:image" content="https://www.swissroll.homes/images/banner-dark.jpg">
     
     
     <!--- Icon Part-->
@@ -110,7 +113,7 @@
     
     <title>
         
-            手写Spring框架Day1 | 和ミカの秘密学習小屋
+            手写 Spring 框架（Day 1）：容器创建与 Bean 扫描 | 和ミカの秘密学習小屋
         
     </title>
 
@@ -159,7 +162,7 @@
 
     <script id="hexo-configurations">
     window.config = {"hostname":"www.swissroll.homes","root":"/","language":"zh-CN","path":"search.json"};
-    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.78,"image_border_radius":"14px","image_alignment":"center","image_caption":true,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":["菲比啾比！"]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"tokyo-night-dark"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":true,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#F472B6","secondary":null,"default_mode":"dark"},"global":{"fonts":{"chinese":{"enable":true,"family":"LXGW WenKai Screen","url":"https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaiscreen/result.css"},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":true,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":"什亭之匣连接中……"},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg","dark":"https://pro11.oss-cn-hangzhou.aliyuncs.com/2f2043da655648bab2ef85094213aad.jpg"},"title":"秘密学習小屋の使用日記","subtitle":{"text":["这次又该记录些什么呢？","在安静的角落，记下每一次思考与成长。"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":95,"backing_speed":65,"starting_delay":500,"backing_delay":2400,"loop":true,"smart_backspace":true},"text_color":{"light":"#FFFFFF","dark":"#F5F3FF"},"text_style":{"title_size":"3.5rem","subtitle_size":"1.35rem","line_height":1.3},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":[{"icon":"fa-brands fa-github","url":"https://github.com/ylnxwlp"},{"icon":"fa-brands fa-twitter","url":null},{"icon":"fa-solid fa-at","url":"ylnxwlp0102@gmail.com"},{"icon":"fa-brands fa-telegram","url":null},{"icon":"/images/custom-icon.svg","url":null}],"qrs":[{"icon":"fa-brands fa-weixin","qr":null},{"icon":"/images/custom-icon.svg","qr":null}]}},"plugins":{"feed":{"enable":true},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":true,"version":"11.4.1","theme":{"light":"default","dark":"dark"}}},"version":"2.9.0","navbar":{"auto_hide":true,"color":{"left":"#f472b6","right":"#818cf8","transparency":18},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"标签":{"path":"/tags/","icon":"fa-solid fa-tags"},"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"书签":{"icon":"fa-solid fa-bookmark","path":"/bookmarks/"},"面试":{"icon":"fa-solid fa-book","submenus":{"小林coding":"https://xiaolincoding.com/","沉默王二":"https://javabetter.cn/","算法":"https://codetop.cc/"}}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":3,"tags_style":"blur","masonry":{"batch_size":12,"initial_batch_size":24}},"home":{"sidebar":{"enable":true,"position":"left","first_item":"info","announcement":"今天也是瑞士卷！","show_on_mobile":true,"links":{"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"标签":{"path":"/tags/","icon":"fa-regular fa-tags"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"书签":{"path":"/bookmarks/","icon":"fa-regular fa-bookmark"}}},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footer":{"runtime":true,"icon":"<i class=\"fa-solid fa-heart fa-beat\" style=\"--fa-animation-duration: 0.5s; color: #f54545\"></i>","start":"2025/6/9 00:00:00","statistics":true,"customize":"嘘……要是被别人发现你在这里，一定不太好吧？","icp":{"enable":false,"number":null,"url":null}},"footerStart":"2025/6/9 00:00:00","mermaid":{"style":{"light":"default","dark":"dark"}}};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.78,"image_border_radius":"14px","image_alignment":"center","image_caption":true,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":["菲比啾比！"]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"tokyo-night-dark"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":true,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#F472B6","secondary":null,"default_mode":"dark"},"global":{"fonts":{"chinese":{"enable":true,"family":"LXGW WenKai Screen","url":"https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaiscreen/result.css"},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":true,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":"什亭之匣连接中……"},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/banner-dark.jpg","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"/images/banner-light.jpg","dark":"/images/banner-dark.jpg"},"title":"秘密学習小屋の使用日記","subtitle":{"text":["这次又该记录些什么呢？","在安静的角落，记下每一次思考与成长。"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":95,"backing_speed":65,"starting_delay":500,"backing_delay":2400,"loop":true,"smart_backspace":true},"text_color":{"light":"#FFFFFF","dark":"#F5F3FF"},"text_style":{"title_size":"3.5rem","subtitle_size":"1.35rem","line_height":1.3},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":[{"icon":"fa-brands fa-github","url":"https://github.com/ylnxwlp"},{"icon":"fa-brands fa-twitter","url":null},{"icon":"fa-solid fa-at","url":"ylnxwlp0102@gmail.com"},{"icon":"fa-brands fa-telegram","url":null},{"icon":"/images/custom-icon.svg","url":null}],"qrs":[{"icon":"fa-brands fa-weixin","qr":null},{"icon":"/images/custom-icon.svg","qr":null}]}},"plugins":{"feed":{"enable":true},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":true,"version":"11.4.1","theme":{"light":"default","dark":"dark"}}},"version":"2.9.0","navbar":{"auto_hide":true,"color":{"left":"#f472b6","right":"#818cf8","transparency":18},"width":{"home":"1200px","pages":"1200px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"标签":{"path":"/tags/","icon":"fa-solid fa-tags"},"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"书签":{"icon":"fa-solid fa-bookmark","path":"/bookmarks/"},"友链":{"path":"/links/","icon":"fa-regular fa-link"},"关于":{"path":"/about/","icon":"fa-regular fa-user"}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":3,"tags_style":"cloud","masonry":{"batch_size":12,"initial_batch_size":24}},"home":{"sidebar":{"enable":true,"position":"left","first_item":"info","announcement":"今天也是瑞士卷！","show_on_mobile":true,"links":{"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"标签":{"path":"/tags/","icon":"fa-regular fa-tags"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"书签":{"path":"/bookmarks/","icon":"fa-regular fa-bookmark"},"友链":{"path":"/links/","icon":"fa-regular fa-link"},"关于":{"path":"/about/","icon":"fa-regular fa-user"}}},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footer":{"runtime":true,"icon":"<i class=\"fa-solid fa-heart fa-beat\" style=\"--fa-animation-duration: 0.5s; color: #f54545\"></i>","start":"2025/6/9 00:00:00","statistics":true,"customize":"嘘……要是被别人发现你在这里，一定不太好吧？","icp":{"enable":false,"number":null,"url":null}},"footerStart":"2025/6/9 00:00:00","mermaid":{"style":{"light":"default","dark":"dark"}}};
     window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
     window.i18n = {"search":"站内搜索您需要的内容...","toc":"目录","prev":"上一页","next":"下一页","prev_posts":"上一篇","next_posts":"下一篇","page":"第 %d 页","recent_posts":"最新文章","share":"分享","powered_by":"由 %s 驱动","theme":"主题","rss_feed":"RSS Feed","category":"分类","categories":"分类","tag":"标签","tags":"标签","post":"文章","posts":"文章","tagcloud":"标签云","comment":"评论","comments":"评论","top":"置顶","sticky":"置顶","go-back-home":"回到首页","masonry_loading":"照片加载中...","image_viewer":"图片查看器","close":"关闭","exif":{"title":"EXIF","cards":{"camera":"相机","lens":"镜头","exposure":"曝光","other":"其他"},"fields":{"make":"品牌","model":"机型","date_taken":"拍摄时间","lens_model":"镜头","focal_length":"焦距","focus_mode":"对焦模式","shutter":"快门","aperture":"光圈","iso":"感光度","exposure_program":"曝光程序","exposure_compensation":"曝光补偿","metering_mode":"测光模式","flash":"闪光灯","white_balance":"白平衡","latitude":"纬度","longitude":"经度","altitude":"海拔"},"status":{"loading":"加载中...","no_exif":"无 EXIF 信息","library_missing":"EXIF 库未加载","image_source_missing":"图片地址不可用","unavailable":"EXIF 不可用（可能被 CORS 阻止或缺少元数据）","flag_unavailable":"EXIF 不可用"}},"home":"首页","archive":"归档","archives":"归档","about":"关于","links":"链接","link":"链接","friends":"友情链接","friend":"友情链接","timeline":"时间轴","shuoshuo":"说说","bookmarks":"书签","site_uv":"访问人数","site_pv":"总访问量","read_more":"阅读全文","wordcount":"字","min2read":"分钟","changelog":"更新日志","status":"状态","runtime":"博客已运行","days":"天","hours":"小时","minutes":"分钟","seconds":"秒","optimized_by":"并由 Evan 进行优化","rights":"版权所有","site_posts":"共撰写了 %s 篇文章","site_wordcount":"共 %s 字","copyright":{"title":"标题","author":"作者","link":"链接","create_time":"创建于","update_time":"更新于","license_title":"版权声明","license_content":"本文章采用 %s 进行许可。","all_rights_reserved":"版权所有 &#169 %s，禁止转载。","public_domain":"本文为公有领域作品，可自由转载、引用。"},"ago":{"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"},"create_time":"创建","update_time":"更新","expired":"这篇文章最后更新于 %s 天前，内容可能已经过时。"};
     window.data = {"masonry":false};
@@ -316,37 +319,32 @@
 
                             <li class="navbar-item">
                                 <!-- Menu -->
-                                <a class="has-dropdown"
-                                   href="#"
-                                        onClick=&#34;return false;&#34;>
-                                    <i class="fa-solid fa-book fa-fw"></i>
-                                    面试
-                                    <i class="fa-solid fa-chevron-down fa-fw"></i>
+                                <a class=""
+                                   href="/links/"
+                                        >
+                                    <i class="fa-regular fa-link fa-fw"></i>
+                                    友链
+                                    
                                 </a>
 
                                 <!-- Submenu -->
                                 
-                                    <ul class="sub-menu">
-                                        
-                                            <li>
-                                                <a target="_blank" rel="noopener" href="https://xiaolincoding.com/">
-                                                    小林CODING
-                                                </a>
-                                            </li>
-                                        
-                                            <li>
-                                                <a target="_blank" rel="noopener" href="https://javabetter.cn/">
-                                                    沉默王二
-                                                </a>
-                                            </li>
-                                        
-                                            <li>
-                                                <a target="_blank" rel="noopener" href="https://codetop.cc/">
-                                                    算法
-                                                </a>
-                                            </li>
-                                        
-                                    </ul>
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/about/"
+                                        >
+                                    <i class="fa-regular fa-user fa-fw"></i>
+                                    关于
+                                    
+                                </a>
+
+                                <!-- Submenu -->
                                 
                             </li>
                     
@@ -477,39 +475,40 @@
                 
                     
 
-                    <li class="drawer-navbar-item-sub text-base my-1.5 flex flex-col w-full">
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
                         
-                        <div class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary cursor-pointer text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
-                             navbar-data-toggle="submenu-面试"
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/links/"
                         >
                             <span>
-                                面试
+                                友链
                             </span>
                             
-                                <i class="fa-solid fa-chevron-right fa-sm fa-fw transition-all"></i>
+                                <i class="fa-regular fa-link fa-sm fa-fw"></i>
                             
-                        </div>
+                        </a>
                         
 
                         
-                            <div class="flex-col items-start px-2 py-2 hidden" data-target="submenu-面试">
-                                
-                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
-                                        <a class=" text-third-text-color text-xl"
-                                           target="_blank" rel="noopener" href="https://xiaolincoding.com/">小林CODING</a>
-                                    </div>
-                                
-                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
-                                        <a class=" text-third-text-color text-xl"
-                                           target="_blank" rel="noopener" href="https://javabetter.cn/">沉默王二</a>
-                                    </div>
-                                
-                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
-                                        <a class=" text-third-text-color text-xl"
-                                           target="_blank" rel="noopener" href="https://codetop.cc/">算法</a>
-                                    </div>
-                                
-                            </div>
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/about/"
+                        >
+                            <span>
+                                关于
+                            </span>
+                            
+                                <i class="fa-regular fa-user fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
                         
                     </li>
             
@@ -521,16 +520,18 @@
                     
                     
                     
+                    
+                    
             
         </ul>
 
         <div class="statistics flex justify-around my-2.5">
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">3</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">30</div>
         <div class="label text-third-text-color text-sm">标签</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">3</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">6</div>
         <div class="label text-third-text-color text-sm">分类</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
@@ -557,7 +558,7 @@
 		<div class="article-title relative w-full">
 			
 			<div class="w-full flex items-center pt-6 justify-start">
-				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">手写Spring框架Day1</h1>
+				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">手写 Spring 框架（Day 1）：容器创建与 Bean 扫描</h1>
 			</div>
 			
 		</div>
@@ -585,8 +586,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2025-10-02 03:17</span>
-            <span class="mobile">2025-10-02 03:17</span>
+            <span class="desktop">2026-12-17 02:09:25</span>
+            <span class="mobile">2026-12-17 02:09:25</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -600,7 +601,17 @@
                     
                         
                         <li>
-                            <a href="/categories/Spring/">Spring</a>&nbsp;
+                            <a href="/categories/Java-%E5%90%8E%E7%AB%AF/">Java 后端</a>&nbsp;
+                        </li>
+                    
+                    
+                
+                    
+                        
+                            <li>></li>
+                        
+                        <li>
+                            <a href="/categories/Java-%E5%90%8E%E7%AB%AF/Spring-%E6%BA%90%E7%A0%81/">Spring 源码</a>&nbsp;
                         </li>
                     
                     
@@ -614,7 +625,19 @@
             <ul>
                 
                     <li>
-                        <a href="/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/">底层原理</a>&nbsp;
+                        <a href="/tags/Spring/">Spring</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E6%89%8B%E5%86%99%E6%A1%86%E6%9E%B6/">手写框架</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/IoC/">IoC</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/BeanDefinition/">BeanDefinition</a>&nbsp;
                     </li>
                 
             </ul>
@@ -624,12 +647,12 @@
     
     
         <span class="article-wordcount article-meta-item">
-            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>2.3k 字</span>
+            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>1.5k 字</span>
         </span>
     
     
         <span class="article-min2read article-meta-item">
-            <i class="fa-regular fa-clock"></i>&nbsp;<span>9 分钟</span>
+            <i class="fa-regular fa-clock"></i>&nbsp;<span>7 分钟</span>
         </span>
     
     
@@ -648,60 +671,75 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<p>开始探究Spring啦！先从最简单最原理的部分写起。</p>
-<h3 id="第一步-创建Spring容器"><a href="#第一步-创建Spring容器" class="headerlink" title="第一步 创建Spring容器"></a>第一步 创建Spring容器</h3><p>日常使用的有根据路径拿到配置的容器类（ClassPathXmlApplicationContext），也有根据java配置类拿到配置的容器类（AnnotationConfigApplicationContext）。今天手写的是根据配置的Spring容器。<br>创建容器类SwissApplicationContext。里面先写上一个成员变量，也就是指定的配置类：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> Class configClass;</span><br></pre></td></tr></table></figure></div>
-<p>创建一个类用来当作配置类，命名为AppConfig。<br>配置类嘛，肯定有个配置类的注解，标志一下扫描的路径，也就是@ComponentScan。写出这个注解，加到配置类的头上：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@ComponentScan(&quot;com.swiss.service&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">AppConfig</span> &#123;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>然后我们创建一个用来当作bean的类UserService。当然，要注册成bean，最简单的一个注解就是@Component了。同样创建出来加到UserService头上。<br>这两个注解目前都只有一个默认的value属性，一个定义扫描路径，一个定义bean的名字。<br>现在可以回到容器SwissApplicationContext上了。容器容器，肯定是要拿bean的嘛，所以肯定有一个getBean方法。所以创建一个暂时返回null的getBean，后续补充。</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> Object <span class="title function_">getBean</span><span class="params">(String beanName)</span> &#123;</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">null</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>新建Test类，把容器new出来。</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">SwissApplicationContext</span> <span class="variable">swissApplicationContext</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">SwissApplicationContext</span>(AppConfig.class);</span><br></pre></td></tr></table></figure></div>
-<p>然后写一个getBean：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">UserService</span> <span class="variable">userService</span> <span class="operator">=</span> (UserService) swissApplicationContext.getBean(<span class="string">&quot;userService&quot;</span>);</span><br></pre></td></tr></table></figure></div>
-<p>当然这个getBean只是一个暂时的。毕竟bean的类型还需要确定嘛。<br>到这里，前置的Spring容器创建准备就做好了。</p>
-<h3 id="第二步-开始扫描"><a href="#第二步-开始扫描" class="headerlink" title="第二步 开始扫描"></a>第二步 开始扫描</h3><p>我们知道，在容器创建的时候，就要开始进行bean的创建了。那么第一步肯定是发现bean吧，所以肯定在构造函数里面开始进行扫描。<br>这个时候就用到了配置类：配置类的顶着@ComponentScan注解，告诉Spring容器应该在哪里去扫描bean，就像上面写的一样：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@ComponentScan(&quot;com.swiss.service&quot;)</span></span><br></pre></td></tr></table></figure></div>
-<p>所以首先就得获得这个配置类告诉我们的包路径了。容器里面已经有一个配置类的成员变量实例了，直接拿来用：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (configClass.isAnnotationPresent(ComponentScan.class)) &#123;&#125;</span><br></pre></td></tr></table></figure></div>
-<p>存在ComponentScan注解，再获取扫描包路径：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">ComponentScan</span> <span class="variable">componentScanAnnotation</span> <span class="operator">=</span> (ComponentScan) configClass.getAnnotation(ComponentScan.class);</span><br><span class="line"><span class="type">String</span> <span class="variable">path</span> <span class="operator">=</span> componentScanAnnotation.value(); <span class="comment">//获得扫描路径 com.swiss.service</span></span><br></pre></td></tr></table></figure></div>
-<p>但是现在就有一个问题了：扫描的内容应该是编译出来的class文件，因为运行时环境只加载.class文件，并且Spring依赖Java反射机制，所以这个路径需要做一些处理才能得到真正的编译出class文件的路径。</p>
-<h4 id="step1：把路径里面的”-”改为”-“。"><a href="#step1：把路径里面的”-”改为”-“。" class="headerlink" title="step1：把路径里面的”.”改为”&#x2F;“。"></a>step1：把路径里面的”.”改为”&#x2F;“。</h4><div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">path = path.replace(<span class="string">&quot;.&quot;</span>, <span class="string">&quot;/&quot;</span>);<span class="comment">//com/swiss/service</span></span><br></pre></td></tr></table></figure></div>
-<h4 id="step2：（最重要）通过类加载器得到class资源存放路径，因为JVM会通过类路径（classpath）来查找-class文件和资源文件。"><a href="#step2：（最重要）通过类加载器得到class资源存放路径，因为JVM会通过类路径（classpath）来查找-class文件和资源文件。" class="headerlink" title="step2：（最重要）通过类加载器得到class资源存放路径，因为JVM会通过类路径（classpath）来查找.class文件和资源文件。"></a>step2：（最重要）通过类加载器得到class资源存放路径，因为JVM会通过类路径（classpath）来查找.class文件和资源文件。</h4><div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">ClassLoader</span> <span class="variable">classLoader</span> <span class="operator">=</span> SwissApplicationContext.class.getClassLoader();</span><br><span class="line"><span class="type">URL</span> <span class="variable">resource</span> <span class="operator">=</span> classLoader.getResource(path);</span><br></pre></td></tr></table></figure></div>
-<p>如果路径中有空格等非全英文路径情况，记得URL解析一下：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">String decodedPath;</span><br><span class="line"><span class="keyword">try</span> &#123;</span><br><span class="line">    decodedPath = URLDecoder.decode(resource.getFile(), String.valueOf(StandardCharsets.UTF_8));</span><br><span class="line">&#125; <span class="keyword">catch</span> (UnsupportedEncodingException e) &#123;</span><br><span class="line">    System.out.println(<span class="string">&quot;URL错误！&quot;</span>);</span><br><span class="line">    <span class="keyword">return</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>如果没有的话，直接File file &#x3D; new File(resource.getFile());即可，否则传入解析后的URL。<br>这个时候存放class文件的File文件夹就被我们获取到了。我们可以遍历文件，判断哪些是.class文件，然后进一步处理。</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (file.isDirectory()) &#123;</span><br><span class="line">    File[] list = file.listFiles();</span><br><span class="line">    <span class="keyword">for</span> (File f : list) &#123;</span><br><span class="line">        <span class="type">String</span> <span class="variable">fileName</span> <span class="operator">=</span> f.getAbsolutePath();</span><br><span class="line">        <span class="keyword">if</span> (fileName.endsWith(<span class="string">&quot;.class&quot;</span>)) &#123;</span><br><span class="line">                        </span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>接着，如果是class文件，要怎么办呢？就得开始确定这个类是否为bean了吧。<br>我们知道，bean是通过@Component注解指定的，所以我们只需要确定类上有没有这个注解。那又怎么拿到这个class对象呢？<br>找找前面，我们发现有一个classloader已经被我们定义好了。那直接把这个类的全限定名丢进去load，不就得到这个class对象了吗？<br>这个时候，我们就可以判断是否有注解声明啦。</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">try</span> &#123;</span><br><span class="line">    <span class="comment">//这边需要传入一个类的全限定名字，如com.swiss.service.UserService，这边为了省事，就写死，实际上应该要去完成一个灵活的路径拆分得到全限定名字</span></span><br><span class="line">    <span class="type">String</span> <span class="variable">className</span> <span class="operator">=</span> fileName.substring(fileName.indexOf(<span class="string">&quot;com&quot;</span>), fileName.indexOf(<span class="string">&quot;.class&quot;</span>));</span><br><span class="line">    className = className.replace(<span class="string">&quot;\\&quot;</span>, <span class="string">&quot;.&quot;</span>);</span><br><span class="line">    System.out.println(className);</span><br><span class="line">    Class&lt;?&gt; clazz = classLoader.loadClass(className);</span><br><span class="line">    <span class="keyword">if</span> (clazz.isAnnotationPresent(Component.class)) &#123;</span><br><span class="line">        <span class="comment">//说明这是一个bean</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125; <span class="keyword">catch</span> (ClassNotFoundException e) &#123;</span><br><span class="line">    System.out.println(<span class="string">&quot;获取是否为bean时，加载类失败！&quot;</span>);</span><br><span class="line">    <span class="keyword">return</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>扫描的原理也就到这里结束咯。</p>
-<h3 id="第三步-BeanDefinition的生成"><a href="#第三步-BeanDefinition的生成" class="headerlink" title="第三步 BeanDefinition的生成"></a>第三步 BeanDefinition的生成</h3><p>在上一步中，我们判断到了某一个类是否为一个bean，那么接下来是不是应该要开始创建实例存储了呢？<br>当然不急！虽然还没写之前还有所耳闻，Spring里面是单例bean；但是bean也是可以多例的。为了标识这个bean是否需要多例，需要一个@Scope注解。</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Target(ElementType.TYPE)</span></span><br><span class="line"><span class="meta">@Retention(RetentionPolicy.RUNTIME)</span></span><br><span class="line"><span class="keyword">public</span> <span class="meta">@interface</span> Scope &#123;</span><br><span class="line"></span><br><span class="line">    String <span class="title function_">value</span><span class="params">()</span> <span class="keyword">default</span> <span class="string">&quot;&quot;</span>;</span><br><span class="line"></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>对于之前的UserService，我们加上这个注解：</p>
+			<p>从这篇文章开始，我们一步步手写一个极简版 Spring 框架，通过自己写代码把 IoC 容器最核心的底层逻辑彻底跑通。第一天先聚焦<strong>容器初始化、包扫描、<code>BeanDefinition</code> 注册以及 <code>getBean</code> 实例化</strong>。</p>
+<h2 id="一、搭建容器骨架"><a href="#一、搭建容器骨架" class="headerlink" title="一、搭建容器骨架"></a>一、搭建容器骨架</h2><p>日常开发中，Spring 常见的容器实现有按 XML 路径加载的 <code>ClassPathXmlApplicationContext</code>，以及按 Java 配置类加载的 <code>AnnotationConfigApplicationContext</code>。这里我们参照后者，手写一个基于配置类的容器 <code>SwissApplicationContext</code>。</p>
+<p>先在容器中保存传入的配置类：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">SwissApplicationContext</span> &#123;</span><br><span class="line">    <span class="keyword">private</span> Class&lt;?&gt; configClass;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="title function_">SwissApplicationContext</span><span class="params">(Class&lt;?&gt; configClass)</span> &#123;</span><br><span class="line">        <span class="built_in">this</span>.configClass = configClass;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> Object <span class="title function_">getBean</span><span class="params">(String beanName)</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="literal">null</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<p>接着准备两个核心自定义注解与测试类：</p>
+<ul>
+<li><code>@ComponentScan</code>：标注在配置类上，通过 <code>value</code> 指定要扫描的包路径；</li>
+<li><code>@Component</code>：标注在普通类上，标识它是一个需要交给容器管理的 Bean（<code>value</code> 可选，用于自定义 Bean 名称）。</li>
+</ul>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@ComponentScan(&quot;com.swiss.service&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">AppConfig</span> &#123;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="meta">@Component</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">UserService</span> &#123;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<p>在测试类中初始化容器并预留 <code>getBean</code> 调用：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Test</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        <span class="type">SwissApplicationContext</span> <span class="variable">context</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">SwissApplicationContext</span>(AppConfig.class);</span><br><span class="line">        <span class="type">UserService</span> <span class="variable">userService</span> <span class="operator">=</span> (UserService) context.getBean(<span class="string">&quot;userService&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<p>到这里，容器的基础骨架就搭建完成了。</p>
+<hr>
+<h2 id="二、实现包路径扫描"><a href="#二、实现包路径扫描" class="headerlink" title="二、实现包路径扫描"></a>二、实现包路径扫描</h2><p>容器构造时，首要任务是把配置类指定包下的 Bean 扫描出来。</p>
+<h3 id="1-解析-ComponentScan-路径"><a href="#1-解析-ComponentScan-路径" class="headerlink" title="1. 解析 @ComponentScan 路径"></a>1. 解析 <code>@ComponentScan</code> 路径</h3><p>先判断 <code>configClass</code> 上是否存在 <code>@ComponentScan</code> 注解，若存在则取出配置的包名：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (configClass.isAnnotationPresent(ComponentScan.class)) &#123;</span><br><span class="line">    <span class="type">ComponentScan</span> <span class="variable">componentScanAnnotation</span> <span class="operator">=</span> configClass.getAnnotation(ComponentScan.class);</span><br><span class="line">    <span class="type">String</span> <span class="variable">path</span> <span class="operator">=</span> componentScanAnnotation.value(); <span class="comment">// 例如 &quot;com.swiss.service&quot;</span></span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<h3 id="2-定位编译后的-class-文件目录"><a href="#2-定位编译后的-class-文件目录" class="headerlink" title="2. 定位编译后的 .class 文件目录"></a>2. 定位编译后的 <code>.class</code> 文件目录</h3><p>Java 运行时加载的是编译后的 <code>.class</code> 字节码文件，我们需要把包名转为路径，再通过类加载器定位到 <code>classpath</code> 下的真实目录：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">// 1. 将包名中的 &quot;.&quot; 替换为 &quot;/&quot;</span></span><br><span class="line">path = path.replace(<span class="string">&quot;.&quot;</span>, <span class="string">&quot;/&quot;</span>); <span class="comment">// &quot;com/swiss/service&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="comment">// 2. 通过 ClassLoader 获取对应的资源 URL</span></span><br><span class="line"><span class="type">ClassLoader</span> <span class="variable">classLoader</span> <span class="operator">=</span> SwissApplicationContext.class.getClassLoader();</span><br><span class="line"><span class="type">URL</span> <span class="variable">resource</span> <span class="operator">=</span> classLoader.getResource(path);</span><br></pre></td></tr></table></figure></div>
+
+<p>如果项目所在目录包含空格或中文等非 ASCII 字符，记得先用 <code>URLDecoder</code> 解码：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">String decodedPath;</span><br><span class="line"><span class="keyword">try</span> &#123;</span><br><span class="line">    decodedPath = URLDecoder.decode(resource.getFile(), StandardCharsets.UTF_8.name());</span><br><span class="line">&#125; <span class="keyword">catch</span> (UnsupportedEncodingException e) &#123;</span><br><span class="line">    <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">RuntimeException</span>(<span class="string">&quot;扫描路径解码失败&quot;</span>, e);</span><br><span class="line">&#125;</span><br><span class="line"><span class="type">File</span> <span class="variable">dir</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">File</span>(decodedPath);</span><br></pre></td></tr></table></figure></div>
+
+<h3 id="3-遍历目录并识别-Bean"><a href="#3-遍历目录并识别-Bean" class="headerlink" title="3. 遍历目录并识别 Bean"></a>3. 遍历目录并识别 Bean</h3><p>遍历目录中的 <code>.class</code> 文件，拼出类的全限定名后交给 <code>ClassLoader</code> 加载为 <code>Class</code> 对象，再判断是否带有 <code>@Component</code> 注解：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">if</span> (dir.isDirectory()) &#123;</span><br><span class="line">    File[] files = dir.listFiles();</span><br><span class="line">    <span class="keyword">for</span> (File f : files) &#123;</span><br><span class="line">        <span class="type">String</span> <span class="variable">fileName</span> <span class="operator">=</span> f.getAbsolutePath();</span><br><span class="line">        <span class="keyword">if</span> (fileName.endsWith(<span class="string">&quot;.class&quot;</span>)) &#123;</span><br><span class="line">            <span class="comment">// 示例中按 &quot;com&quot; 截取全限定名；实际生产框架应结合根路径动态解析</span></span><br><span class="line">            <span class="type">String</span> <span class="variable">className</span> <span class="operator">=</span> fileName.substring(fileName.indexOf(<span class="string">&quot;com&quot;</span>), fileName.indexOf(<span class="string">&quot;.class&quot;</span>));</span><br><span class="line">            className = className.replace(<span class="string">&quot;\\&quot;</span>, <span class="string">&quot;.&quot;</span>);</span><br><span class="line">            <span class="keyword">try</span> &#123;</span><br><span class="line">                Class&lt;?&gt; clazz = classLoader.loadClass(className);</span><br><span class="line">                <span class="keyword">if</span> (clazz.isAnnotationPresent(Component.class)) &#123;</span><br><span class="line">                    <span class="comment">// 识别为一个需要管理的 Bean</span></span><br><span class="line">                &#125;</span><br><span class="line">            &#125; <span class="keyword">catch</span> (ClassNotFoundException e) &#123;</span><br><span class="line">                <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">RuntimeException</span>(<span class="string">&quot;加载类失败: &quot;</span> + className, e);</span><br><span class="line">            &#125;</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<hr>
+<h2 id="三、构建-BeanDefinition"><a href="#三、构建-BeanDefinition" class="headerlink" title="三、构建 BeanDefinition"></a>三、构建 <code>BeanDefinition</code></h2><p>识别出 Bean 之后，不能立刻全部 <code>new</code> 出来，因为 Spring 中的 Bean 分为<strong>单例（<code>singleton</code>）</strong>和<strong>多例（<code>prototype</code>）</strong>。</p>
+<p>先定义 <code>@Scope</code> 注解来声明作用域：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Target(ElementType.TYPE)</span></span><br><span class="line"><span class="meta">@Retention(RetentionPolicy.RUNTIME)</span></span><br><span class="line"><span class="keyword">public</span> <span class="meta">@interface</span> Scope &#123;</span><br><span class="line">    String <span class="title function_">value</span><span class="params">()</span> <span class="keyword">default</span> <span class="string">&quot;&quot;</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<p>在 <code>UserService</code> 上演示标注为多例：</p>
 <div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Component</span></span><br><span class="line"><span class="meta">@Scope(&quot;prototype&quot;)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">UserService</span> &#123;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>prototype应该不陌生吧，就是多例。<br>标记好了bean的单多例情况，接下来难道就要开始创建了吗？也不是，Spring在真正实例化bean的前面还加了一个态：BeanDefinition，方便处理单多例情况。<br>那我们就着手写一个beanDefinition吧。也就是bean的定义。需要一些什么成员变量呢？<br>首先肯定是类型。class类型对象，然后就是scope，也就是单多例情况。先写这两个吧。</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">BeanDefinition</span> &#123;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">private</span> Class type;</span><br><span class="line">    <span class="keyword">private</span> String scope;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> Class <span class="title function_">getType</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> type;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">setType</span><span class="params">(Class type)</span> &#123;</span><br><span class="line">        <span class="built_in">this</span>.type = type;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> String <span class="title function_">getScope</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> scope;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">setScope</span><span class="params">(String scope)</span> &#123;</span><br><span class="line">        <span class="built_in">this</span>.scope = scope;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>这下我们就可以回头继续完成构造方法了，当判断到一个类是bean的时候，我们先对其进行定义，通过解析@Scope确定单多例和@Component确定bean的名字（如果没有，默认使用类名）：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">String</span> <span class="variable">beanName</span> <span class="operator">=</span> clazz.getAnnotation(Component.class).value();</span><br><span class="line"><span class="keyword">if</span> (beanName.isEmpty()) &#123; <span class="comment">//这边需要判断用户是否有指定bean名字，如果没有就应该使用默认规定变为驼峰，或者不变，如URLService就无需变化</span></span><br><span class="line">    beanName = Introspector.decapitalize(clazz.getSimpleName());</span><br><span class="line">&#125;</span><br><span class="line"><span class="type">BeanDefinition</span> <span class="variable">beanDefinition</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">BeanDefinition</span>();</span><br><span class="line"><span class="keyword">if</span> (clazz.isAnnotationPresent(Scope.class)) &#123;</span><br><span class="line">    <span class="type">Scope</span> <span class="variable">scopeAnnotation</span> <span class="operator">=</span> clazz.getAnnotation(Scope.class);</span><br><span class="line">    beanDefinition.setScope(scopeAnnotation.value());</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    beanDefinition.setScope(<span class="string">&quot;singleton&quot;</span>);</span><br><span class="line">&#125;</span><br><span class="line">beanDefinition.setType(clazz);</span><br></pre></td></tr></table></figure></div>
-<p>构建好了，把这个定义存起来就行了。在容器里面新定义一个线程安全哈希表，并加入：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> ConcurrentHashMap&lt;String, BeanDefinition&gt; beanDefinitionMap = <span class="keyword">new</span> <span class="title class_">ConcurrentHashMap</span>&lt;&gt;();</span><br><span class="line">beanDefinitionMap.put(beanName, beanDefinition);</span><br></pre></td></tr></table></figure></div>
-<p>好了，beanDefinition的定义就构建出来了。</p>
-<h3 id="第四步-完成getBean方法"><a href="#第四步-完成getBean方法" class="headerlink" title="第四步 完成getBean方法"></a>第四步 完成getBean方法</h3><p>我们现在已经有了一个存着beanDefinition的Map了，我们会发现有一些bean已经是单例的，那我们是不是可以考虑直接进行创建进行管理呢？<br>完全可以！继续在构造函数后面进行添加一些创建的内容。<br>注意：这一步我们并没有具体实现创建bean的流程，而是实现getBean的自身逻辑。<br>对于单例的bean，我们可以创建一个单例池来进行管理，然后我们直接在构造函数最后开始进行创建单例bean：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> ConcurrentHashMap&lt;String, Object&gt; singletonObjects = <span class="keyword">new</span> <span class="title class_">ConcurrentHashMap</span>&lt;&gt;();</span><br><span class="line"></span><br><span class="line"><span class="keyword">for</span> (String beanName : beanDefinitionMap.keySet()) &#123;</span><br><span class="line">    <span class="type">BeanDefinition</span> <span class="variable">beanDefinition</span> <span class="operator">=</span> beanDefinitionMap.get(beanName);</span><br><span class="line">    <span class="keyword">if</span> (beanDefinition.getScope().equals(<span class="string">&quot;singleton&quot;</span>)) &#123;</span><br><span class="line">        <span class="type">Object</span> <span class="variable">bean</span> <span class="operator">=</span> createBean(beanName, beanDefinition);<span class="comment">//createBean方法将在后面进行完成</span></span><br><span class="line">        singletonObjects.put(beanName, bean);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>这么一来，我们直接就有了单例的bean池。那getBean也就好说了：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> Object <span class="title function_">getBean</span><span class="params">(String beanName)</span> &#123;</span><br><span class="line">    <span class="type">BeanDefinition</span> <span class="variable">beanDefinition</span> <span class="operator">=</span> beanDefinitionMap.get(beanName);</span><br><span class="line">    <span class="keyword">if</span> (beanDefinition == <span class="literal">null</span>) &#123;</span><br><span class="line">        <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">NullPointerException</span>();</span><br><span class="line">    &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        <span class="type">String</span> <span class="variable">scope</span> <span class="operator">=</span> beanDefinition.getScope();</span><br><span class="line">        <span class="keyword">if</span> (scope.equals(<span class="string">&quot;singleton&quot;</span>)) &#123;</span><br><span class="line">            <span class="type">Object</span> <span class="variable">bean</span> <span class="operator">=</span> singletonObjects.get(beanName);</span><br><span class="line">            <span class="keyword">if</span> (bean == <span class="literal">null</span>) &#123;</span><br><span class="line">                bean = createBean(beanName, beanDefinition);</span><br><span class="line">                singletonObjects.put(beanName, bean);</span><br><span class="line">            &#125;</span><br><span class="line">            <span class="keyword">return</span> bean;</span><br><span class="line">        &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">            <span class="comment">//多例</span></span><br><span class="line">            <span class="keyword">return</span> createBean(beanName,beanDefinition);</span><br><span class="line">        &#125;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>getBean就是如此简单！</p>
-<h3 id="第五步-创建bean"><a href="#第五步-创建bean" class="headerlink" title="第五步 创建bean"></a>第五步 创建bean</h3><p>终于来到创建Bean的时候了。在上面遗留的createBean方法中，我们可以用反射轻松的实现实例化一个bean：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> Object <span class="title function_">createBean</span><span class="params">(String beanName, BeanDefinition beanDefinition)</span> &#123;</span><br><span class="line">    <span class="type">Class</span> <span class="variable">clazz</span> <span class="operator">=</span> beanDefinition.getType();</span><br><span class="line"></span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">        <span class="type">Object</span> <span class="variable">instance</span> <span class="operator">=</span> clazz.getConstructor().newInstance();</span><br><span class="line"></span><br><span class="line">        <span class="keyword">return</span> instance;</span><br><span class="line">    &#125; <span class="keyword">catch</span> (InstantiationException e) &#123;</span><br><span class="line">        <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">RuntimeException</span>(e);</span><br><span class="line">    &#125; <span class="keyword">catch</span> (IllegalAccessException e) &#123;</span><br><span class="line">        <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">RuntimeException</span>(e);</span><br><span class="line">    &#125; <span class="keyword">catch</span> (InvocationTargetException e) &#123;</span><br><span class="line">        <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">RuntimeException</span>(e);</span><br><span class="line">    &#125; <span class="keyword">catch</span> (NoSuchMethodException e) &#123;</span><br><span class="line">        <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">RuntimeException</span>(e);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>那么似乎到目前为之，一个可以使用的核心架构就出来了呢。在Test方法里面，我们开始测试：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Test</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line"></span><br><span class="line">        <span class="type">SwissApplicationContext</span> <span class="variable">swissApplicationContext</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">SwissApplicationContext</span>(AppConfig.class);</span><br><span class="line"></span><br><span class="line">        System.out.println(swissApplicationContext.getBean(<span class="string">&quot;userService&quot;</span>));</span><br><span class="line">        System.out.println(swissApplicationContext.getBean(<span class="string">&quot;userService&quot;</span>));</span><br><span class="line">        System.out.println(swissApplicationContext.getBean(<span class="string">&quot;userService&quot;</span>));</span><br><span class="line">        System.out.println(swissApplicationContext.getBean(<span class="string">&quot;userService&quot;</span>));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;    </span><br></pre></td></tr></table></figure></div>
-<p>看输出结果：</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">com.swiss.service.UserService@60e53b93</span><br><span class="line">com.swiss.service.UserService@60e53b93</span><br><span class="line">com.swiss.service.UserService@60e53b93</span><br><span class="line">com.swiss.service.UserService@60e53b93</span><br></pre></td></tr></table></figure></div>
-<p>果然是单例！那再把Scope换成prototype呢：</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">com.swiss.service.UserService@5e2de80c</span><br><span class="line">com.swiss.service.UserService@1d44bcfa</span><br><span class="line">com.swiss.service.UserService@266474c2</span><br><span class="line">com.swiss.service.UserService@6f94fa3e</span><br></pre></td></tr></table></figure></div>
-<p>是多例，成功了。 </p>
-<p>到这里，第一天的核心的内容也就结束了。</p>
+
+<p>为了把“解析类元数据”与“真正实例化对象”解耦，Spring 在中间引入了 <strong><code>BeanDefinition</code>（Bean 定义）</strong>。我们先给它加上最基础的两个属性——<code>type</code>（类型）和 <code>scope</code>（作用域）：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">BeanDefinition</span> &#123;</span><br><span class="line">    <span class="keyword">private</span> Class&lt;?&gt; type;</span><br><span class="line">    <span class="keyword">private</span> String scope;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> Class&lt;?&gt; getType() &#123;</span><br><span class="line">        <span class="keyword">return</span> type;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">setType</span><span class="params">(Class&lt;?&gt; type)</span> &#123;</span><br><span class="line">        <span class="built_in">this</span>.type = type;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> String <span class="title function_">getScope</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> scope;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">setScope</span><span class="params">(String scope)</span> &#123;</span><br><span class="line">        <span class="built_in">this</span>.scope = scope;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<p>回到扫描逻辑中，解析 <code>@Component</code> 指定的名称（若未指定，则用 <code>Introspector.decapitalize</code> 按驼峰规则自动生成默认名称，例如 <code>UserService</code> → <code>userService</code>，而 <code>URLService</code> 保持不变），再解析 <code>@Scope</code>（缺省为 <code>singleton</code>），将生成的 <code>BeanDefinition</code> 存入容器的 <code>beanDefinitionMap</code>：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="keyword">final</span> ConcurrentHashMap&lt;String, BeanDefinition&gt; beanDefinitionMap = <span class="keyword">new</span> <span class="title class_">ConcurrentHashMap</span>&lt;&gt;();</span><br></pre></td></tr></table></figure></div>
+
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="type">String</span> <span class="variable">beanName</span> <span class="operator">=</span> clazz.getAnnotation(Component.class).value();</span><br><span class="line"><span class="keyword">if</span> (beanName.isEmpty()) &#123;</span><br><span class="line">    beanName = Introspector.decapitalize(clazz.getSimpleName());</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="type">BeanDefinition</span> <span class="variable">beanDefinition</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">BeanDefinition</span>();</span><br><span class="line">beanDefinition.setType(clazz);</span><br><span class="line"><span class="keyword">if</span> (clazz.isAnnotationPresent(Scope.class)) &#123;</span><br><span class="line">    beanDefinition.setScope(clazz.getAnnotation(Scope.class).value());</span><br><span class="line">&#125; <span class="keyword">else</span> &#123;</span><br><span class="line">    beanDefinition.setScope(<span class="string">&quot;singleton&quot;</span>);</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line">beanDefinitionMap.put(beanName, beanDefinition);</span><br></pre></td></tr></table></figure></div>
+
+<hr>
+<h2 id="四、维护单例池并实现-getBean"><a href="#四、维护单例池并实现-getBean" class="headerlink" title="四、维护单例池并实现 getBean"></a>四、维护单例池并实现 <code>getBean</code></h2><p>扫描完成后，<code>beanDefinitionMap</code> 中已经记录了所有 Bean 的元数据。接下来我们在容器中定义一个单例池 <code>singletonObjects</code>，并在构造方法末尾预先创建所有单例 Bean：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> <span class="keyword">final</span> ConcurrentHashMap&lt;String, Object&gt; singletonObjects = <span class="keyword">new</span> <span class="title class_">ConcurrentHashMap</span>&lt;&gt;();</span><br></pre></td></tr></table></figure></div>
+
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> (String beanName : beanDefinitionMap.keySet()) &#123;</span><br><span class="line">    <span class="type">BeanDefinition</span> <span class="variable">beanDefinition</span> <span class="operator">=</span> beanDefinitionMap.get(beanName);</span><br><span class="line">    <span class="keyword">if</span> (<span class="string">&quot;singleton&quot;</span>.equals(beanDefinition.getScope())) &#123;</span><br><span class="line">        <span class="type">Object</span> <span class="variable">bean</span> <span class="operator">=</span> createBean(beanName, beanDefinition);</span><br><span class="line">        singletonObjects.put(beanName, bean);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<p>有了 <code>beanDefinitionMap</code> 和 <code>singletonObjects</code>，<code>getBean</code> 方法的逻辑就非常清晰了：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> Object <span class="title function_">getBean</span><span class="params">(String beanName)</span> &#123;</span><br><span class="line">    <span class="type">BeanDefinition</span> <span class="variable">beanDefinition</span> <span class="operator">=</span> beanDefinitionMap.get(beanName);</span><br><span class="line">    <span class="keyword">if</span> (beanDefinition == <span class="literal">null</span>) &#123;</span><br><span class="line">        <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">NullPointerException</span>(<span class="string">&quot;未找到对应的 Bean: &quot;</span> + beanName);</span><br><span class="line">    &#125;</span><br><span class="line">    <span class="keyword">if</span> (<span class="string">&quot;singleton&quot;</span>.equals(beanDefinition.getScope())) &#123;</span><br><span class="line">        <span class="type">Object</span> <span class="variable">bean</span> <span class="operator">=</span> singletonObjects.get(beanName);</span><br><span class="line">        <span class="keyword">if</span> (bean == <span class="literal">null</span>) &#123;</span><br><span class="line">            bean = createBean(beanName, beanDefinition);</span><br><span class="line">            singletonObjects.put(beanName, bean);</span><br><span class="line">        &#125;</span><br><span class="line">        <span class="keyword">return</span> bean;</span><br><span class="line">    &#125; <span class="keyword">else</span> &#123;</span><br><span class="line">        <span class="comment">// 多例 Bean 每次获取都重新创建</span></span><br><span class="line">        <span class="keyword">return</span> createBean(beanName, beanDefinition);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<hr>
+<h2 id="五、通过反射实现-createBean-并验证"><a href="#五、通过反射实现-createBean-并验证" class="headerlink" title="五、通过反射实现 createBean 并验证"></a>五、通过反射实现 <code>createBean</code> 并验证</h2><p>先用无参构造反射实现最基础的 <code>createBean</code>（依赖注入、后置处理器与 AOP 会在后续文章逐步补齐）：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">private</span> Object <span class="title function_">createBean</span><span class="params">(String beanName, BeanDefinition beanDefinition)</span> &#123;</span><br><span class="line">    Class&lt;?&gt; clazz = beanDefinition.getType();</span><br><span class="line">    <span class="keyword">try</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> clazz.getConstructor().newInstance();</span><br><span class="line">    &#125; <span class="keyword">catch</span> (ReflectiveOperationException e) &#123;</span><br><span class="line">        <span class="keyword">throw</span> <span class="keyword">new</span> <span class="title class_">RuntimeException</span>(<span class="string">&quot;创建 Bean 失败: &quot;</span> + beanName, e);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<p>运行测试类连续获取 4 次 <code>userService</code>：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">Test</span> &#123;</span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">main</span><span class="params">(String[] args)</span> &#123;</span><br><span class="line">        <span class="type">SwissApplicationContext</span> <span class="variable">context</span> <span class="operator">=</span> <span class="keyword">new</span> <span class="title class_">SwissApplicationContext</span>(AppConfig.class);</span><br><span class="line">        System.out.println(context.getBean(<span class="string">&quot;userService&quot;</span>));</span><br><span class="line">        System.out.println(context.getBean(<span class="string">&quot;userService&quot;</span>));</span><br><span class="line">        System.out.println(context.getBean(<span class="string">&quot;userService&quot;</span>));</span><br><span class="line">        System.out.println(context.getBean(<span class="string">&quot;userService&quot;</span>));</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<p>默认单例模式下，4 次打印的是同一个对象地址：</p>
+<div class="code-container" data-rel="Text"><figure class="iseeu highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">com.swiss.service.UserService@60e53b93</span><br><span class="line">com.swiss.service.UserService@60e53b93</span><br><span class="line">com.swiss.service.UserService@60e53b93</span><br><span class="line">com.swiss.service.UserService@60e53b93</span><br></pre></td></tr></table></figure></div>
+
+<p>将 <code>UserService</code> 标注为 <code>@Scope(&quot;prototype&quot;)</code> 后再次运行，每次都返回了新实例：</p>
+<div class="code-container" data-rel="Text"><figure class="iseeu highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">com.swiss.service.UserService@5e2de80c</span><br><span class="line">com.swiss.service.UserService@1d44bcfa</span><br><span class="line">com.swiss.service.UserService@266474c2</span><br><span class="line">com.swiss.service.UserService@6f94fa3e</span><br></pre></td></tr></table></figure></div>
+
+<p>到这里，第一天的容器骨架、包扫描、<code>BeanDefinition</code> 与单多例管理就全部跑通了。下一篇我们将在此基础上实现依赖注入（DI）、生命周期回调和 AOP 代理。</p>
 
 		</div>
 
@@ -709,14 +747,14 @@
 		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
 			<div class="article-copyright-info-container">
     <ul>
-        <li><strong>标题:</strong> 手写Spring框架Day1</li>
+        <li><strong>标题:</strong> 手写 Spring 框架（Day 1）：容器创建与 Bean 扫描</li>
         <li><strong>作者:</strong> ylnxwlp</li>
         <li><strong>创建于
                 :</strong> 2025-10-01 17:24:20</li>
         
             <li>
                 <strong>更新于
-                    :</strong> 2025-10-02 03:00:17
+                    :</strong> 2026-12-17 02:09:25
             </li>
         
         <li>
@@ -742,7 +780,19 @@
 		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
 			
 			<li class="tag-item mx-0.5">
-				<a href="/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/">#底层原理</a>&nbsp;
+				<a href="/tags/Spring/">#Spring</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E6%89%8B%E5%86%99%E6%A1%86%E6%9E%B6/">#手写框架</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/IoC/">#IoC</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/BeanDefinition/">#BeanDefinition</a>&nbsp;
 			</li>
 			
 		</ul>
@@ -759,7 +809,7 @@
 						<i class="fa-solid fa-chevron-left"></i>
 					</span>
 					<span class="title flex justify-center items-center">
-						<span class="post-nav-title-item truncate max-w-48">手写Spring框架Day2</span>
+						<span class="post-nav-title-item truncate max-w-48">手写 Spring 框架（Day 2）：依赖注入、生命周期回调与 AOP 代理</span>
 						<span class="post-nav-item">上一篇</span>
 					</span>
 				</a>
@@ -769,7 +819,7 @@
 			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
 				<a class="next" rel="next" href="/2025/06/17/SQL%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0/">
 					<span class="title flex justify-center items-center">
-						<span class="post-nav-title-item truncate max-w-48">SQL窗口函数的使用</span>
+						<span class="post-nav-title-item truncate max-w-48">SQL 窗口函数详解与实战</span>
 						<span class="post-nav-item">下一篇</span>
 					</span>
 					<span class="right arrow-icon flex justify-center items-center">
@@ -852,8 +902,8 @@
 		<div class="post-toc-wrap">
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
-		<div class="page-title">手写Spring框架Day1</div>
-		<ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E6%AD%A5-%E5%88%9B%E5%BB%BASpring%E5%AE%B9%E5%99%A8"><span class="nav-text">第一步 创建Spring容器</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E6%AD%A5-%E5%BC%80%E5%A7%8B%E6%89%AB%E6%8F%8F"><span class="nav-text">第二步 开始扫描</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%B8%89%E6%AD%A5-BeanDefinition%E7%9A%84%E7%94%9F%E6%88%90"><span class="nav-text">第三步 BeanDefinition的生成</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E5%9B%9B%E6%AD%A5-%E5%AE%8C%E6%88%90getBean%E6%96%B9%E6%B3%95"><span class="nav-text">第四步 完成getBean方法</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AC%AC%E4%BA%94%E6%AD%A5-%E5%88%9B%E5%BB%BAbean"><span class="nav-text">第五步 创建bean</span></a></li></ol>
+		<div class="page-title">手写 Spring 框架（Day 1）：容器创建与 Bean 扫描</div>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%90%AD%E5%BB%BA%E5%AE%B9%E5%99%A8%E9%AA%A8%E6%9E%B6"><span class="nav-text">一、搭建容器骨架</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81%E5%AE%9E%E7%8E%B0%E5%8C%85%E8%B7%AF%E5%BE%84%E6%89%AB%E6%8F%8F"><span class="nav-text">二、实现包路径扫描</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-%E8%A7%A3%E6%9E%90-ComponentScan-%E8%B7%AF%E5%BE%84"><span class="nav-text">1. 解析 @ComponentScan 路径</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%AE%9A%E4%BD%8D%E7%BC%96%E8%AF%91%E5%90%8E%E7%9A%84-class-%E6%96%87%E4%BB%B6%E7%9B%AE%E5%BD%95"><span class="nav-text">2. 定位编译后的 .class 文件目录</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E9%81%8D%E5%8E%86%E7%9B%AE%E5%BD%95%E5%B9%B6%E8%AF%86%E5%88%AB-Bean"><span class="nav-text">3. 遍历目录并识别 Bean</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E6%9E%84%E5%BB%BA-BeanDefinition"><span class="nav-text">三、构建 BeanDefinition</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81%E7%BB%B4%E6%8A%A4%E5%8D%95%E4%BE%8B%E6%B1%A0%E5%B9%B6%E5%AE%9E%E7%8E%B0-getBean"><span class="nav-text">四、维护单例池并实现 getBean</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81%E9%80%9A%E8%BF%87%E5%8F%8D%E5%B0%84%E5%AE%9E%E7%8E%B0-createBean-%E5%B9%B6%E9%AA%8C%E8%AF%81"><span class="nav-text">五、通过反射实现 createBean 并验证</span></a></li></ol>
 
 	</div>
 </div>
@@ -887,7 +937,7 @@
                     </span>
                     
                         <span>
-                            共 22.9k 字
+                            共 18.4k 字
                         </span>
                     
                 </p>

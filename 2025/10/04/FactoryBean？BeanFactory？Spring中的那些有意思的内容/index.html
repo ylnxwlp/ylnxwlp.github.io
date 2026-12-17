@@ -87,18 +87,22 @@
         
         <meta name="description" content="记录后端开发、Spring、Elasticsearch 与计算机基础的学习笔记与思考。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="FactoryBean？BeanFactory？Spring中的那些有意思的内容">
+<meta property="og:title" content="BeanFactory 与 FactoryBean 辨析及 Spring 核心扩展点">
 <meta property="og:url" content="https://www.swissroll.homes/2025/10/04/FactoryBean%EF%BC%9FBeanFactory%EF%BC%9FSpring%E4%B8%AD%E7%9A%84%E9%82%A3%E4%BA%9B%E6%9C%89%E6%84%8F%E6%80%9D%E7%9A%84%E5%86%85%E5%AE%B9/index.html">
 <meta property="og:site_name" content="和ミカの秘密学習小屋">
 <meta property="og:description" content="记录后端开发、Spring、Elasticsearch 与计算机基础的学习笔记与思考。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg">
+<meta property="og:image" content="https://www.swissroll.homes/images/banner-dark.jpg">
 <meta property="article:published_time" content="2025-10-05T02:19:59.000Z">
-<meta property="article:modified_time" content="2025-10-26T08:16:30.727Z">
+<meta property="article:modified_time" content="2026-12-17T07:09:24.997Z">
 <meta property="article:author" content="ylnxwlp">
-<meta property="article:tag" content="底层原理">
+<meta property="article:tag" content="面试高频">
+<meta property="article:tag" content="Spring">
+<meta property="article:tag" content="FactoryBean">
+<meta property="article:tag" content="BeanFactory">
+<meta property="article:tag" content="扩展点">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg">
+<meta name="twitter:image" content="https://www.swissroll.homes/images/banner-dark.jpg">
     
     
     <!--- Icon Part-->
@@ -110,7 +114,7 @@
     
     <title>
         
-            FactoryBean？BeanFactory？Spring中的那些有意思的内容 | 和ミカの秘密学習小屋
+            BeanFactory 与 FactoryBean 辨析及 Spring 核心扩展点 | 和ミカの秘密学習小屋
         
     </title>
 
@@ -159,7 +163,7 @@
 
     <script id="hexo-configurations">
     window.config = {"hostname":"www.swissroll.homes","root":"/","language":"zh-CN","path":"search.json"};
-    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.78,"image_border_radius":"14px","image_alignment":"center","image_caption":true,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":["菲比啾比！"]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"tokyo-night-dark"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":true,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#F472B6","secondary":null,"default_mode":"dark"},"global":{"fonts":{"chinese":{"enable":true,"family":"LXGW WenKai Screen","url":"https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaiscreen/result.css"},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":true,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":"什亭之匣连接中……"},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg","dark":"https://pro11.oss-cn-hangzhou.aliyuncs.com/2f2043da655648bab2ef85094213aad.jpg"},"title":"秘密学習小屋の使用日記","subtitle":{"text":["这次又该记录些什么呢？","在安静的角落，记下每一次思考与成长。"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":95,"backing_speed":65,"starting_delay":500,"backing_delay":2400,"loop":true,"smart_backspace":true},"text_color":{"light":"#FFFFFF","dark":"#F5F3FF"},"text_style":{"title_size":"3.5rem","subtitle_size":"1.35rem","line_height":1.3},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":[{"icon":"fa-brands fa-github","url":"https://github.com/ylnxwlp"},{"icon":"fa-brands fa-twitter","url":null},{"icon":"fa-solid fa-at","url":"ylnxwlp0102@gmail.com"},{"icon":"fa-brands fa-telegram","url":null},{"icon":"/images/custom-icon.svg","url":null}],"qrs":[{"icon":"fa-brands fa-weixin","qr":null},{"icon":"/images/custom-icon.svg","qr":null}]}},"plugins":{"feed":{"enable":true},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":true,"version":"11.4.1","theme":{"light":"default","dark":"dark"}}},"version":"2.9.0","navbar":{"auto_hide":true,"color":{"left":"#f472b6","right":"#818cf8","transparency":18},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"标签":{"path":"/tags/","icon":"fa-solid fa-tags"},"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"书签":{"icon":"fa-solid fa-bookmark","path":"/bookmarks/"},"面试":{"icon":"fa-solid fa-book","submenus":{"小林coding":"https://xiaolincoding.com/","沉默王二":"https://javabetter.cn/","算法":"https://codetop.cc/"}}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":3,"tags_style":"blur","masonry":{"batch_size":12,"initial_batch_size":24}},"home":{"sidebar":{"enable":true,"position":"left","first_item":"info","announcement":"今天也是瑞士卷！","show_on_mobile":true,"links":{"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"标签":{"path":"/tags/","icon":"fa-regular fa-tags"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"书签":{"path":"/bookmarks/","icon":"fa-regular fa-bookmark"}}},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footer":{"runtime":true,"icon":"<i class=\"fa-solid fa-heart fa-beat\" style=\"--fa-animation-duration: 0.5s; color: #f54545\"></i>","start":"2025/6/9 00:00:00","statistics":true,"customize":"嘘……要是被别人发现你在这里，一定不太好吧？","icp":{"enable":false,"number":null,"url":null}},"footerStart":"2025/6/9 00:00:00","mermaid":{"style":{"light":"default","dark":"dark"}}};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.78,"image_border_radius":"14px","image_alignment":"center","image_caption":true,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":["菲比啾比！"]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"tokyo-night-dark"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":true,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#F472B6","secondary":null,"default_mode":"dark"},"global":{"fonts":{"chinese":{"enable":true,"family":"LXGW WenKai Screen","url":"https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaiscreen/result.css"},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":true,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":"什亭之匣连接中……"},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/banner-dark.jpg","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"/images/banner-light.jpg","dark":"/images/banner-dark.jpg"},"title":"秘密学習小屋の使用日記","subtitle":{"text":["这次又该记录些什么呢？","在安静的角落，记下每一次思考与成长。"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":95,"backing_speed":65,"starting_delay":500,"backing_delay":2400,"loop":true,"smart_backspace":true},"text_color":{"light":"#FFFFFF","dark":"#F5F3FF"},"text_style":{"title_size":"3.5rem","subtitle_size":"1.35rem","line_height":1.3},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":[{"icon":"fa-brands fa-github","url":"https://github.com/ylnxwlp"},{"icon":"fa-brands fa-twitter","url":null},{"icon":"fa-solid fa-at","url":"ylnxwlp0102@gmail.com"},{"icon":"fa-brands fa-telegram","url":null},{"icon":"/images/custom-icon.svg","url":null}],"qrs":[{"icon":"fa-brands fa-weixin","qr":null},{"icon":"/images/custom-icon.svg","qr":null}]}},"plugins":{"feed":{"enable":true},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":true,"version":"11.4.1","theme":{"light":"default","dark":"dark"}}},"version":"2.9.0","navbar":{"auto_hide":true,"color":{"left":"#f472b6","right":"#818cf8","transparency":18},"width":{"home":"1200px","pages":"1200px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"标签":{"path":"/tags/","icon":"fa-solid fa-tags"},"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"书签":{"icon":"fa-solid fa-bookmark","path":"/bookmarks/"},"友链":{"path":"/links/","icon":"fa-regular fa-link"},"关于":{"path":"/about/","icon":"fa-regular fa-user"}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":3,"tags_style":"cloud","masonry":{"batch_size":12,"initial_batch_size":24}},"home":{"sidebar":{"enable":true,"position":"left","first_item":"info","announcement":"今天也是瑞士卷！","show_on_mobile":true,"links":{"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"标签":{"path":"/tags/","icon":"fa-regular fa-tags"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"书签":{"path":"/bookmarks/","icon":"fa-regular fa-bookmark"},"友链":{"path":"/links/","icon":"fa-regular fa-link"},"关于":{"path":"/about/","icon":"fa-regular fa-user"}}},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footer":{"runtime":true,"icon":"<i class=\"fa-solid fa-heart fa-beat\" style=\"--fa-animation-duration: 0.5s; color: #f54545\"></i>","start":"2025/6/9 00:00:00","statistics":true,"customize":"嘘……要是被别人发现你在这里，一定不太好吧？","icp":{"enable":false,"number":null,"url":null}},"footerStart":"2025/6/9 00:00:00","mermaid":{"style":{"light":"default","dark":"dark"}}};
     window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
     window.i18n = {"search":"站内搜索您需要的内容...","toc":"目录","prev":"上一页","next":"下一页","prev_posts":"上一篇","next_posts":"下一篇","page":"第 %d 页","recent_posts":"最新文章","share":"分享","powered_by":"由 %s 驱动","theme":"主题","rss_feed":"RSS Feed","category":"分类","categories":"分类","tag":"标签","tags":"标签","post":"文章","posts":"文章","tagcloud":"标签云","comment":"评论","comments":"评论","top":"置顶","sticky":"置顶","go-back-home":"回到首页","masonry_loading":"照片加载中...","image_viewer":"图片查看器","close":"关闭","exif":{"title":"EXIF","cards":{"camera":"相机","lens":"镜头","exposure":"曝光","other":"其他"},"fields":{"make":"品牌","model":"机型","date_taken":"拍摄时间","lens_model":"镜头","focal_length":"焦距","focus_mode":"对焦模式","shutter":"快门","aperture":"光圈","iso":"感光度","exposure_program":"曝光程序","exposure_compensation":"曝光补偿","metering_mode":"测光模式","flash":"闪光灯","white_balance":"白平衡","latitude":"纬度","longitude":"经度","altitude":"海拔"},"status":{"loading":"加载中...","no_exif":"无 EXIF 信息","library_missing":"EXIF 库未加载","image_source_missing":"图片地址不可用","unavailable":"EXIF 不可用（可能被 CORS 阻止或缺少元数据）","flag_unavailable":"EXIF 不可用"}},"home":"首页","archive":"归档","archives":"归档","about":"关于","links":"链接","link":"链接","friends":"友情链接","friend":"友情链接","timeline":"时间轴","shuoshuo":"说说","bookmarks":"书签","site_uv":"访问人数","site_pv":"总访问量","read_more":"阅读全文","wordcount":"字","min2read":"分钟","changelog":"更新日志","status":"状态","runtime":"博客已运行","days":"天","hours":"小时","minutes":"分钟","seconds":"秒","optimized_by":"并由 Evan 进行优化","rights":"版权所有","site_posts":"共撰写了 %s 篇文章","site_wordcount":"共 %s 字","copyright":{"title":"标题","author":"作者","link":"链接","create_time":"创建于","update_time":"更新于","license_title":"版权声明","license_content":"本文章采用 %s 进行许可。","all_rights_reserved":"版权所有 &#169 %s，禁止转载。","public_domain":"本文为公有领域作品，可自由转载、引用。"},"ago":{"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"},"create_time":"创建","update_time":"更新","expired":"这篇文章最后更新于 %s 天前，内容可能已经过时。"};
     window.data = {"masonry":false};
@@ -316,37 +320,32 @@
 
                             <li class="navbar-item">
                                 <!-- Menu -->
-                                <a class="has-dropdown"
-                                   href="#"
-                                        onClick=&#34;return false;&#34;>
-                                    <i class="fa-solid fa-book fa-fw"></i>
-                                    面试
-                                    <i class="fa-solid fa-chevron-down fa-fw"></i>
+                                <a class=""
+                                   href="/links/"
+                                        >
+                                    <i class="fa-regular fa-link fa-fw"></i>
+                                    友链
+                                    
                                 </a>
 
                                 <!-- Submenu -->
                                 
-                                    <ul class="sub-menu">
-                                        
-                                            <li>
-                                                <a target="_blank" rel="noopener" href="https://xiaolincoding.com/">
-                                                    小林CODING
-                                                </a>
-                                            </li>
-                                        
-                                            <li>
-                                                <a target="_blank" rel="noopener" href="https://javabetter.cn/">
-                                                    沉默王二
-                                                </a>
-                                            </li>
-                                        
-                                            <li>
-                                                <a target="_blank" rel="noopener" href="https://codetop.cc/">
-                                                    算法
-                                                </a>
-                                            </li>
-                                        
-                                    </ul>
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/about/"
+                                        >
+                                    <i class="fa-regular fa-user fa-fw"></i>
+                                    关于
+                                    
+                                </a>
+
+                                <!-- Submenu -->
                                 
                             </li>
                     
@@ -477,39 +476,40 @@
                 
                     
 
-                    <li class="drawer-navbar-item-sub text-base my-1.5 flex flex-col w-full">
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
                         
-                        <div class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary cursor-pointer text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
-                             navbar-data-toggle="submenu-面试"
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/links/"
                         >
                             <span>
-                                面试
+                                友链
                             </span>
                             
-                                <i class="fa-solid fa-chevron-right fa-sm fa-fw transition-all"></i>
+                                <i class="fa-regular fa-link fa-sm fa-fw"></i>
                             
-                        </div>
+                        </a>
                         
 
                         
-                            <div class="flex-col items-start px-2 py-2 hidden" data-target="submenu-面试">
-                                
-                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
-                                        <a class=" text-third-text-color text-xl"
-                                           target="_blank" rel="noopener" href="https://xiaolincoding.com/">小林CODING</a>
-                                    </div>
-                                
-                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
-                                        <a class=" text-third-text-color text-xl"
-                                           target="_blank" rel="noopener" href="https://javabetter.cn/">沉默王二</a>
-                                    </div>
-                                
-                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
-                                        <a class=" text-third-text-color text-xl"
-                                           target="_blank" rel="noopener" href="https://codetop.cc/">算法</a>
-                                    </div>
-                                
-                            </div>
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/about/"
+                        >
+                            <span>
+                                关于
+                            </span>
+                            
+                                <i class="fa-regular fa-user fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
                         
                     </li>
             
@@ -521,16 +521,18 @@
                     
                     
                     
+                    
+                    
             
         </ul>
 
         <div class="statistics flex justify-around my-2.5">
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">3</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">30</div>
         <div class="label text-third-text-color text-sm">标签</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">3</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">6</div>
         <div class="label text-third-text-color text-sm">分类</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
@@ -557,7 +559,7 @@
 		<div class="article-title relative w-full">
 			
 			<div class="w-full flex items-center pt-6 justify-start">
-				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">FactoryBean？BeanFactory？Spring中的那些有意思的内容</h1>
+				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">BeanFactory 与 FactoryBean 辨析及 Spring 核心扩展点</h1>
 			</div>
 			
 		</div>
@@ -585,8 +587,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2025-10-26 04:16:30</span>
-            <span class="mobile">2025-10-26 04:16:30</span>
+            <span class="desktop">2026-12-17 02:09:24</span>
+            <span class="mobile">2026-12-17 02:09:24</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -600,7 +602,17 @@
                     
                         
                         <li>
-                            <a href="/categories/Spring/">Spring</a>&nbsp;
+                            <a href="/categories/Java-%E5%90%8E%E7%AB%AF/">Java 后端</a>&nbsp;
+                        </li>
+                    
+                    
+                
+                    
+                        
+                            <li>></li>
+                        
+                        <li>
+                            <a href="/categories/Java-%E5%90%8E%E7%AB%AF/Spring-%E6%BA%90%E7%A0%81/">Spring 源码</a>&nbsp;
                         </li>
                     
                     
@@ -614,7 +626,23 @@
             <ul>
                 
                     <li>
-                        <a href="/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/">底层原理</a>&nbsp;
+                        <a href="/tags/%E9%9D%A2%E8%AF%95%E9%AB%98%E9%A2%91/">面试高频</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/Spring/">Spring</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/FactoryBean/">FactoryBean</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/BeanFactory/">BeanFactory</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E6%89%A9%E5%B1%95%E7%82%B9/">扩展点</a>&nbsp;
                     </li>
                 
             </ul>
@@ -624,12 +652,12 @@
     
     
         <span class="article-wordcount article-meta-item">
-            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>1.9k 字</span>
+            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>1.5k 字</span>
         </span>
     
     
         <span class="article-min2read article-meta-item">
-            <i class="fa-regular fa-clock"></i>&nbsp;<span>7 分钟</span>
+            <i class="fa-regular fa-clock"></i>&nbsp;<span>5 分钟</span>
         </span>
     
     
@@ -648,52 +676,94 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<h3 id="BeanFactory和FactoryBean傻傻分不清？"><a href="#BeanFactory和FactoryBean傻傻分不清？" class="headerlink" title="BeanFactory和FactoryBean傻傻分不清？"></a>BeanFactory和FactoryBean傻傻分不清？</h3><p>BeanFactory是Spring框架的核心接口之一，它定义了Spring容器的基本行为，负责管理Bean的生命周期、配置元数据和依赖注入。BeanFactory的主要功能包括：</p>
-<p>Bean的实例化和管理：BeanFactory负责创建、初始化和管理Bean的生命周期。它会根据配置文件中定义的Bean定义来创建Bean的实例。</p>
-<p>依赖注入：BeanFactory负责解决Bean之间的依赖关系，确保每个Bean都能获取它所依赖的其他Bean。</p>
-<p>配置元数据的管理：BeanFactory会读取和管理应用程序的配置元数据，通常以XML、注解或Java配置的方式定义Bean及其属性。</p>
-<p>延迟初始化：BeanFactory支持延迟初始化，即只有在需要时才创建Bean实例。</p>
-<p>AOP支持：BeanFactory支持面向切面编程（AOP），允许在Bean的生命周期中应用切面。</p>
-<p>BeanFactory是Spring IOC容器的基础，但它通常不会直接使用，而是通过其更高级的实现来使用，如ApplicationContext。</p>
-<p>FactoryBean是一个特殊的Bean，它是一个工厂类的接口，负责创建其他Bean的实例。FactoryBean的主要功能包括：</p>
-<p>自定义Bean的创建过程：FactoryBean允许我们自定义Bean的创建逻辑。我们可以编写一个实现FactoryBean接口的类，重写getObject方法，以自定义Bean的创建逻辑。</p>
-<p>懒加载：FactoryBean可以控制Bean的懒加载。如果我们的FactoryBean返回一个代理对象，它可以推迟实际Bean的创建，直到被请求时。</p>
-<p>Bean的包装：FactoryBean可以用于包装其他Bean。我们可以在FactoryBean中创建一个Bean的代理，以便在Bean的生命周期中添加额外的行为。</p>
-<p>处理复杂逻辑：FactoryBean常用于创建复杂的Bean实例，例如连接池、远程服务代理等。它们允许我们在Bean的创建过程中执行复杂的逻辑。</p>
-<p>BeanFactory 和 FactoryBean区别</p>
-<p>用途：<br>BeanFactory是Spring IoC容器的核心接口，负责管理Bean的生命周期和依赖注入。<br>FactoryBean是一个特殊的Bean，充当其他Bean的工厂，用于自定义Bean的创建过程。</p>
-<p>创建对象：<br>BeanFactory负责创建Bean对象。<br>FactoryBean是一个Bean，它的实例本身是一个工厂，负责创建其他Bean的实例。</p>
-<p>自定义性：<br>BeanFactory通常不需要自定义实现，而是由Spring框架提供的。<br>FactoryBean需要自定义实现，我们需要编写一个类，实现FactoryBean接口，并重写getObject方法来定义Bean的创建逻辑。</p>
-<p>懒加载：<br>BeanFactory默认支持懒加载，可以配置Bean的延迟初始化。<br>FactoryBean可以通过返回代理对象来实现懒加载，它控制何时创建实际的Bean实例。</p>
-<p>简而言之，BeanFactory是Spring IoC容器的核心接口，负责管理Bean的生命周期和依赖注入，大多数的Bean对象，包括Spring中内置的Bean对象和应用程序自定义的Bean对象，都是由BeanFactory创建。而FactoryBean是一个特殊的Bean，它充当其他Bean的工厂，用于自定义Bean的创建过程，支持懒加载、包装和代理，以及处理复杂的逻辑。</p>
-<p>Bean可以由两种不同的方式创建：</p>
-<p>由BeanFactory创建：大多数Bean是由Spring的BeanFactory或ApplicationContext容器直接创建的，这些Bean是普通的Java对象，不需要实现FactoryBean接口。当我们在Spring配置中定义一个Bean时，通常是直接指定该Bean的类，并且Spring容器会根据类的信息来实例化和管理Bean的生命周期。这些Bean不需要实现FactoryBean接口。</p>
-<p>由FactoryBean创建：有些特殊类型的Bean是由实现了FactoryBean接口的类创建的。FactoryBean是一种用于创建其他Bean的工厂，它允许自定义Bean的创建过程。这些FactoryBean实现类实现了FactoryBean接口，重写了getObject方法，用于定义Bean的创建逻辑。</p>
-<h3 id="BeanDefinitionRegistryPostProcessor是什么？"><a href="#BeanDefinitionRegistryPostProcessor是什么？" class="headerlink" title="BeanDefinitionRegistryPostProcessor是什么？"></a>BeanDefinitionRegistryPostProcessor是什么？</h3><p>BeanDefinitionRegistryPostProcessor是Spring框架中的一个扩展接口，用于在Spring容器<strong>加载bean定义（BeanDefinition）之后、但在所有常规的BeanFactoryPostProcessor执行之前，对bean定义注册表（BeanDefinitionRegistry）进行进一步的修改或注册额外的bean定义</strong>。</p>
-<p>接口定义如下：</p>
+			<p>在阅读 Spring 源码或准备技术面试时，<code>BeanFactory</code>、<code>FactoryBean</code> 以及各类 <code>PostProcessor</code> 扩展接口经常成对出现、容易混淆。本文集中把这些高频核心概念梳理清楚。</p>
+<h2 id="一、BeanFactory-与-FactoryBean-的本质区别"><a href="#一、BeanFactory-与-FactoryBean-的本质区别" class="headerlink" title="一、BeanFactory 与 FactoryBean 的本质区别"></a>一、<code>BeanFactory</code> 与 <code>FactoryBean</code> 的本质区别</h2><h3 id="1-BeanFactory：Spring-容器的根基"><a href="#1-BeanFactory：Spring-容器的根基" class="headerlink" title="1. BeanFactory：Spring 容器的根基"></a>1. <code>BeanFactory</code>：Spring 容器的根基</h3><p><code>BeanFactory</code> 是 Spring IoC 容器最底层的核心接口，定义了容器管理 Bean 的基础规范：</p>
+<ul>
+<li><strong>Bean 的实例化与管理</strong>：根据 <code>BeanDefinition</code> 创建、初始化并管理 Bean 的完整生命周期。</li>
+<li><strong>依赖注入（DI）</strong>：自动解析并注入 Bean 之间的依赖关系。</li>
+<li><strong>配置元数据管理</strong>：承载并解析 XML、注解或 JavaConfig 定义的配置信息。</li>
+<li><strong>延迟初始化与 AOP 支持</strong>：默认支持按需懒加载，并可结合后置处理器织入 AOP 切面。</li>
+</ul>
+<p>实际开发中通常不会直接使用原生 <code>BeanFactory</code>，而是使用其功能更丰富的子接口 <code>ApplicationContext</code>。</p>
+<h3 id="2-FactoryBean：定制复杂对象的工厂-Bean"><a href="#2-FactoryBean：定制复杂对象的工厂-Bean" class="headerlink" title="2. FactoryBean：定制复杂对象的工厂 Bean"></a>2. <code>FactoryBean</code>：定制复杂对象的工厂 Bean</h3><p><code>FactoryBean</code> 本身是一个<strong>特殊的 Bean</strong>，同时也是一个生产其他 Bean 实例的工厂接口。只要实现 <code>FactoryBean&lt;T&gt;</code> 并重写 <code>getObject()</code> 与 <code>getObjectType()</code>，就能完全接管目标对象的创建过程：</p>
+<ul>
+<li><strong>封装复杂创建逻辑</strong>：适合构建代理对象、数据库连接池、RPC 远程服务客户端或 MyBatis <code>Mapper</code> 代理等无法简单 <code>new</code> 出来的对象。</li>
+<li><strong>控制加载与包装</strong>：可以在 <code>getObject()</code> 中灵活延迟创建或包装代理对象。</li>
+</ul>
+<h3 id="3-核心维度对比"><a href="#3-核心维度对比" class="headerlink" title="3. 核心维度对比"></a>3. 核心维度对比</h3><table>
+<thead>
+<tr>
+<th align="left">对比维度</th>
+<th align="left"><code>BeanFactory</code></th>
+<th align="left"><code>FactoryBean</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="left"><strong>角色定位</strong></td>
+<td align="left">Spring IoC 容器的顶层接口（是<strong>容器</strong>）</td>
+<td align="left">容器中一个特殊的 Bean（是<strong>工厂</strong>）</td>
+</tr>
+<tr>
+<td align="left"><strong>核心职责</strong></td>
+<td align="left">管理所有普通 Bean 的生命周期与依赖注入</td>
+<td align="left">定制某一类特定复杂 Bean 的创建逻辑</td>
+</tr>
+<tr>
+<td align="left"><strong>是否需要自定义</strong></td>
+<td align="left">由 Spring 框架提供，通常无需自行实现</td>
+<td align="left">业务或框架集成时按需实现并重写 <code>getObject()</code></td>
+</tr>
+<tr>
+<td align="left"><strong>获取方式</strong></td>
+<td align="left">直接作为容器调用 <code>getBean(name)</code></td>
+<td align="left"><code>getBean(&quot;name&quot;)</code> 获取 <code>getObject()</code> 产物；<code>getBean(&quot;&amp;name&quot;)</code> 获取工厂本身</td>
+</tr>
+</tbody></table>
+<p>总结来说，Spring 中绝大多数普通对象由 <code>BeanFactory</code>（<code>ApplicationContext</code>）直接实例化和管理；当遇到需要高度定制创建过程的对象时，则会交给实现了 <code>FactoryBean</code> 的特殊工厂 Bean 来生产。</p>
+<hr>
+<h2 id="二、Spring-容器启动期三大常用扩展点"><a href="#二、Spring-容器启动期三大常用扩展点" class="headerlink" title="二、Spring 容器启动期三大常用扩展点"></a>二、Spring 容器启动期三大常用扩展点</h2><h3 id="1-BeanDefinitionRegistryPostProcessor"><a href="#1-BeanDefinitionRegistryPostProcessor" class="headerlink" title="1. BeanDefinitionRegistryPostProcessor"></a>1. <code>BeanDefinitionRegistryPostProcessor</code></h3><p><code>BeanDefinitionRegistryPostProcessor</code> 继承自 <code>BeanFactoryPostProcessor</code>，用于在容器<strong>加载完常规 <code>BeanDefinition</code> 之后、所有普通 <code>BeanFactoryPostProcessor</code> 执行之前</strong>，直接操作注册表 <code>BeanDefinitionRegistry</code> 来动态新增或修改 <code>BeanDefinition</code>。</p>
+<p>接口定义：</p>
 <div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">interface</span> <span class="title class_">BeanDefinitionRegistryPostProcessor</span> <span class="keyword">extends</span> <span class="title class_">BeanFactoryPostProcessor</span> &#123;</span><br><span class="line">    <span class="keyword">void</span> <span class="title function_">postProcessBeanDefinitionRegistry</span><span class="params">(BeanDefinitionRegistry registry)</span> <span class="keyword">throws</span> BeansException;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>新增了一个方法postProcessBeanDefinitionRegistry(BeanDefinitionRegistry registry)，可以动态注册bean：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Component</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">MyBeanDefinitionRegistryPostProcessor</span> <span class="keyword">implements</span> <span class="title class_">BeanDefinitionRegistryPostProcessor</span> &#123;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">postProcessBeanDefinitionRegistry</span><span class="params">(BeanDefinitionRegistry registry)</span> <span class="keyword">throws</span> BeansException &#123;</span><br><span class="line">        <span class="comment">// 动态注册一个bean</span></span><br><span class="line">        <span class="type">BeanDefinitionBuilder</span> <span class="variable">builder</span> <span class="operator">=</span> BeanDefinitionBuilder.genericBeanDefinition(MyService.class);</span><br><span class="line">        <span class="type">AbstractBeanDefinition</span> <span class="variable">beanDefinition</span> <span class="operator">=</span> builder.getBeanDefinition();</span><br><span class="line">        registry.registerBeanDefinition(<span class="string">&quot;myDynamicService&quot;</span>, beanDefinition);</span><br><span class="line">        System.out.println(<span class="string">&quot;动态注册了bean: myDynamicService&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">postProcessBeanFactory</span><span class="params">(ConfigurableListableBeanFactory beanFactory)</span> <span class="keyword">throws</span> BeansException &#123;</span><br><span class="line">        <span class="comment">// 可进行进一步处理</span></span><br><span class="line">        System.out.println(<span class="string">&quot;BeanFactory 后处理&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<h3 id="BeanFactoryPostProcessor又是什么？"><a href="#BeanFactoryPostProcessor又是什么？" class="headerlink" title="BeanFactoryPostProcessor又是什么？"></a>BeanFactoryPostProcessor又是什么？</h3><p>用于在Spring容器<strong>实例化任何bean之前，对bean的定义（BeanDefinition）进行修改或处理</strong>。</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Component</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">MyBeanFactoryPostProcessor</span> <span class="keyword">implements</span> <span class="title class_">BeanFactoryPostProcessor</span> &#123;</span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">postProcessBeanFactory</span><span class="params">(ConfigurableListableBeanFactory beanFactory)</span> <span class="keyword">throws</span> BeansException &#123;</span><br><span class="line">        <span class="type">BeanDefinition</span> <span class="variable">bd</span> <span class="operator">=</span> beanFactory.getBeanDefinition(<span class="string">&quot;userService&quot;</span>);</span><br><span class="line">        bd.setLazyInit(<span class="literal">true</span>); <span class="comment">// 设置为懒加载</span></span><br><span class="line">        bd.getPropertyValues().add(<span class="string">&quot;defaultRole&quot;</span>, <span class="string">&quot;USER&quot;</span>); <span class="comment">// 添加默认属性</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<h3 id="ImportBeanDefinitionRegistrar是做什么工作的？"><a href="#ImportBeanDefinitionRegistrar是做什么工作的？" class="headerlink" title="ImportBeanDefinitionRegistrar是做什么工作的？"></a>ImportBeanDefinitionRegistrar是做什么工作的？</h3><p>ImportBeanDefinitionRegistrar主要用于在Spring容器启动过程中<strong>动态地向容器中注册Bean定义</strong>（BeanDefinition）。通常配合@Import注解一起使用。</p>
+
+<p>使用示例（动态注册一个新 Bean）：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Component</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">MyBeanDefinitionRegistryPostProcessor</span> <span class="keyword">implements</span> <span class="title class_">BeanDefinitionRegistryPostProcessor</span> &#123;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">postProcessBeanDefinitionRegistry</span><span class="params">(BeanDefinitionRegistry registry)</span> <span class="keyword">throws</span> BeansException &#123;</span><br><span class="line">        <span class="type">BeanDefinitionBuilder</span> <span class="variable">builder</span> <span class="operator">=</span> BeanDefinitionBuilder.genericBeanDefinition(MyService.class);</span><br><span class="line">        <span class="type">AbstractBeanDefinition</span> <span class="variable">beanDefinition</span> <span class="operator">=</span> builder.getBeanDefinition();</span><br><span class="line">        registry.registerBeanDefinition(<span class="string">&quot;myDynamicService&quot;</span>, beanDefinition);</span><br><span class="line">        System.out.println(<span class="string">&quot;动态注册了 Bean: myDynamicService&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">postProcessBeanFactory</span><span class="params">(ConfigurableListableBeanFactory beanFactory)</span> <span class="keyword">throws</span> BeansException &#123;</span><br><span class="line">        <span class="comment">// 可继续对 BeanFactory 进行后置处理</span></span><br><span class="line">        System.out.println(<span class="string">&quot;BeanFactory 后处理&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<h3 id="2-BeanFactoryPostProcessor"><a href="#2-BeanFactoryPostProcessor" class="headerlink" title="2. BeanFactoryPostProcessor"></a>2. <code>BeanFactoryPostProcessor</code></h3><p><code>BeanFactoryPostProcessor</code> 执行于<strong>所有普通 Bean 实例化之前</strong>，用于读取或修改已经注册进容器的 <code>BeanDefinition</code> 属性（例如修改作用域、懒加载标记或注入默认属性值）：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Component</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">MyBeanFactoryPostProcessor</span> <span class="keyword">implements</span> <span class="title class_">BeanFactoryPostProcessor</span> &#123;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">postProcessBeanFactory</span><span class="params">(ConfigurableListableBeanFactory beanFactory)</span> <span class="keyword">throws</span> BeansException &#123;</span><br><span class="line">        <span class="type">BeanDefinition</span> <span class="variable">bd</span> <span class="operator">=</span> beanFactory.getBeanDefinition(<span class="string">&quot;userService&quot;</span>);</span><br><span class="line">        bd.setLazyInit(<span class="literal">true</span>);</span><br><span class="line">        bd.getPropertyValues().add(<span class="string">&quot;defaultRole&quot;</span>, <span class="string">&quot;USER&quot;</span>);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<h3 id="3-ImportBeanDefinitionRegistrar"><a href="#3-ImportBeanDefinitionRegistrar" class="headerlink" title="3. ImportBeanDefinitionRegistrar"></a>3. <code>ImportBeanDefinitionRegistrar</code></h3><p><code>ImportBeanDefinitionRegistrar</code> 常与 <code>@Import</code> 注解配合使用，用于在解析配置类时**编程式地向容器动态注册 <code>BeanDefinition</code>**（MyBatis 的 <code>@MapperScan</code> 底层正是基于此机制）：</p>
 <div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Configuration</span></span><br><span class="line"><span class="meta">@Import(MyImportBeanDefinitionRegistrar.class)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">AppConfig</span> &#123;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>接口的定义是这样：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">interface</span> <span class="title class_">ImportBeanDefinitionRegistrar</span> &#123;</span><br><span class="line">    <span class="keyword">default</span> <span class="keyword">void</span> <span class="title function_">registerBeanDefinitions</span><span class="params">(</span></span><br><span class="line"><span class="params">            AnnotationMetadata importingClassMetadata,</span></span><br><span class="line"><span class="params">            BeanDefinitionRegistry registry)</span> &#123;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">default</span> <span class="keyword">void</span> <span class="title function_">registerBeanDefinitions</span><span class="params">(</span></span><br><span class="line"><span class="params">            AnnotationMetadata importingClassMetadata,</span></span><br><span class="line"><span class="params">            BeanDefinitionRegistry registry,</span></span><br><span class="line"><span class="params">            BeanNameGenerator importBeanNameGenerator)</span> &#123;</span><br><span class="line">        registerBeanDefinitions(importingClassMetadata, registry);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>importingClassMetadata：表示使用@Import的那个配置类的元数据（如类名、注解信息等）。</p>
-<p>registry：用于注册BeanDefinition的注册表。</p>
-<h3 id="Bean是线程安全的吗？"><a href="#Bean是线程安全的吗？" class="headerlink" title="Bean是线程安全的吗？"></a>Bean是线程安全的吗？</h3><p>当然不是。如果这个bean中有成员变量，在读写的时候就会发生线程不安全的问题。</p>
-<p>解决方法也有很多，比如ThreadLocal，变量放入方法，多例bean，加锁等等。</p>
-<h3 id="BeanDefinition的注册顺序由什么来决定？"><a href="#BeanDefinition的注册顺序由什么来决定？" class="headerlink" title="BeanDefinition的注册顺序由什么来决定？"></a>BeanDefinition的注册顺序由什么来决定？</h3><p>主要是由注解（配置）的解析顺序来决定：</p>
-<p>1、@Configuration<br>2、@Component<br>3、@Import：导入普通类<br>4、@Bean<br>5、@Import—导入的是实现了ImportBeanDefinitionRegistrar的类<br>6、BeanDefinitionRegistryPostProcessor</p>
-<h3 id="AOP在Spring内的具体实现是怎么样的？仅是动态代理吗"><a href="#AOP在Spring内的具体实现是怎么样的？仅是动态代理吗" class="headerlink" title="AOP在Spring内的具体实现是怎么样的？仅是动态代理吗"></a>AOP在Spring内的具体实现是怎么样的？仅是动态代理吗</h3><p>Aop的实现大致分为三大步：</p>
-<p>JavaConfig当@EnableAspectJAutoProxy 会通过@Import注册一个BeanPostProcessor处理AOP</p>
-<p>解析切面：在Bean创建之前的第一个Bean后置处理器会去解析切面（解析切面中通知、切入点，一个通知就会解析成一个advisor(通知、切入点)）</p>
-<p>创建动态代理：正常的Bean初始化后调用BeanPostProcessor拿到之前缓存的advisor，再通过advisor中pointcut判断当前Bean是否被切入点表达式匹配，如果匹配，就会为Bean创建动态代理（创建方式1.jdk动态代理2.cglib）。</p>
-<p>调用：拿到动态代理对象，调用方法就会判断当前方法是否增强的方法，就会通过调用链的方式依次去执行通知。</p>
-<h3 id="Spring-AOP和AspectJ的AOP有什么区别？"><a href="#Spring-AOP和AspectJ的AOP有什么区别？" class="headerlink" title="Spring AOP和AspectJ的AOP有什么区别？"></a>Spring AOP和AspectJ的AOP有什么区别？</h3><p>我们常常在我们想要使用Spring AOP的时候，会去引入一个依赖：AspectJ。这个包为什么要引入呢？</p>
-<p>实际上，AspectJ这个的代理和AOP代理不一样，他是属于<strong>静态代理</strong>，也就是编译时织入。这样一来，AspectJ的性能就会非常好，因为运行的时候就会没有额外开销。所以AspectJ是一种完全的AOP编程解决方案。</p>
-<p>但SpringAOP就不一样了，他不会去追求完整的解决方案；而是致力于企业级开发最普遍的需求。所以，<strong>SpringAOP仅仅只是使用到了AspectJ里面的切点切面表达式的解析和匹配，并生成动态代理</strong>。但也因为这样，Spring AOP的性能也会比较差一些。</p>
+
+<p>接口定义如下：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">interface</span> <span class="title class_">ImportBeanDefinitionRegistrar</span> &#123;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">default</span> <span class="keyword">void</span> <span class="title function_">registerBeanDefinitions</span><span class="params">(</span></span><br><span class="line"><span class="params">            AnnotationMetadata importingClassMetadata,</span></span><br><span class="line"><span class="params">            BeanDefinitionRegistry registry)</span> &#123;</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">default</span> <span class="keyword">void</span> <span class="title function_">registerBeanDefinitions</span><span class="params">(</span></span><br><span class="line"><span class="params">            AnnotationMetadata importingClassMetadata,</span></span><br><span class="line"><span class="params">            BeanDefinitionRegistry registry,</span></span><br><span class="line"><span class="params">            BeanNameGenerator importBeanNameGenerator)</span> &#123;</span><br><span class="line">        registerBeanDefinitions(importingClassMetadata, registry);</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<ul>
+<li><code>importingClassMetadata</code>：标注了 <code>@Import</code> 的配置类元数据（类名、注解属性等）；</li>
+<li><code>registry</code>：用于注册 <code>BeanDefinition</code> 的注册表。</li>
+</ul>
+<hr>
+<h2 id="三、常见问题速答"><a href="#三、常见问题速答" class="headerlink" title="三、常见问题速答"></a>三、常见问题速答</h2><h3 id="1-Spring-单例-Bean-是线程安全的吗？"><a href="#1-Spring-单例-Bean-是线程安全的吗？" class="headerlink" title="1. Spring 单例 Bean 是线程安全的吗？"></a>1. Spring 单例 Bean 是线程安全的吗？</h3><p><strong>不是。</strong> Spring 默认创建的是单例（Singleton）Bean，全局共享同一个实例。如果 Bean 内部定义了可变的成员变量并在多线程下读写，就会引发线程安全问题。</p>
+<p>常见解决思路：尽量保持 Bean 无状态（将变量定义在方法局部作用域）；若确需保存状态，可使用 <code>ThreadLocal</code>、将作用域调整为多例（<code>prototype</code>）或对共享状态加锁同步。</p>
+<h3 id="2-BeanDefinition-的常见注册顺序"><a href="#2-BeanDefinition-的常见注册顺序" class="headerlink" title="2. BeanDefinition 的常见注册顺序"></a>2. <code>BeanDefinition</code> 的常见注册顺序</h3><p>配置解析阶段，<code>BeanDefinition</code> 通常按以下先后顺序进入容器：</p>
+<ol>
+<li><code>@Configuration</code> 配置类</li>
+<li><code>@Component</code>（及 <code>@ComponentScan</code> 扫描到的组件）</li>
+<li><code>@Import</code> 导入的普通类</li>
+<li><code>@Bean</code> 方法声明的 Bean</li>
+<li><code>@Import</code> 导入的 <code>ImportBeanDefinitionRegistrar</code> 注册的 Bean</li>
+<li><code>BeanDefinitionRegistryPostProcessor</code> 动态注册的 Bean</li>
+</ol>
+<h3 id="3-Spring-AOP-的核心执行流程"><a href="#3-Spring-AOP-的核心执行流程" class="headerlink" title="3. Spring AOP 的核心执行流程"></a>3. Spring AOP 的核心执行流程</h3><p>Spring AOP 并非仅仅是“生成动态代理”这么简单，整体分为三个阶段：</p>
+<ol>
+<li><strong>注册切面处理器</strong>：<code>@EnableAspectJAutoProxy</code> 通过 <code>@Import</code> 向容器注册 <code>AnnotationAwareAspectJAutoProxyCreator</code>（本质是一个 <code>BeanPostProcessor</code>）。</li>
+<li><strong>解析切面</strong>：在 Bean 创建前，后置处理器解析标注了 <code>@Aspect</code> 的切面类，将每个通知（Advice）与切入点（Pointcut）封装为 <code>Advisor</code> 并缓存。</li>
+<li><strong>匹配、代理与拦截链调用</strong>：在目标 Bean 初始化之后，遍历缓存的 <code>Advisor</code>，通过 <code>Pointcut</code> 判断是否匹配当前 Bean；若匹配，则通过 JDK 动态代理或 CGLIB 生成代理对象。后续调用代理方法时，会构造拦截器链（MethodInterceptor）按序执行各通知逻辑与目标方法。</li>
+</ol>
+<h3 id="4-Spring-AOP-与-AspectJ-的区别"><a href="#4-Spring-AOP-与-AspectJ-的区别" class="headerlink" title="4. Spring AOP 与 AspectJ 的区别"></a>4. Spring AOP 与 AspectJ 的区别</h3><p>使用 Spring AOP 时通常会引入 AspectJ 依赖，但二者的实现机制截然不同：</p>
+<ul>
+<li><strong>AspectJ</strong>：属于<strong>静态织入</strong>（编译期、编译后或类加载期直接修改字节码），功能完备、运行时几乎无额外性能开销，是一套完整的 AOP 解决方案。</li>
+<li><strong>Spring AOP</strong>：属于<strong>运行时动态代理</strong>，聚焦企业级开发中最常见的 Spring Bean 方法拦截需求。Spring AOP 只是<strong>复用了 AspectJ 的切点表达式解析与匹配能力</strong>，底层代理生成仍由 JDK 动态代理和 CGLIB 在运行时完成，使用门槛更低、与 IoC 容器天然集成，但在极高频调用场景下性能略逊于静态织入的 AspectJ。</li>
+</ul>
 
 		</div>
 
@@ -701,14 +771,14 @@
 		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
 			<div class="article-copyright-info-container">
     <ul>
-        <li><strong>标题:</strong> FactoryBean？BeanFactory？Spring中的那些有意思的内容</li>
+        <li><strong>标题:</strong> BeanFactory 与 FactoryBean 辨析及 Spring 核心扩展点</li>
         <li><strong>作者:</strong> ylnxwlp</li>
         <li><strong>创建于
                 :</strong> 2025-10-04 22:19:59</li>
         
             <li>
                 <strong>更新于
-                    :</strong> 2025-10-26 04:16:30
+                    :</strong> 2026-12-17 02:09:24
             </li>
         
         <li>
@@ -734,7 +804,23 @@
 		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
 			
 			<li class="tag-item mx-0.5">
-				<a href="/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/">#底层原理</a>&nbsp;
+				<a href="/tags/%E9%9D%A2%E8%AF%95%E9%AB%98%E9%A2%91/">#面试高频</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/Spring/">#Spring</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/FactoryBean/">#FactoryBean</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/BeanFactory/">#BeanFactory</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E6%89%A9%E5%B1%95%E7%82%B9/">#扩展点</a>&nbsp;
 			</li>
 			
 		</ul>
@@ -751,7 +837,7 @@
 						<i class="fa-solid fa-chevron-left"></i>
 					</span>
 					<span class="title flex justify-center items-center">
-						<span class="post-nav-title-item truncate max-w-48">手写Spring框架day5</span>
+						<span class="post-nav-title-item truncate max-w-48">手写 Spring 框架（Day 5）：包扫描流程、ASM 元数据与过滤器机制</span>
 						<span class="post-nav-item">上一篇</span>
 					</span>
 				</a>
@@ -761,7 +847,7 @@
 			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
 				<a class="next" rel="next" href="/2025/10/04/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day4/">
 					<span class="title flex justify-center items-center">
-						<span class="post-nav-title-item truncate max-w-48">手写Spring框架day4</span>
+						<span class="post-nav-title-item truncate max-w-48">手写 Spring 框架（Day 4）：从零实现 Spring 整合 MyBatis</span>
 						<span class="post-nav-item">下一篇</span>
 					</span>
 					<span class="right arrow-icon flex justify-center items-center">
@@ -844,8 +930,8 @@
 		<div class="post-toc-wrap">
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
-		<div class="page-title">FactoryBean？BeanFactory？Spring中的那些有意思的内容</div>
-		<ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#BeanFactory%E5%92%8CFactoryBean%E5%82%BB%E5%82%BB%E5%88%86%E4%B8%8D%E6%B8%85%EF%BC%9F"><span class="nav-text">BeanFactory和FactoryBean傻傻分不清？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#BeanDefinitionRegistryPostProcessor%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="nav-text">BeanDefinitionRegistryPostProcessor是什么？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#BeanFactoryPostProcessor%E5%8F%88%E6%98%AF%E4%BB%80%E4%B9%88%EF%BC%9F"><span class="nav-text">BeanFactoryPostProcessor又是什么？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#ImportBeanDefinitionRegistrar%E6%98%AF%E5%81%9A%E4%BB%80%E4%B9%88%E5%B7%A5%E4%BD%9C%E7%9A%84%EF%BC%9F"><span class="nav-text">ImportBeanDefinitionRegistrar是做什么工作的？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Bean%E6%98%AF%E7%BA%BF%E7%A8%8B%E5%AE%89%E5%85%A8%E7%9A%84%E5%90%97%EF%BC%9F"><span class="nav-text">Bean是线程安全的吗？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#BeanDefinition%E7%9A%84%E6%B3%A8%E5%86%8C%E9%A1%BA%E5%BA%8F%E7%94%B1%E4%BB%80%E4%B9%88%E6%9D%A5%E5%86%B3%E5%AE%9A%EF%BC%9F"><span class="nav-text">BeanDefinition的注册顺序由什么来决定？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#AOP%E5%9C%A8Spring%E5%86%85%E7%9A%84%E5%85%B7%E4%BD%93%E5%AE%9E%E7%8E%B0%E6%98%AF%E6%80%8E%E4%B9%88%E6%A0%B7%E7%9A%84%EF%BC%9F%E4%BB%85%E6%98%AF%E5%8A%A8%E6%80%81%E4%BB%A3%E7%90%86%E5%90%97"><span class="nav-text">AOP在Spring内的具体实现是怎么样的？仅是动态代理吗</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Spring-AOP%E5%92%8CAspectJ%E7%9A%84AOP%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F"><span class="nav-text">Spring AOP和AspectJ的AOP有什么区别？</span></a></li></ol>
+		<div class="page-title">BeanFactory 与 FactoryBean 辨析及 Spring 核心扩展点</div>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81BeanFactory-%E4%B8%8E-FactoryBean-%E7%9A%84%E6%9C%AC%E8%B4%A8%E5%8C%BA%E5%88%AB"><span class="nav-text">一、BeanFactory 与 FactoryBean 的本质区别</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-BeanFactory%EF%BC%9ASpring-%E5%AE%B9%E5%99%A8%E7%9A%84%E6%A0%B9%E5%9F%BA"><span class="nav-text">1. BeanFactory：Spring 容器的根基</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-FactoryBean%EF%BC%9A%E5%AE%9A%E5%88%B6%E5%A4%8D%E6%9D%82%E5%AF%B9%E8%B1%A1%E7%9A%84%E5%B7%A5%E5%8E%82-Bean"><span class="nav-text">2. FactoryBean：定制复杂对象的工厂 Bean</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E6%A0%B8%E5%BF%83%E7%BB%B4%E5%BA%A6%E5%AF%B9%E6%AF%94"><span class="nav-text">3. 核心维度对比</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81Spring-%E5%AE%B9%E5%99%A8%E5%90%AF%E5%8A%A8%E6%9C%9F%E4%B8%89%E5%A4%A7%E5%B8%B8%E7%94%A8%E6%89%A9%E5%B1%95%E7%82%B9"><span class="nav-text">二、Spring 容器启动期三大常用扩展点</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-BeanDefinitionRegistryPostProcessor"><span class="nav-text">1. BeanDefinitionRegistryPostProcessor</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-BeanFactoryPostProcessor"><span class="nav-text">2. BeanFactoryPostProcessor</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-ImportBeanDefinitionRegistrar"><span class="nav-text">3. ImportBeanDefinitionRegistrar</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81%E5%B8%B8%E8%A7%81%E9%97%AE%E9%A2%98%E9%80%9F%E7%AD%94"><span class="nav-text">三、常见问题速答</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-Spring-%E5%8D%95%E4%BE%8B-Bean-%E6%98%AF%E7%BA%BF%E7%A8%8B%E5%AE%89%E5%85%A8%E7%9A%84%E5%90%97%EF%BC%9F"><span class="nav-text">1. Spring 单例 Bean 是线程安全的吗？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-BeanDefinition-%E7%9A%84%E5%B8%B8%E8%A7%81%E6%B3%A8%E5%86%8C%E9%A1%BA%E5%BA%8F"><span class="nav-text">2. BeanDefinition 的常见注册顺序</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-Spring-AOP-%E7%9A%84%E6%A0%B8%E5%BF%83%E6%89%A7%E8%A1%8C%E6%B5%81%E7%A8%8B"><span class="nav-text">3. Spring AOP 的核心执行流程</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#4-Spring-AOP-%E4%B8%8E-AspectJ-%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="nav-text">4. Spring AOP 与 AspectJ 的区别</span></a></li></ol></li></ol>
 
 	</div>
 </div>
@@ -879,7 +965,7 @@
                     </span>
                     
                         <span>
-                            共 22.9k 字
+                            共 18.4k 字
                         </span>
                     
                 </p>

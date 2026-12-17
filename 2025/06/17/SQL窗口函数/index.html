@@ -87,18 +87,21 @@
         
         <meta name="description" content="记录后端开发、Spring、Elasticsearch 与计算机基础的学习笔记与思考。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="SQL窗口函数的使用">
+<meta property="og:title" content="SQL 窗口函数详解与实战">
 <meta property="og:url" content="https://www.swissroll.homes/2025/06/17/SQL%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0/index.html">
 <meta property="og:site_name" content="和ミカの秘密学習小屋">
 <meta property="og:description" content="记录后端开发、Spring、Elasticsearch 与计算机基础的学习笔记与思考。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg">
+<meta property="og:image" content="https://www.swissroll.homes/images/banner-dark.jpg">
 <meta property="article:published_time" content="2025-06-18T00:00:00.000Z">
-<meta property="article:modified_time" content="2025-10-06T03:40:49.922Z">
+<meta property="article:modified_time" content="2026-12-17T07:07:16.785Z">
 <meta property="article:author" content="ylnxwlp">
-<meta property="article:tag" content="SQL编写">
+<meta property="article:tag" content="SQL">
+<meta property="article:tag" content="窗口函数">
+<meta property="article:tag" content="MySQL">
+<meta property="article:tag" content="查询优化">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg">
+<meta name="twitter:image" content="https://www.swissroll.homes/images/banner-dark.jpg">
     
     
     <!--- Icon Part-->
@@ -110,7 +113,7 @@
     
     <title>
         
-            SQL窗口函数的使用 | 和ミカの秘密学習小屋
+            SQL 窗口函数详解与实战 | 和ミカの秘密学習小屋
         
     </title>
 
@@ -159,7 +162,7 @@
 
     <script id="hexo-configurations">
     window.config = {"hostname":"www.swissroll.homes","root":"/","language":"zh-CN","path":"search.json"};
-    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.78,"image_border_radius":"14px","image_alignment":"center","image_caption":true,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":["菲比啾比！"]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"tokyo-night-dark"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":true,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#F472B6","secondary":null,"default_mode":"dark"},"global":{"fonts":{"chinese":{"enable":true,"family":"LXGW WenKai Screen","url":"https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaiscreen/result.css"},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":true,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":"什亭之匣连接中……"},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg","dark":"https://pro11.oss-cn-hangzhou.aliyuncs.com/2f2043da655648bab2ef85094213aad.jpg"},"title":"秘密学習小屋の使用日記","subtitle":{"text":["这次又该记录些什么呢？","在安静的角落，记下每一次思考与成长。"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":95,"backing_speed":65,"starting_delay":500,"backing_delay":2400,"loop":true,"smart_backspace":true},"text_color":{"light":"#FFFFFF","dark":"#F5F3FF"},"text_style":{"title_size":"3.5rem","subtitle_size":"1.35rem","line_height":1.3},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":[{"icon":"fa-brands fa-github","url":"https://github.com/ylnxwlp"},{"icon":"fa-brands fa-twitter","url":null},{"icon":"fa-solid fa-at","url":"ylnxwlp0102@gmail.com"},{"icon":"fa-brands fa-telegram","url":null},{"icon":"/images/custom-icon.svg","url":null}],"qrs":[{"icon":"fa-brands fa-weixin","qr":null},{"icon":"/images/custom-icon.svg","qr":null}]}},"plugins":{"feed":{"enable":true},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":true,"version":"11.4.1","theme":{"light":"default","dark":"dark"}}},"version":"2.9.0","navbar":{"auto_hide":true,"color":{"left":"#f472b6","right":"#818cf8","transparency":18},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"标签":{"path":"/tags/","icon":"fa-solid fa-tags"},"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"书签":{"icon":"fa-solid fa-bookmark","path":"/bookmarks/"},"面试":{"icon":"fa-solid fa-book","submenus":{"小林coding":"https://xiaolincoding.com/","沉默王二":"https://javabetter.cn/","算法":"https://codetop.cc/"}}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":3,"tags_style":"blur","masonry":{"batch_size":12,"initial_batch_size":24}},"home":{"sidebar":{"enable":true,"position":"left","first_item":"info","announcement":"今天也是瑞士卷！","show_on_mobile":true,"links":{"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"标签":{"path":"/tags/","icon":"fa-regular fa-tags"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"书签":{"path":"/bookmarks/","icon":"fa-regular fa-bookmark"}}},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footer":{"runtime":true,"icon":"<i class=\"fa-solid fa-heart fa-beat\" style=\"--fa-animation-duration: 0.5s; color: #f54545\"></i>","start":"2025/6/9 00:00:00","statistics":true,"customize":"嘘……要是被别人发现你在这里，一定不太好吧？","icp":{"enable":false,"number":null,"url":null}},"footerStart":"2025/6/9 00:00:00","mermaid":{"style":{"light":"default","dark":"dark"}}};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.78,"image_border_radius":"14px","image_alignment":"center","image_caption":true,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":["菲比啾比！"]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"tokyo-night-dark"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":true,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#F472B6","secondary":null,"default_mode":"dark"},"global":{"fonts":{"chinese":{"enable":true,"family":"LXGW WenKai Screen","url":"https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaiscreen/result.css"},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":true,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":"什亭之匣连接中……"},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/banner-dark.jpg","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"/images/banner-light.jpg","dark":"/images/banner-dark.jpg"},"title":"秘密学習小屋の使用日記","subtitle":{"text":["这次又该记录些什么呢？","在安静的角落，记下每一次思考与成长。"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":95,"backing_speed":65,"starting_delay":500,"backing_delay":2400,"loop":true,"smart_backspace":true},"text_color":{"light":"#FFFFFF","dark":"#F5F3FF"},"text_style":{"title_size":"3.5rem","subtitle_size":"1.35rem","line_height":1.3},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":[{"icon":"fa-brands fa-github","url":"https://github.com/ylnxwlp"},{"icon":"fa-brands fa-twitter","url":null},{"icon":"fa-solid fa-at","url":"ylnxwlp0102@gmail.com"},{"icon":"fa-brands fa-telegram","url":null},{"icon":"/images/custom-icon.svg","url":null}],"qrs":[{"icon":"fa-brands fa-weixin","qr":null},{"icon":"/images/custom-icon.svg","qr":null}]}},"plugins":{"feed":{"enable":true},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":true,"version":"11.4.1","theme":{"light":"default","dark":"dark"}}},"version":"2.9.0","navbar":{"auto_hide":true,"color":{"left":"#f472b6","right":"#818cf8","transparency":18},"width":{"home":"1200px","pages":"1200px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"标签":{"path":"/tags/","icon":"fa-solid fa-tags"},"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"书签":{"icon":"fa-solid fa-bookmark","path":"/bookmarks/"},"友链":{"path":"/links/","icon":"fa-regular fa-link"},"关于":{"path":"/about/","icon":"fa-regular fa-user"}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":3,"tags_style":"cloud","masonry":{"batch_size":12,"initial_batch_size":24}},"home":{"sidebar":{"enable":true,"position":"left","first_item":"info","announcement":"今天也是瑞士卷！","show_on_mobile":true,"links":{"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"标签":{"path":"/tags/","icon":"fa-regular fa-tags"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"书签":{"path":"/bookmarks/","icon":"fa-regular fa-bookmark"},"友链":{"path":"/links/","icon":"fa-regular fa-link"},"关于":{"path":"/about/","icon":"fa-regular fa-user"}}},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footer":{"runtime":true,"icon":"<i class=\"fa-solid fa-heart fa-beat\" style=\"--fa-animation-duration: 0.5s; color: #f54545\"></i>","start":"2025/6/9 00:00:00","statistics":true,"customize":"嘘……要是被别人发现你在这里，一定不太好吧？","icp":{"enable":false,"number":null,"url":null}},"footerStart":"2025/6/9 00:00:00","mermaid":{"style":{"light":"default","dark":"dark"}}};
     window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
     window.i18n = {"search":"站内搜索您需要的内容...","toc":"目录","prev":"上一页","next":"下一页","prev_posts":"上一篇","next_posts":"下一篇","page":"第 %d 页","recent_posts":"最新文章","share":"分享","powered_by":"由 %s 驱动","theme":"主题","rss_feed":"RSS Feed","category":"分类","categories":"分类","tag":"标签","tags":"标签","post":"文章","posts":"文章","tagcloud":"标签云","comment":"评论","comments":"评论","top":"置顶","sticky":"置顶","go-back-home":"回到首页","masonry_loading":"照片加载中...","image_viewer":"图片查看器","close":"关闭","exif":{"title":"EXIF","cards":{"camera":"相机","lens":"镜头","exposure":"曝光","other":"其他"},"fields":{"make":"品牌","model":"机型","date_taken":"拍摄时间","lens_model":"镜头","focal_length":"焦距","focus_mode":"对焦模式","shutter":"快门","aperture":"光圈","iso":"感光度","exposure_program":"曝光程序","exposure_compensation":"曝光补偿","metering_mode":"测光模式","flash":"闪光灯","white_balance":"白平衡","latitude":"纬度","longitude":"经度","altitude":"海拔"},"status":{"loading":"加载中...","no_exif":"无 EXIF 信息","library_missing":"EXIF 库未加载","image_source_missing":"图片地址不可用","unavailable":"EXIF 不可用（可能被 CORS 阻止或缺少元数据）","flag_unavailable":"EXIF 不可用"}},"home":"首页","archive":"归档","archives":"归档","about":"关于","links":"链接","link":"链接","friends":"友情链接","friend":"友情链接","timeline":"时间轴","shuoshuo":"说说","bookmarks":"书签","site_uv":"访问人数","site_pv":"总访问量","read_more":"阅读全文","wordcount":"字","min2read":"分钟","changelog":"更新日志","status":"状态","runtime":"博客已运行","days":"天","hours":"小时","minutes":"分钟","seconds":"秒","optimized_by":"并由 Evan 进行优化","rights":"版权所有","site_posts":"共撰写了 %s 篇文章","site_wordcount":"共 %s 字","copyright":{"title":"标题","author":"作者","link":"链接","create_time":"创建于","update_time":"更新于","license_title":"版权声明","license_content":"本文章采用 %s 进行许可。","all_rights_reserved":"版权所有 &#169 %s，禁止转载。","public_domain":"本文为公有领域作品，可自由转载、引用。"},"ago":{"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"},"create_time":"创建","update_time":"更新","expired":"这篇文章最后更新于 %s 天前，内容可能已经过时。"};
     window.data = {"masonry":false};
@@ -316,37 +319,32 @@
 
                             <li class="navbar-item">
                                 <!-- Menu -->
-                                <a class="has-dropdown"
-                                   href="#"
-                                        onClick=&#34;return false;&#34;>
-                                    <i class="fa-solid fa-book fa-fw"></i>
-                                    面试
-                                    <i class="fa-solid fa-chevron-down fa-fw"></i>
+                                <a class=""
+                                   href="/links/"
+                                        >
+                                    <i class="fa-regular fa-link fa-fw"></i>
+                                    友链
+                                    
                                 </a>
 
                                 <!-- Submenu -->
                                 
-                                    <ul class="sub-menu">
-                                        
-                                            <li>
-                                                <a target="_blank" rel="noopener" href="https://xiaolincoding.com/">
-                                                    小林CODING
-                                                </a>
-                                            </li>
-                                        
-                                            <li>
-                                                <a target="_blank" rel="noopener" href="https://javabetter.cn/">
-                                                    沉默王二
-                                                </a>
-                                            </li>
-                                        
-                                            <li>
-                                                <a target="_blank" rel="noopener" href="https://codetop.cc/">
-                                                    算法
-                                                </a>
-                                            </li>
-                                        
-                                    </ul>
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/about/"
+                                        >
+                                    <i class="fa-regular fa-user fa-fw"></i>
+                                    关于
+                                    
+                                </a>
+
+                                <!-- Submenu -->
                                 
                             </li>
                     
@@ -477,39 +475,40 @@
                 
                     
 
-                    <li class="drawer-navbar-item-sub text-base my-1.5 flex flex-col w-full">
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
                         
-                        <div class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary cursor-pointer text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
-                             navbar-data-toggle="submenu-面试"
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/links/"
                         >
                             <span>
-                                面试
+                                友链
                             </span>
                             
-                                <i class="fa-solid fa-chevron-right fa-sm fa-fw transition-all"></i>
+                                <i class="fa-regular fa-link fa-sm fa-fw"></i>
                             
-                        </div>
+                        </a>
                         
 
                         
-                            <div class="flex-col items-start px-2 py-2 hidden" data-target="submenu-面试">
-                                
-                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
-                                        <a class=" text-third-text-color text-xl"
-                                           target="_blank" rel="noopener" href="https://xiaolincoding.com/">小林CODING</a>
-                                    </div>
-                                
-                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
-                                        <a class=" text-third-text-color text-xl"
-                                           target="_blank" rel="noopener" href="https://javabetter.cn/">沉默王二</a>
-                                    </div>
-                                
-                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
-                                        <a class=" text-third-text-color text-xl"
-                                           target="_blank" rel="noopener" href="https://codetop.cc/">算法</a>
-                                    </div>
-                                
-                            </div>
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/about/"
+                        >
+                            <span>
+                                关于
+                            </span>
+                            
+                                <i class="fa-regular fa-user fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
                         
                     </li>
             
@@ -521,16 +520,18 @@
                     
                     
                     
+                    
+                    
             
         </ul>
 
         <div class="statistics flex justify-around my-2.5">
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">3</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">30</div>
         <div class="label text-third-text-color text-sm">标签</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">3</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">6</div>
         <div class="label text-third-text-color text-sm">分类</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
@@ -557,7 +558,7 @@
 		<div class="article-title relative w-full">
 			
 			<div class="w-full flex items-center pt-6 justify-start">
-				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">SQL窗口函数的使用</h1>
+				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">SQL 窗口函数详解与实战</h1>
 			</div>
 			
 		</div>
@@ -585,8 +586,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2025-10-05 23:40:49</span>
-            <span class="mobile">2025-10-05 23:40:49</span>
+            <span class="desktop">2026-12-17 02:07:16</span>
+            <span class="mobile">2026-12-17 02:07:16</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -600,7 +601,17 @@
                     
                         
                         <li>
-                            <a href="/categories/%E5%85%B3%E7%B3%BB%E5%9E%8B%E6%95%B0%E6%8D%AE%E5%BA%93/">关系型数据库</a>&nbsp;
+                            <a href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/">数据库</a>&nbsp;
+                        </li>
+                    
+                    
+                
+                    
+                        
+                            <li>></li>
+                        
+                        <li>
+                            <a href="/categories/%E6%95%B0%E6%8D%AE%E5%BA%93/SQL-%E8%BF%9B%E9%98%B6/">SQL 进阶</a>&nbsp;
                         </li>
                     
                     
@@ -614,7 +625,19 @@
             <ul>
                 
                     <li>
-                        <a href="/tags/SQL%E7%BC%96%E5%86%99/">SQL编写</a>&nbsp;
+                        <a href="/tags/SQL/">SQL</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0/">窗口函数</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/MySQL/">MySQL</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E6%9F%A5%E8%AF%A2%E4%BC%98%E5%8C%96/">查询优化</a>&nbsp;
                     </li>
                 
             </ul>
@@ -624,7 +647,7 @@
     
     
         <span class="article-wordcount article-meta-item">
-            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>1.3k 字</span>
+            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>1.2k 字</span>
         </span>
     
     
@@ -648,83 +671,97 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<p>这篇文章着重于理解数据库中使用窗口函数进行高级SQL语句的编写方法，并加以使用。</p>
-<h3 id="窗口函数相较于普通SQL，有什么不同？"><a href="#窗口函数相较于普通SQL，有什么不同？" class="headerlink" title="窗口函数相较于普通SQL，有什么不同？"></a>窗口函数相较于普通SQL，有什么不同？</h3><p>简单来说，窗口函数有以下功能：</p>
-<p>1、同时具有分组和排序的功能</p>
-<p>2、不减少原表的行数</p>
-<div class="callout callout--titled grey mb-4 rounded-small shadow-redefine-flat bg-(--callout-bg-color) p-3 pl-1 relative flex flex-row gap-2"><div role="none" class="rounded-full self-stretch w-0.5 bg-(--callout-primary-color) shrink-0 opacity-60"></div><div class="flex flex-col gap-2"><div class="callout__title flex items-center gap-2 font-semibold tracking-tight"><i class="callout__icon fa-solid fa-info leading-none text-(--callout-primary-color) text-sm shrink-0"></i> 运用场景举例</div><div class="callout__content markdown-body flex-1 min-w-0"><p>排名问题：每个部门按业绩来排名</p>
-<p>topN问题：找出每个部门排名前N的员工进行奖励</p>
-<p>复购分析：App内要分析复购用户有多少</p>
-<p>累计问题：医院要经常统计累计患者数</p></div></div></div>
-<p>这类<strong>在每组内排名</strong>场景使用普通SQL语句很复杂，不易实现，这个时候就需要窗口函数简化查询语句的编写。</p>
-<h3 id="窗口函数的基本使用"><a href="#窗口函数的基本使用" class="headerlink" title="窗口函数的基本使用"></a>窗口函数的基本使用</h3><p>窗口函数的基本语法如下：</p>
-<div class="code-container" data-rel="Sql"><figure class="iseeu highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="operator">&lt;</span>窗口函数<span class="operator">&gt;</span> <span class="keyword">over</span> (<span class="keyword">partition</span> <span class="keyword">by</span> <span class="operator">&lt;</span>用于分组的列名<span class="operator">&gt;</span> <span class="keyword">order</span> <span class="keyword">by</span> <span class="operator">&lt;</span>用于排序的列名<span class="operator">&gt;</span>)</span><br></pre></td></tr></table></figure></div>
+			<p>本文结合实例梳理 SQL 窗口函数（Window Function）的核心概念、常见语法与实战技巧，帮助你用更简洁的语句写出分组排名、Top-N 与累计统计查询。</p>
+<h2 id="窗口函数与普通-SQL-有什么区别？"><a href="#窗口函数与普通-SQL-有什么区别？" class="headerlink" title="窗口函数与普通 SQL 有什么区别？"></a>窗口函数与普通 SQL 有什么区别？</h2><p>概括来说，窗口函数具备两个核心特性：</p>
+<ol>
+<li><strong>同时支持分组与排序</strong>，无需复杂的自连接或嵌套子查询；</li>
+<li><strong>不减少原表的行数</strong>，每一条明细记录都会保留，并在其基础上附加计算结果。</li>
+</ol>
+<div class="callout callout--titled info mb-4 rounded-small shadow-redefine-flat bg-(--callout-bg-color) p-3 pl-1 relative flex flex-row gap-2"><div role="none" class="rounded-full self-stretch w-0.5 bg-(--callout-primary-color) shrink-0 opacity-60"></div><div class="flex flex-col gap-2"><div class="callout__title flex items-center gap-2 font-semibold tracking-tight">常见应用场景</div><div class="callout__content markdown-body flex-1 min-w-0"><ul>
+<li><strong>排名问题</strong>：统计每个部门内按业绩从高到低的排名；</li>
+<li><strong>Top-N 问题</strong>：筛选每个部门薪资或业绩排名前 N 的员工；</li>
+<li><strong>复购与留存分析</strong>：分析用户在时间维度上的消费顺序与复购行为；</li>
+<li><strong>累计统计</strong>：按时间顺序计算累计销售额、累计用户数或移动平均值。</li>
+</ul></div></div></div>
 
-<p>那么语法中的<strong>窗口函数</strong>都有哪些呢？</p>
-<p><strong>窗口函数</strong>的位置，可以放以下两种函数：</p>
-<p>1、<strong>专用窗口函数</strong>，包括rank, dense_rank, row_number等专用窗口函数。</p>
-<p>2、<strong>聚合函数</strong>，如sum. avg, count, max, min等。</p>
-<p>因为窗口函数是对where或者group by子句处理后的结果进行操作，所以窗口函数原则上只能写在select子句中。</p>
-<h4 id="专用窗口函数rank"><a href="#专用窗口函数rank" class="headerlink" title="专用窗口函数rank"></a>专用窗口函数rank</h4><p>以一个班级表举例：<br><figure class="image-caption"><img  
+<p>这类需要在<strong>分组内部排序并保留明细行</strong>的场景，如果只用普通 <code>GROUP BY</code> 和子查询，语句往往冗长难懂；引入窗口函数后，逻辑会清晰得多。</p>
+<h2 id="窗口函数的基本语法"><a href="#窗口函数的基本语法" class="headerlink" title="窗口函数的基本语法"></a>窗口函数的基本语法</h2><p>窗口函数的标准写法如下：</p>
+<div class="code-container" data-rel="Sql"><figure class="iseeu highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="operator">&lt;</span>窗口函数<span class="operator">&gt;</span> <span class="keyword">OVER</span> (</span><br><span class="line">    <span class="keyword">PARTITION</span> <span class="keyword">BY</span> <span class="operator">&lt;</span>用于分组的列名<span class="operator">&gt;</span></span><br><span class="line">    <span class="keyword">ORDER</span> <span class="keyword">BY</span> <span class="operator">&lt;</span>用于排序的列名<span class="operator">&gt;</span></span><br><span class="line">)</span><br></pre></td></tr></table></figure></div>
+
+<p><code>&lt;窗口函数&gt;</code> 的位置可以放入两类函数：</p>
+<ol>
+<li><strong>专用窗口函数</strong>：如 <code>RANK()</code>、<code>DENSE_RANK()</code>、<code>ROW_NUMBER()</code>、<code>LAG()</code>、<code>LEAD()</code> 等；</li>
+<li><strong>聚合函数</strong>：如 <code>SUM()</code>、<code>AVG()</code>、<code>COUNT()</code>、<code>MAX()</code>、<code>MIN()</code> 等。</li>
+</ol>
+<p>因为窗口函数是在 <code>WHERE</code> 与 <code>GROUP BY</code> 子句处理完结果集之后才执行的，所以它原则上只能出现在 <code>SELECT</code>（以及 <code>ORDER BY</code>）子句中，不能直接写在 <code>WHERE</code> 条件里。</p>
+<h3 id="专用窗口函数：RANK"><a href="#专用窗口函数：RANK" class="headerlink" title="专用窗口函数：RANK()"></a>专用窗口函数：<code>RANK()</code></h3><p>以一张班级成绩表为例：</p>
+<p><figure class="image-caption"><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="https://pic4.zhimg.com/v2-f8c3b3deb99122d75bb506fdbea81c8d_1440w.webp?consumer=ZHI_MENG"
                       alt="班级表" title="班级表"
                 ><figcaption>班级表</figcaption></figure></p>
-<p>想在每个班级内按成绩排名，得到下面的结果。</p>
+<p>如果想在每个班级内部按成绩从高到低排名，得到如下结果：</p>
 <p><figure class="image-caption"><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="https://pic3.zhimg.com/v2-3285d1d648de9f90864000d58847087a_1440w.webp?consumer=ZHI_MENG"
-                      alt="班级表" title="班级表"
-                ><figcaption>班级表</figcaption></figure></p>
-<p><strong>得到上面结果的sql语句代码如下:</strong></p>
-<div class="code-container" data-rel="Sql"><figure class="iseeu highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">select</span> <span class="operator">*</span>,</span><br><span class="line">   <span class="built_in">rank</span>() <span class="keyword">over</span> (<span class="keyword">partition</span> <span class="keyword">by</span> 班级</span><br><span class="line">                 <span class="keyword">order</span> <span class="keyword">by</span> 成绩 <span class="keyword">desc</span>) <span class="keyword">as</span> ranking</span><br><span class="line"><span class="keyword">from</span> 班级表</span><br></pre></td></tr></table></figure></div>
-<p><strong>partition by用来对表分组,order by子句的功能是对分组后的结果进行排序。</strong></p>
-<p>窗口函数具备了group by子句分组的功能和order by子句排序的功能。那么为什么还要用窗口函数呢？</p>
-<p>因为，group by分组汇总后改变了表的行数，一行只有一个类别。而partiition by和rank函数不会减少原表中的行数。</p>
-<h4 id="其他专用窗口函数"><a href="#其他专用窗口函数" class="headerlink" title="其他专用窗口函数"></a>其他专用窗口函数</h4><p>rank, dense_rank, row_number有什么区别呢？<br>举个例子：</p>
-<div class="code-container" data-rel="Sql"><figure class="iseeu highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">select</span> <span class="operator">*</span>,</span><br><span class="line">   <span class="built_in">rank</span>() <span class="keyword">over</span> (<span class="keyword">order</span> <span class="keyword">by</span> 成绩 <span class="keyword">desc</span>) <span class="keyword">as</span> ranking,</span><br><span class="line">   <span class="built_in">dense_rank</span>() <span class="keyword">over</span> (<span class="keyword">order</span> <span class="keyword">by</span> 成绩 <span class="keyword">desc</span>) <span class="keyword">as</span> dese_rank,</span><br><span class="line">   <span class="built_in">row_number</span>() <span class="keyword">over</span> (<span class="keyword">order</span> <span class="keyword">by</span> 成绩 <span class="keyword">desc</span>) <span class="keyword">as</span> row_num</span><br><span class="line"><span class="keyword">from</span> 班级表</span><br></pre></td></tr></table></figure></div>
-<p>上述代码得到结果如图：</p>
+                      alt="按班级排名结果" title="按班级排名结果"
+                ><figcaption>按班级排名结果</figcaption></figure></p>
+<p>对应的 SQL 语句非常简洁：</p>
+<div class="code-container" data-rel="Sql"><figure class="iseeu highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SELECT</span> <span class="operator">*</span>,</span><br><span class="line">       <span class="built_in">RANK</span>() <span class="keyword">OVER</span> (</span><br><span class="line">           <span class="keyword">PARTITION</span> <span class="keyword">BY</span> 班级</span><br><span class="line">           <span class="keyword">ORDER</span> <span class="keyword">BY</span> 成绩 <span class="keyword">DESC</span></span><br><span class="line">       ) <span class="keyword">AS</span> ranking</span><br><span class="line"><span class="keyword">FROM</span> 班级表;</span><br></pre></td></tr></table></figure></div>
+
+<p>其中，<code>PARTITION BY</code> 负责按指定列将数据划分为若干窗口分组，<code>ORDER BY</code> 负责在每个分组内部进行排序。</p>
+<p>窗口函数与 <code>GROUP BY</code> 的本质区别在于：<code>GROUP BY</code> 会把同一组的多行折叠汇总为一行，改变了结果集的行数；而 <code>PARTITION BY</code> 搭配窗口函数只做逻辑分组，<strong>不会减少原表行数</strong>。</p>
+<h3 id="RANK、DENSE-RANK-与-ROW-NUMBER-的区别"><a href="#RANK、DENSE-RANK-与-ROW-NUMBER-的区别" class="headerlink" title="RANK、DENSE_RANK 与 ROW_NUMBER 的区别"></a><code>RANK</code>、<code>DENSE_RANK</code> 与 <code>ROW_NUMBER</code> 的区别</h3><p>三个排名函数非常容易混淆，放在同一条查询中对比效果最为直观：</p>
+<div class="code-container" data-rel="Sql"><figure class="iseeu highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SELECT</span> <span class="operator">*</span>,</span><br><span class="line">       <span class="built_in">RANK</span>()       <span class="keyword">OVER</span> (<span class="keyword">ORDER</span> <span class="keyword">BY</span> 成绩 <span class="keyword">DESC</span>) <span class="keyword">AS</span> ranking,</span><br><span class="line">       <span class="built_in">DENSE_RANK</span>() <span class="keyword">OVER</span> (<span class="keyword">ORDER</span> <span class="keyword">BY</span> 成绩 <span class="keyword">DESC</span>) <span class="keyword">AS</span> dense_ranking,</span><br><span class="line">       <span class="built_in">ROW_NUMBER</span>() <span class="keyword">OVER</span> (<span class="keyword">ORDER</span> <span class="keyword">BY</span> 成绩 <span class="keyword">DESC</span>) <span class="keyword">AS</span> row_num</span><br><span class="line"><span class="keyword">FROM</span> 班级表;</span><br></pre></td></tr></table></figure></div>
+
+<p>执行结果如下：</p>
 <p><figure class="image-caption"><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="https://picx.zhimg.com/v2-ad1d86f5a5b9f0ef684907b20b341099_1440w.webp?consumer=ZHI_MENG"
-                      alt="运行结果" title="运行结果"
-                ><figcaption>运行结果</figcaption></figure></p>
-<p>从上面的结果可以看出：</p>
-<div class="callout callout--titled blue mb-4 rounded-small shadow-redefine-flat bg-(--callout-bg-color) p-3 pl-1 relative flex flex-row gap-2"><div role="none" class="rounded-full self-stretch w-0.5 bg-(--callout-primary-color) shrink-0 opacity-60"></div><div class="flex flex-col gap-2"><div class="callout__title flex items-center gap-2 font-semibold tracking-tight"><i class="callout__icon fa-solid fa-info leading-none text-(--callout-primary-color) text-sm shrink-0"></i> 专用函数区别</div><div class="callout__content markdown-body flex-1 min-w-0"><p>rank函数：这个例子中是5位，5位，5位，8位，也就是如果有并列名次的行，会占用下一名次的位置。比如正常排名是1，2，3，4，但是现在前3名是并列的名次，结果是：1，1，1，4。</p>
-<p>dense_rank函数：这个例子中是5位，5位，5位，6位，也就是如果有并列名次的行，不占用下一名次的位置。比如正常排名是1，2，3，4，但是现在前3名是并列的名次，结果是：1，1，1，2。</p>
-<p>row_number函数：这个例子中是5位，6位，7位，8位，也就是不考虑并列名次的情况。比如前3名是并列的名次，排名是正常的1，2，3，4。</p></div></div></div>
+                      alt="三种排名函数运行结果" title="三种排名函数运行结果"
+                ><figcaption>三种排名函数运行结果</figcaption></figure></p>
+<div class="callout callout--titled info mb-4 rounded-small shadow-redefine-flat bg-(--callout-bg-color) p-3 pl-1 relative flex flex-row gap-2"><div role="none" class="rounded-full self-stretch w-0.5 bg-(--callout-primary-color) shrink-0 opacity-60"></div><div class="flex flex-col gap-2"><div class="callout__title flex items-center gap-2 font-semibold tracking-tight">三种排名函数差异对比</div><div class="callout__content markdown-body flex-1 min-w-0"><ul>
+<li><strong><code>RANK()</code><strong>：并列名次会</strong>占用后续名次</strong>（跳跃排名）。例如前 3 名并列，名次依次为 <code>1, 1, 1, 4</code>（上图中为 <code>5, 5, 5, 8</code>）。</li>
+<li><strong><code>DENSE_RANK()</code><strong>：并列名次</strong>不占用后续名次</strong>（连续排名）。例如前 3 名并列，名次依次为 <code>1, 1, 1, 2</code>（上图中为 <code>5, 5, 5, 6</code>）。</li>
+<li>**<code>ROW_NUMBER()</code>**：忽略并列，严格按顺序给出唯一行号，名次始终为 <code>1, 2, 3, 4</code>（上图中为 <code>5, 6, 7, 8</code>）。</li>
+</ul></div></div></div>
 
-<p>可以用一张图解释：</p>
+<p>用一张示意图可以快速记住三者的区别：</p>
 <p><figure class="image-caption"><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="https://pica.zhimg.com/v2-7b63c571dfa285c0aa0c8f944ca89482_1440w.webp?consumer=ZHI_MENG"
-                      alt="运行结果" title="运行结果"
-                ><figcaption>运行结果</figcaption></figure></p>
-<h4 id="聚合函数作为窗口函数"><a href="#聚合函数作为窗口函数" class="headerlink" title="聚合函数作为窗口函数"></a>聚合函数作为窗口函数</h4><div class="code-container" data-rel="Sql"><figure class="iseeu highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">select</span> <span class="operator">*</span>,</span><br><span class="line">   <span class="built_in">sum</span>(成绩) <span class="keyword">over</span> (<span class="keyword">order</span> <span class="keyword">by</span> 学号) <span class="keyword">as</span> current_sum,</span><br><span class="line">   <span class="built_in">avg</span>(成绩) <span class="keyword">over</span> (<span class="keyword">order</span> <span class="keyword">by</span> 学号) <span class="keyword">as</span> current_avg,</span><br><span class="line">   <span class="built_in">count</span>(成绩) <span class="keyword">over</span> (<span class="keyword">order</span> <span class="keyword">by</span> 学号) <span class="keyword">as</span> current_count,</span><br><span class="line">   <span class="built_in">max</span>(成绩) <span class="keyword">over</span> (<span class="keyword">order</span> <span class="keyword">by</span> 学号) <span class="keyword">as</span> current_max,</span><br><span class="line">   <span class="built_in">min</span>(成绩) <span class="keyword">over</span> (<span class="keyword">order</span> <span class="keyword">by</span> 学号) <span class="keyword">as</span> current_min</span><br><span class="line"><span class="keyword">from</span> 班级表</span><br></pre></td></tr></table></figure></div>
-<p>看一下结果：<br><figure class="image-caption"><img  
+                      alt="排名规则示意图" title="排名规则示意图"
+                ><figcaption>排名规则示意图</figcaption></figure></p>
+<h3 id="聚合函数作为窗口函数"><a href="#聚合函数作为窗口函数" class="headerlink" title="聚合函数作为窗口函数"></a>聚合函数作为窗口函数</h3><p>除了排名函数，常见聚合函数也可以直接配合 <code>OVER (...)</code> 使用：</p>
+<div class="code-container" data-rel="Sql"><figure class="iseeu highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">SELECT</span> <span class="operator">*</span>,</span><br><span class="line">       <span class="built_in">SUM</span>(成绩)   <span class="keyword">OVER</span> (<span class="keyword">ORDER</span> <span class="keyword">BY</span> 学号) <span class="keyword">AS</span> current_sum,</span><br><span class="line">       <span class="built_in">AVG</span>(成绩)   <span class="keyword">OVER</span> (<span class="keyword">ORDER</span> <span class="keyword">BY</span> 学号) <span class="keyword">AS</span> current_avg,</span><br><span class="line">       <span class="built_in">COUNT</span>(成绩) <span class="keyword">OVER</span> (<span class="keyword">ORDER</span> <span class="keyword">BY</span> 学号) <span class="keyword">AS</span> current_count,</span><br><span class="line">       <span class="built_in">MAX</span>(成绩)   <span class="keyword">OVER</span> (<span class="keyword">ORDER</span> <span class="keyword">BY</span> 学号) <span class="keyword">AS</span> current_max,</span><br><span class="line">       <span class="built_in">MIN</span>(成绩)   <span class="keyword">OVER</span> (<span class="keyword">ORDER</span> <span class="keyword">BY</span> 学号) <span class="keyword">AS</span> current_min</span><br><span class="line"><span class="keyword">FROM</span> 班级表;</span><br></pre></td></tr></table></figure></div>
+
+<p>查询结果如下：</p>
+<p><figure class="image-caption"><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="https://pic4.zhimg.com/v2-c48f0218306f65049fcf9f98c184226d_1440w.webp?consumer=ZHI_MENG"
-                      alt="运行结果" title="运行结果"
-                ><figcaption>运行结果</figcaption></figure></p>
-<p><strong>如上图，聚合函数sum在窗口函数中，是对自身记录、及位于自身记录以上的数据进行求和的结果。比如0004号，在使用sum窗口函数后的结果，是对0001，0002，0003，0004号的成绩求和，若是0005号，则结果是0001号~0005号成绩的求和，以此类推。</strong></p>
-<p><strong>不仅是sum求和，平均、计数、最大最小值，也是同理，都是针对自身记录、以及自身记录之上的所有数据进行计算。</strong></p>
-<p>这样使用窗口函数有什么用呢？聚合函数作为窗口函数，可以在每一行的数据里直观的看到，截止到本行数据，统计数据是多少（最大值、最小值等）。同时可以看出每一行数据，对整体统计数据的影响。</p>
-<p>注意：partition子句可是省略，省略就是不指定分组。但是，这就失去了窗口函数的功能，所以一般不这么使用。</p>
-<h3 id="一个练习具体例子"><a href="#一个练习具体例子" class="headerlink" title="一个练习具体例子"></a>一个练习具体例子</h3><p>1.获取每个部门中薪水最高的员工相关信息<br><figure class="image-caption"><img  
+                      alt="聚合窗口函数运行结果" title="聚合窗口函数运行结果"
+                ><figcaption>聚合窗口函数运行结果</figcaption></figure></p>
+<p>在配合 <code>ORDER BY</code> 使用时，聚合窗口函数默认的计算范围是从分区首行到当前行（含并列值）。例如图中 <code>0004</code> 号记录的 <code>current_sum</code> 是 <code>0001</code>～<code>0004</code> 号成绩的累计和，<code>0005</code> 号则是 <code>0001</code>～<code>0005</code> 号的累计和；<code>AVG</code>、<code>COUNT</code>、<code>MAX</code>、<code>MIN</code> 同样遵循这一滚动累计规则。</p>
+<p>这种写法能够让每一行直观地看到“截至当前行”的累计指标与极值，非常适合做趋势分析与进度统计。</p>
+<blockquote>
+<p>提示：<code>PARTITION BY</code> 子句可以省略；省略时表示将整张表视为一个整体窗口进行计算（如上面的全表排名与全表累计），按实际业务需求选用即可。</p>
+</blockquote>
+<h2 id="实战练习"><a href="#实战练习" class="headerlink" title="实战练习"></a>实战练习</h2><p><strong>题目</strong>：获取每个部门中薪水最高的员工相关信息（牛客 SQL211）。</p>
+<p><figure class="image-caption"><img  
                      lazyload
                      src="/images/loading.svg"
                      data-src="https://pro11.oss-cn-hangzhou.aliyuncs.com/39c8a6097be44fe6e96ee9b6589f13c.png"
                       alt="牛客SQL211 获取每个部门中薪水最高的员工相关信息" title="牛客SQL211 获取每个部门中薪水最高的员工相关信息"
                 ><figcaption>牛客SQL211 获取每个部门中薪水最高的员工相关信息</figcaption></figure></p>
-<details class="relative my-4 border border-border-color bg-second-background-color rounded-md  [green]" data-header-exclude><summary class="px-4 py-2 rounded-md shadow-[0_0_2px_0_var(--shadow-color-1)] cursor-pointer not-markdown"><i class="fa-solid fa-chevron-right"></i>参考答案</summary><div class="content p-4 "><div class="code-container" data-rel="Sql"><figure class="iseeu highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">WITH</span> mix <span class="keyword">AS</span> (</span><br><span class="line">    <span class="keyword">SELECT</span> d.dept_no, d.emp_no, s.salary</span><br><span class="line">    <span class="keyword">FROM</span> dept_emp d</span><br><span class="line">    <span class="keyword">JOIN</span> salaries s <span class="keyword">ON</span> d.emp_no <span class="operator">=</span> s.emp_no</span><br><span class="line">),</span><br><span class="line">rank_table <span class="keyword">AS</span> (</span><br><span class="line">    <span class="keyword">SELECT</span> <span class="operator">*</span>,</span><br><span class="line">           <span class="built_in">RANK</span>() <span class="keyword">OVER</span> (<span class="keyword">PARTITION</span> <span class="keyword">BY</span> dept_no <span class="keyword">ORDER</span> <span class="keyword">BY</span> salary <span class="keyword">DESC</span>) <span class="keyword">AS</span> salary_rank</span><br><span class="line">    <span class="keyword">FROM</span> mix</span><br><span class="line">)</span><br><span class="line"><span class="keyword">SELECT</span> dept_no, emp_no, salary</span><br><span class="line"><span class="keyword">FROM</span> rank_table</span><br><span class="line"><span class="keyword">WHERE</span> salary_rank <span class="operator">=</span> <span class="number">1</span>;</span><br></pre></td></tr></table></figure></div>
+<details class="relative my-4 border border-border-color bg-second-background-color rounded-md  green" data-header-exclude><summary class="px-4 py-2 rounded-md shadow-[0_0_2px_0_var(--shadow-color-1)] cursor-pointer not-markdown"><i class="fa-solid fa-chevron-right"></i>参考答案</summary><div class="content p-4 "><div class="code-container" data-rel="Sql"><figure class="iseeu highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">WITH</span> mix <span class="keyword">AS</span> (</span><br><span class="line">    <span class="keyword">SELECT</span> d.dept_no, d.emp_no, s.salary</span><br><span class="line">    <span class="keyword">FROM</span> dept_emp d</span><br><span class="line">    <span class="keyword">JOIN</span> salaries s <span class="keyword">ON</span> d.emp_no <span class="operator">=</span> s.emp_no</span><br><span class="line">),</span><br><span class="line">rank_table <span class="keyword">AS</span> (</span><br><span class="line">    <span class="keyword">SELECT</span> <span class="operator">*</span>,</span><br><span class="line">           <span class="built_in">RANK</span>() <span class="keyword">OVER</span> (</span><br><span class="line">               <span class="keyword">PARTITION</span> <span class="keyword">BY</span> dept_no</span><br><span class="line">               <span class="keyword">ORDER</span> <span class="keyword">BY</span> salary <span class="keyword">DESC</span></span><br><span class="line">           ) <span class="keyword">AS</span> salary_rank</span><br><span class="line">    <span class="keyword">FROM</span> mix</span><br><span class="line">)</span><br><span class="line"><span class="keyword">SELECT</span> dept_no, emp_no, salary</span><br><span class="line"><span class="keyword">FROM</span> rank_table</span><br><span class="line"><span class="keyword">WHERE</span> salary_rank <span class="operator">=</span> <span class="number">1</span>;</span><br></pre></td></tr></table></figure></div>
 </div></details>
 
-<p>参考来源: <a class="link"   target="_blank" rel="noopener" href="https://www.zhihu.com/tardis/zm/art/92654574?source_id=1005" >知乎：通俗易懂的学会SQL窗口函数<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
+<p>参考资料：<a class="link"   target="_blank" rel="noopener" href="https://www.zhihu.com/tardis/zm/art/92654574?source_id=1005" >知乎：通俗易懂的学会 SQL 窗口函数<i class="fa-solid fa-arrow-up-right ml-[0.2em] font-light align-text-top text-[0.7em] link-icon"></i></a></p>
 
 		</div>
 
@@ -732,14 +769,14 @@
 		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
 			<div class="article-copyright-info-container">
     <ul>
-        <li><strong>标题:</strong> SQL窗口函数的使用</li>
+        <li><strong>标题:</strong> SQL 窗口函数详解与实战</li>
         <li><strong>作者:</strong> ylnxwlp</li>
         <li><strong>创建于
                 :</strong> 2025-06-17 20:00:00</li>
         
             <li>
                 <strong>更新于
-                    :</strong> 2025-10-05 23:40:49
+                    :</strong> 2026-12-17 02:07:16
             </li>
         
         <li>
@@ -765,7 +802,19 @@
 		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
 			
 			<li class="tag-item mx-0.5">
-				<a href="/tags/SQL%E7%BC%96%E5%86%99/">#SQL编写</a>&nbsp;
+				<a href="/tags/SQL/">#SQL</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0/">#窗口函数</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/MySQL/">#MySQL</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E6%9F%A5%E8%AF%A2%E4%BC%98%E5%8C%96/">#查询优化</a>&nbsp;
 			</li>
 			
 		</ul>
@@ -782,7 +831,7 @@
 						<i class="fa-solid fa-chevron-left"></i>
 					</span>
 					<span class="title flex justify-center items-center">
-						<span class="post-nav-title-item truncate max-w-48">手写Spring框架Day1</span>
+						<span class="post-nav-title-item truncate max-w-48">手写 Spring 框架（Day 1）：容器创建与 Bean 扫描</span>
 						<span class="post-nav-item">上一篇</span>
 					</span>
 				</a>
@@ -863,8 +912,8 @@
 		<div class="post-toc-wrap">
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
-		<div class="page-title">SQL窗口函数的使用</div>
-		<ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0%E7%9B%B8%E8%BE%83%E4%BA%8E%E6%99%AE%E9%80%9ASQL%EF%BC%8C%E6%9C%89%E4%BB%80%E4%B9%88%E4%B8%8D%E5%90%8C%EF%BC%9F"><span class="nav-text">窗口函数相较于普通SQL，有什么不同？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0%E7%9A%84%E5%9F%BA%E6%9C%AC%E4%BD%BF%E7%94%A8"><span class="nav-text">窗口函数的基本使用</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E4%B8%AA%E7%BB%83%E4%B9%A0%E5%85%B7%E4%BD%93%E4%BE%8B%E5%AD%90"><span class="nav-text">一个练习具体例子</span></a></li></ol>
+		<div class="page-title">SQL 窗口函数详解与实战</div>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0%E4%B8%8E%E6%99%AE%E9%80%9A-SQL-%E6%9C%89%E4%BB%80%E4%B9%88%E5%8C%BA%E5%88%AB%EF%BC%9F"><span class="nav-text">窗口函数与普通 SQL 有什么区别？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0%E7%9A%84%E5%9F%BA%E6%9C%AC%E8%AF%AD%E6%B3%95"><span class="nav-text">窗口函数的基本语法</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%93%E7%94%A8%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0%EF%BC%9ARANK"><span class="nav-text">专用窗口函数：RANK()</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#RANK%E3%80%81DENSE-RANK-%E4%B8%8E-ROW-NUMBER-%E7%9A%84%E5%8C%BA%E5%88%AB"><span class="nav-text">RANK、DENSE_RANK 与 ROW_NUMBER 的区别</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E8%81%9A%E5%90%88%E5%87%BD%E6%95%B0%E4%BD%9C%E4%B8%BA%E7%AA%97%E5%8F%A3%E5%87%BD%E6%95%B0"><span class="nav-text">聚合函数作为窗口函数</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%AE%9E%E6%88%98%E7%BB%83%E4%B9%A0"><span class="nav-text">实战练习</span></a></li></ol>
 
 	</div>
 </div>
@@ -898,7 +947,7 @@
                     </span>
                     
                         <span>
-                            共 22.9k 字
+                            共 18.4k 字
                         </span>
                     
                 </p>

@@ -87,18 +87,22 @@
         
         <meta name="description" content="记录后端开发、Spring、Elasticsearch 与计算机基础的学习笔记与思考。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="手写Spring框架Day3">
+<meta property="og:title" content="手写 Spring 框架（Day 3）：Bean 生命周期细节、事务失效与 @Configuration 原理">
 <meta property="og:url" content="https://www.swissroll.homes/2025/10/03/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6day3/index.html">
 <meta property="og:site_name" content="和ミカの秘密学習小屋">
 <meta property="og:description" content="记录后端开发、Spring、Elasticsearch 与计算机基础的学习笔记与思考。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg">
+<meta property="og:image" content="https://www.swissroll.homes/images/banner-dark.jpg">
 <meta property="article:published_time" content="2025-10-03T16:44:57.000Z">
-<meta property="article:modified_time" content="2026-12-17T06:30:49.296Z">
+<meta property="article:modified_time" content="2026-12-17T07:10:21.808Z">
 <meta property="article:author" content="ylnxwlp">
-<meta property="article:tag" content="底层原理">
+<meta property="article:tag" content="Spring">
+<meta property="article:tag" content="手写框架">
+<meta property="article:tag" content="Bean生命周期">
+<meta property="article:tag" content="事务管理">
+<meta property="article:tag" content="动态代理">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg">
+<meta name="twitter:image" content="https://www.swissroll.homes/images/banner-dark.jpg">
     
     
     <!--- Icon Part-->
@@ -110,7 +114,7 @@
     
     <title>
         
-            手写Spring框架Day3 | 和ミカの秘密学習小屋
+            手写 Spring 框架（Day 3）：Bean 生命周期细节、事务失效与 @Configuration 原理 | 和ミカの秘密学習小屋
         
     </title>
 
@@ -159,7 +163,7 @@
 
     <script id="hexo-configurations">
     window.config = {"hostname":"www.swissroll.homes","root":"/","language":"zh-CN","path":"search.json"};
-    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.78,"image_border_radius":"14px","image_alignment":"center","image_caption":true,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":["菲比啾比！"]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"tokyo-night-dark"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":true,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#F472B6","secondary":null,"default_mode":"dark"},"global":{"fonts":{"chinese":{"enable":true,"family":"LXGW WenKai Screen","url":"https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaiscreen/result.css"},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":true,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":"什亭之匣连接中……"},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"https://pro11.oss-cn-hangzhou.aliyuncs.com/e54354e14626cc9fb05897e038c4f4a.jpg","dark":"https://pro11.oss-cn-hangzhou.aliyuncs.com/2f2043da655648bab2ef85094213aad.jpg"},"title":"秘密学習小屋の使用日記","subtitle":{"text":["这次又该记录些什么呢？","在安静的角落，记下每一次思考与成长。"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":95,"backing_speed":65,"starting_delay":500,"backing_delay":2400,"loop":true,"smart_backspace":true},"text_color":{"light":"#FFFFFF","dark":"#F5F3FF"},"text_style":{"title_size":"3.5rem","subtitle_size":"1.35rem","line_height":1.3},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":[{"icon":"fa-brands fa-github","url":"https://github.com/ylnxwlp"},{"icon":"fa-brands fa-twitter","url":null},{"icon":"fa-solid fa-at","url":"ylnxwlp0102@gmail.com"},{"icon":"fa-brands fa-telegram","url":null},{"icon":"/images/custom-icon.svg","url":null}],"qrs":[{"icon":"fa-brands fa-weixin","qr":null},{"icon":"/images/custom-icon.svg","qr":null}]}},"plugins":{"feed":{"enable":true},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":true,"version":"11.4.1","theme":{"light":"default","dark":"dark"}}},"version":"2.9.0","navbar":{"auto_hide":true,"color":{"left":"#f472b6","right":"#818cf8","transparency":18},"width":{"home":"1200px","pages":"1000px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"标签":{"path":"/tags/","icon":"fa-solid fa-tags"},"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"书签":{"icon":"fa-solid fa-bookmark","path":"/bookmarks/"},"面试":{"icon":"fa-solid fa-book","submenus":{"小林coding":"https://xiaolincoding.com/","沉默王二":"https://javabetter.cn/","算法":"https://codetop.cc/"}}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":3,"tags_style":"blur","masonry":{"batch_size":12,"initial_batch_size":24}},"home":{"sidebar":{"enable":true,"position":"left","first_item":"info","announcement":"今天也是瑞士卷！","show_on_mobile":true,"links":{"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"标签":{"path":"/tags/","icon":"fa-regular fa-tags"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"书签":{"path":"/bookmarks/","icon":"fa-regular fa-bookmark"}}},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footer":{"runtime":true,"icon":"<i class=\"fa-solid fa-heart fa-beat\" style=\"--fa-animation-duration: 0.5s; color: #f54545\"></i>","start":"2025/6/9 00:00:00","statistics":true,"customize":"嘘……要是被别人发现你在这里，一定不太好吧？","icp":{"enable":false,"number":null,"url":null}},"footerStart":"2025/6/9 00:00:00","mermaid":{"style":{"light":"default","dark":"dark"}}};
+    window.theme = {"articles":{"style":{"font_size":"16px","line_height":1.78,"image_border_radius":"14px","image_alignment":"center","image_caption":true,"link_icon":true,"delete_mask":false,"title_alignment":"left","headings_top_spacing":{"h1":"3.2rem","h2":"2.4rem","h3":"1.9rem","h4":"1.6rem","h5":"1.4rem","h6":"1.3rem"}},"word_count":{"enable":true,"count":true,"min2read":true},"author_label":{"enable":true,"auto":false,"list":["菲比啾比！"]},"code_block":{"copy":true,"style":"mac","highlight_theme":{"light":"github","dark":"tokyo-night-dark"},"font":{"enable":false,"family":null,"url":null}},"toc":{"enable":true,"max_depth":3,"number":false,"expand":true,"init_open":true},"copyright":{"enable":true,"default":"cc_by_nc_sa"},"lazyload":true,"pangu_js":true,"recommendation":{"enable":false,"title":"推荐阅读","limit":3,"mobile_limit":2,"placeholder":"/images/wallhaven-wqery6-light.webp","skip_dirs":[]}},"colors":{"primary":"#F472B6","secondary":null,"default_mode":"dark"},"global":{"fonts":{"chinese":{"enable":true,"family":"LXGW WenKai Screen","url":"https://cdn.jsdelivr.net/npm/lxgw-wenkai-screen-web/lxgwwenkaiscreen/result.css"},"english":{"enable":false,"family":null,"url":null},"title":{"enable":false,"family":null,"url":null}},"content_max_width":"1000px","sidebar_width":"210px","hover":{"shadow":true,"scale":false},"scroll_progress":{"bar":true,"percentage":true},"website_counter":{"url":"https://cn.vercount.one/js","enable":true,"site_pv":true,"site_uv":true,"post_pv":true},"single_page":true,"preloader":{"enable":false,"custom_message":"什亭之匣连接中……"},"side_tools":{"gear_rotation":true,"auto_expand":false},"open_graph":{"enable":true,"image":"/images/banner-dark.jpg","description":null},"google_analytics":{"enable":false,"id":null}},"home_banner":{"enable":true,"style":"fixed","image":{"light":"/images/banner-light.jpg","dark":"/images/banner-dark.jpg"},"title":"秘密学習小屋の使用日記","subtitle":{"text":["这次又该记录些什么呢？","在安静的角落，记下每一次思考与成长。"],"hitokoto":{"enable":false,"show_author":false,"api":"https://v1.hitokoto.cn"},"typing_speed":95,"backing_speed":65,"starting_delay":500,"backing_delay":2400,"loop":true,"smart_backspace":true},"text_color":{"light":"#FFFFFF","dark":"#F5F3FF"},"text_style":{"title_size":"3.5rem","subtitle_size":"1.35rem","line_height":1.3},"custom_font":{"enable":false,"family":null,"url":null},"social_links":{"enable":true,"style":"default","links":[{"icon":"fa-brands fa-github","url":"https://github.com/ylnxwlp"},{"icon":"fa-brands fa-twitter","url":null},{"icon":"fa-solid fa-at","url":"ylnxwlp0102@gmail.com"},{"icon":"fa-brands fa-telegram","url":null},{"icon":"/images/custom-icon.svg","url":null}],"qrs":[{"icon":"fa-brands fa-weixin","qr":null},{"icon":"/images/custom-icon.svg","qr":null}]}},"plugins":{"feed":{"enable":true},"aplayer":{"enable":false,"type":"fixed","audios":[{"name":null,"artist":null,"url":null,"cover":null,"lrc":null}]},"mermaid":{"enable":true,"version":"11.4.1","theme":{"light":"default","dark":"dark"}}},"version":"2.9.0","navbar":{"auto_hide":true,"color":{"left":"#f472b6","right":"#818cf8","transparency":18},"width":{"home":"1200px","pages":"1200px"},"links":{"Home":{"path":"/","icon":"fa-regular fa-house"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"标签":{"path":"/tags/","icon":"fa-solid fa-tags"},"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"书签":{"icon":"fa-solid fa-bookmark","path":"/bookmarks/"},"友链":{"path":"/links/","icon":"fa-regular fa-link"},"关于":{"path":"/about/","icon":"fa-regular fa-user"}},"search":{"enable":true,"preload":true}},"page_templates":{"friends_column":3,"tags_style":"cloud","masonry":{"batch_size":12,"initial_batch_size":24}},"home":{"sidebar":{"enable":true,"position":"left","first_item":"info","announcement":"今天也是瑞士卷！","show_on_mobile":true,"links":{"时间线":{"path":"/archives/","icon":"fa-regular fa-archive"},"标签":{"path":"/tags/","icon":"fa-regular fa-tags"},"分类":{"path":"/categories/","icon":"fa-regular fa-folder"},"书签":{"path":"/bookmarks/","icon":"fa-regular fa-bookmark"},"友链":{"path":"/links/","icon":"fa-regular fa-link"},"关于":{"path":"/about/","icon":"fa-regular fa-user"}}},"article_date_format":"auto","excerpt_length":200,"categories":{"enable":true,"limit":3},"tags":{"enable":true,"limit":3}},"footer":{"runtime":true,"icon":"<i class=\"fa-solid fa-heart fa-beat\" style=\"--fa-animation-duration: 0.5s; color: #f54545\"></i>","start":"2025/6/9 00:00:00","statistics":true,"customize":"嘘……要是被别人发现你在这里，一定不太好吧？","icp":{"enable":false,"number":null,"url":null}},"footerStart":"2025/6/9 00:00:00","mermaid":{"style":{"light":"default","dark":"dark"}}};
     window.lang_ago = {"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"};
     window.i18n = {"search":"站内搜索您需要的内容...","toc":"目录","prev":"上一页","next":"下一页","prev_posts":"上一篇","next_posts":"下一篇","page":"第 %d 页","recent_posts":"最新文章","share":"分享","powered_by":"由 %s 驱动","theme":"主题","rss_feed":"RSS Feed","category":"分类","categories":"分类","tag":"标签","tags":"标签","post":"文章","posts":"文章","tagcloud":"标签云","comment":"评论","comments":"评论","top":"置顶","sticky":"置顶","go-back-home":"回到首页","masonry_loading":"照片加载中...","image_viewer":"图片查看器","close":"关闭","exif":{"title":"EXIF","cards":{"camera":"相机","lens":"镜头","exposure":"曝光","other":"其他"},"fields":{"make":"品牌","model":"机型","date_taken":"拍摄时间","lens_model":"镜头","focal_length":"焦距","focus_mode":"对焦模式","shutter":"快门","aperture":"光圈","iso":"感光度","exposure_program":"曝光程序","exposure_compensation":"曝光补偿","metering_mode":"测光模式","flash":"闪光灯","white_balance":"白平衡","latitude":"纬度","longitude":"经度","altitude":"海拔"},"status":{"loading":"加载中...","no_exif":"无 EXIF 信息","library_missing":"EXIF 库未加载","image_source_missing":"图片地址不可用","unavailable":"EXIF 不可用（可能被 CORS 阻止或缺少元数据）","flag_unavailable":"EXIF 不可用"}},"home":"首页","archive":"归档","archives":"归档","about":"关于","links":"链接","link":"链接","friends":"友情链接","friend":"友情链接","timeline":"时间轴","shuoshuo":"说说","bookmarks":"书签","site_uv":"访问人数","site_pv":"总访问量","read_more":"阅读全文","wordcount":"字","min2read":"分钟","changelog":"更新日志","status":"状态","runtime":"博客已运行","days":"天","hours":"小时","minutes":"分钟","seconds":"秒","optimized_by":"并由 Evan 进行优化","rights":"版权所有","site_posts":"共撰写了 %s 篇文章","site_wordcount":"共 %s 字","copyright":{"title":"标题","author":"作者","link":"链接","create_time":"创建于","update_time":"更新于","license_title":"版权声明","license_content":"本文章采用 %s 进行许可。","all_rights_reserved":"版权所有 &#169 %s，禁止转载。","public_domain":"本文为公有领域作品，可自由转载、引用。"},"ago":{"second":"%s 秒前","minute":"%s 分钟前","hour":"%s 小时前","day":"%s 天前","week":"%s 周前","month":"%s 个月前","year":"%s 年前"},"create_time":"创建","update_time":"更新","expired":"这篇文章最后更新于 %s 天前，内容可能已经过时。"};
     window.data = {"masonry":false};
@@ -316,37 +320,32 @@
 
                             <li class="navbar-item">
                                 <!-- Menu -->
-                                <a class="has-dropdown"
-                                   href="#"
-                                        onClick=&#34;return false;&#34;>
-                                    <i class="fa-solid fa-book fa-fw"></i>
-                                    面试
-                                    <i class="fa-solid fa-chevron-down fa-fw"></i>
+                                <a class=""
+                                   href="/links/"
+                                        >
+                                    <i class="fa-regular fa-link fa-fw"></i>
+                                    友链
+                                    
                                 </a>
 
                                 <!-- Submenu -->
                                 
-                                    <ul class="sub-menu">
-                                        
-                                            <li>
-                                                <a target="_blank" rel="noopener" href="https://xiaolincoding.com/">
-                                                    小林CODING
-                                                </a>
-                                            </li>
-                                        
-                                            <li>
-                                                <a target="_blank" rel="noopener" href="https://javabetter.cn/">
-                                                    沉默王二
-                                                </a>
-                                            </li>
-                                        
-                                            <li>
-                                                <a target="_blank" rel="noopener" href="https://codetop.cc/">
-                                                    算法
-                                                </a>
-                                            </li>
-                                        
-                                    </ul>
+                            </li>
+                    
+                        
+                            
+
+                            <li class="navbar-item">
+                                <!-- Menu -->
+                                <a class=""
+                                   href="/about/"
+                                        >
+                                    <i class="fa-regular fa-user fa-fw"></i>
+                                    关于
+                                    
+                                </a>
+
+                                <!-- Submenu -->
                                 
                             </li>
                     
@@ -477,39 +476,40 @@
                 
                     
 
-                    <li class="drawer-navbar-item-sub text-base my-1.5 flex flex-col w-full">
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
                         
-                        <div class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary cursor-pointer text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
-                             navbar-data-toggle="submenu-面试"
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/links/"
                         >
                             <span>
-                                面试
+                                友链
                             </span>
                             
-                                <i class="fa-solid fa-chevron-right fa-sm fa-fw transition-all"></i>
+                                <i class="fa-regular fa-link fa-sm fa-fw"></i>
                             
-                        </div>
+                        </a>
                         
 
                         
-                            <div class="flex-col items-start px-2 py-2 hidden" data-target="submenu-面试">
-                                
-                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
-                                        <a class=" text-third-text-color text-xl"
-                                           target="_blank" rel="noopener" href="https://xiaolincoding.com/">小林CODING</a>
-                                    </div>
-                                
-                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
-                                        <a class=" text-third-text-color text-xl"
-                                           target="_blank" rel="noopener" href="https://javabetter.cn/">沉默王二</a>
-                                    </div>
-                                
-                                    <div class="drawer-navbar-item text-base flex flex-col justify-center items-start hover:underline active:underline hover:underline-offset-1 rounded-3xl">
-                                        <a class=" text-third-text-color text-xl"
-                                           target="_blank" rel="noopener" href="https://codetop.cc/">算法</a>
-                                    </div>
-                                
-                            </div>
+                    </li>
+            
+                
+                    
+
+                    <li class="drawer-navbar-item text-base my-1.5 flex flex-col w-full">
+                        
+                        <a class="py-1.5 px-2 flex flex-row items-center justify-between gap-1 hover:!text-primary active:!text-primary text-2xl font-semibold group border-b border-border-color hover:border-primary w-full "
+                           href="/about/"
+                        >
+                            <span>
+                                关于
+                            </span>
+                            
+                                <i class="fa-regular fa-user fa-sm fa-fw"></i>
+                            
+                        </a>
+                        
+
                         
                     </li>
             
@@ -521,16 +521,18 @@
                     
                     
                     
+                    
+                    
             
         </ul>
 
         <div class="statistics flex justify-around my-2.5">
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/tags">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">3</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">30</div>
         <div class="label text-third-text-color text-sm">标签</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/categories">
-        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">3</div>
+        <div class="number text-2xl sm:text-xl text-second-text-color font-semibold">6</div>
         <div class="label text-third-text-color text-sm">分类</div>
     </a>
     <a class="item tag-count-item flex flex-col justify-center items-center w-20" href="/archives">
@@ -557,7 +559,7 @@
 		<div class="article-title relative w-full">
 			
 			<div class="w-full flex items-center pt-6 justify-start">
-				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">手写Spring框架Day3</h1>
+				<h1 class="article-title-regular text-second-text-color tracking-tight text-4xl md:text-6xl font-semibold px-2 sm:px-6 md:px-8 py-3">手写 Spring 框架（Day 3）：Bean 生命周期细节、事务失效与 @Configuration 原理</h1>
 			</div>
 			
 		</div>
@@ -585,8 +587,8 @@
     
         <span class="article-date article-meta-item">
             <i class="fa-regular fa-wrench"></i>&nbsp;
-            <span class="desktop">2026-12-17 01:30:49</span>
-            <span class="mobile">2026-12-17 01:30:49</span>
+            <span class="desktop">2026-12-17 02:10:21</span>
+            <span class="mobile">2026-12-17 02:10:21</span>
             <span class="hover-info">更新</span>
         </span>
     
@@ -600,7 +602,17 @@
                     
                         
                         <li>
-                            <a href="/categories/Spring/">Spring</a>&nbsp;
+                            <a href="/categories/Java-%E5%90%8E%E7%AB%AF/">Java 后端</a>&nbsp;
+                        </li>
+                    
+                    
+                
+                    
+                        
+                            <li>></li>
+                        
+                        <li>
+                            <a href="/categories/Java-%E5%90%8E%E7%AB%AF/Spring-%E6%BA%90%E7%A0%81/">Spring 源码</a>&nbsp;
                         </li>
                     
                     
@@ -614,7 +626,23 @@
             <ul>
                 
                     <li>
-                        <a href="/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/">底层原理</a>&nbsp;
+                        <a href="/tags/Spring/">Spring</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E6%89%8B%E5%86%99%E6%A1%86%E6%9E%B6/">手写框架</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/Bean%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/">Bean生命周期</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E4%BA%8B%E5%8A%A1%E7%AE%A1%E7%90%86/">事务管理</a>&nbsp;
+                    </li>
+                
+                    <li>
+                        | <a href="/tags/%E5%8A%A8%E6%80%81%E4%BB%A3%E7%90%86/">动态代理</a>&nbsp;
                     </li>
                 
             </ul>
@@ -624,12 +652,12 @@
     
     
         <span class="article-wordcount article-meta-item">
-            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>3k 字</span>
+            <i class="fa-regular fa-typewriter"></i>&nbsp;<span>1.9k 字</span>
         </span>
     
     
         <span class="article-min2read article-meta-item">
-            <i class="fa-regular fa-clock"></i>&nbsp;<span>10 分钟</span>
+            <i class="fa-regular fa-clock"></i>&nbsp;<span>7 分钟</span>
         </span>
     
     
@@ -648,77 +676,75 @@
 
 
 		<div class="article-content markdown-body px-2 sm:px-6 md:px-8 pb-8">
-			<p>第三天就不写了，来细致的了解一些前两天没有写到的一些细节。</p>
-<p>现在我们可以知道，一个Bean创建的生命周期如下：</p>
-<div class="callout callout--titled blue mb-4 rounded-small shadow-redefine-flat bg-(--callout-bg-color) p-3 pl-1 relative flex flex-row gap-2"><div role="none" class="rounded-full self-stretch w-0.5 bg-(--callout-primary-color) shrink-0 opacity-60"></div><div class="flex flex-col gap-2"><div class="callout__title flex items-center gap-2 font-semibold tracking-tight">生命周期</div><div class="callout__content markdown-body flex-1 min-w-0"><p>UserService.class –&gt; 推断构造函数 –&gt; 对象（实例化） –&gt; 依赖注入 –&gt; 初始化前 –&gt; 初始化 –&gt; 初始化后（AOP） –&gt; 代理对象 –&gt; 放入Map单例池 –&gt; Bean对象</p></div></div></div>
-<p>有一些部分我们在简单手写模拟的时候没有仔细的进行探究，比如：</p>
-<h3 id="推断构造函数"><a href="#推断构造函数" class="headerlink" title="推断构造函数"></a>推断构造函数</h3><p>使用过Spring，我们都知道，依赖注入不仅可以通过@Autowired等注解声明，还有构造函数注入。实际上，Spring更为推荐构造函数注入方式，我们经常看见@Autowired注解上会有淡淡的黄线提示推荐使用构造函数注入。<br>那一个类里面的构造函数可能很多，Spring又是怎么知道该使用哪个构造函数呢？<br><strong>首先，在只有一个构造函数的前提下，肯定就直接使用那个构造函数。</strong><br>其次，如果构造函数<strong>超出一个</strong>，就要开始条件判断：</p>
-<h4 id="是否有-Autowired注解声明的构造函数"><a href="#是否有-Autowired注解声明的构造函数" class="headerlink" title="是否有@Autowired注解声明的构造函数"></a>是否有@Autowired注解声明的构造函数</h4><p>如果有，还要判断有几个构造函数被加上了@Autowired。<br><strong>如果只有一个，就用那个。超出一个，报错，因为Spring不知道要用哪个。</strong><br>如果没有，进入下一个判断。</p>
-<h4 id="是否有无参构造函数"><a href="#是否有无参构造函数" class="headerlink" title="是否有无参构造函数"></a>是否有无参构造函数</h4><p><strong>如果有，直接调用无参构造。</strong><br><strong>如果没有，也报错，因为Spring仍然不知道要用哪个构造函数。</strong><br>依据这样的规则，这样Spring就可以得到想要的唯一构造函数，然后调用。</p>
-<h3 id="找到构造函数bean"><a href="#找到构造函数bean" class="headerlink" title="找到构造函数bean"></a>找到构造函数bean</h3><p>知道了要用哪个构造函数，那怎么去找到合适的bean注入到这个构造函数呢？</p>
-<p>首先有个概念需要理解：单例bean中的<strong>单例</strong>不是对于这个类来说的，而是对于这个bean<strong>名字</strong>来说的。即，即使类型一样，也可以存在多个bean；但是一个bean名字只有一个bean对象。</p>
-<p>我们可以通过一个代码来理解一下：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Component</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">UserService</span>&#123;</span><br><span class="line"></span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="comment">//APPConfig</span></span><br><span class="line"><span class="meta">@bean</span></span><br><span class="line"><span class="keyword">public</span> UserService <span class="title function_">userService1</span><span class="params">()</span>&#123;</span><br><span class="line">    <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">UserService</span>;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="meta">@bean</span></span><br><span class="line"><span class="keyword">public</span> UserService <span class="title function_">userService2</span><span class="params">()</span>&#123;</span><br><span class="line">    <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">UserService</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>好了，这下类型居然有了三个bean，只是bean的名字不一样而已。</p>
-<p>那是不是根据bean名字去找就行了？</p>
-<p>看看这个例子：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="title function_">UserService</span><span class="params">(OrderService service)</span>&#123;</span><br><span class="line">    <span class="built_in">this</span>.OrderService = service;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>这里的bean名字，不是固定的。程序员完全可以乱命名，这样就会拿到一个一个乱七八糟的bean，根本注入不进去。</p>
-<p>所以，这里想要找到构造函数里面的bean，既不能只根据类型，也不能只根据bean名字。应该<strong>先根据类型找到所有bean，再根据bean名字确定具体bean实例。</strong></p>
-<div class="callout callout--titled blue mb-4 rounded-small shadow-redefine-flat bg-(--callout-bg-color) p-3 pl-1 relative flex flex-row gap-2"><div role="none" class="rounded-full self-stretch w-0.5 bg-(--callout-primary-color) shrink-0 opacity-60"></div><div class="flex flex-col gap-2"><div class="callout__title flex items-center gap-2 font-semibold tracking-tight">注意</div><div class="callout__content markdown-body flex-1 min-w-0"><p>如果类型只有一个bean实例，那就直接用就好了。</p></div></div></div>
-<p>如果这样的方法无法确定，就只能报错了，说明程序员根本不想让Spring找到这个bean……</p>
-<p>那现在就有个疑问了，那这不是执行了DI依赖注入吗？那不是破坏了原本的生命周期顺序了吗？</p>
-<p>其实不是的，这里只是因为要实例化不得已必须将需要的依赖注入，其他暂时没有使用的依赖，即使标注了@Autowired，也是不会注入的，会等到后续的DI注入环节完成注入。</p>
-<p>现在我们可以分析一下为什么Spring强烈推荐构造函数注入了。</p>
-<p>1、在实例化完成后，这个bean就已经是一个完整可用的bean了。</p>
-<p>2、构造函数注入天然支持final字段。</p>
-<p>3、避免NullPointerException，构造函数注入的依赖缺失会在应用启动时立即报错，而不是等到运行时才抛出NullPointerException。</p>
-<p>一点小八股：你知道@Autowired和@Resource查找bean的顺序是怎么样的吗？</p>
-<h3 id="PostConstruct"><a href="#PostConstruct" class="headerlink" title="@PostConstruct"></a>@PostConstruct</h3><p>这个注解修饰的方法执行是在DI注入，Aware回调后，初始化的时候，也就是有一个bean的后置处理器进行执行。</p>
-<p>Spring会查找这个类class对象的每一个方法上面是否有@PostConstruct这个注解，如果有，直接invoke即可。</p>
-<h3 id="AOP"><a href="#AOP" class="headerlink" title="AOP"></a>AOP</h3><p>讲到这里，我们应该都知道AOP是在什么时候创建出来的吧，即初始化之后通过后置处理器弄出一个代理对象，加入单例池里面。那我们可以考虑一个情况：</p>
-<p>如果一个bean被代理了，里面的所有注入的bean还会有值吗？</p>
-<p>我们第一直觉肯定是有的吧，不然怎么使用依赖的bean方法。但是实际上，在代理对象产生后，所有bean都变成了null。根据bean的生命周期我们可以看出来，在AOP动态代理创建了之后，不会再有一个DI环节，所有依赖的bean都是null。</p>
-<p>那不是出问题了吗？那我们调用这个被代理的bean去打印一下里面依赖的bean，真的会是null吗？</p>
-<p>实际上又是有值的。那不是矛盾了么？到底是有还是没有？</p>
-<p>还真没有。那为什么打印的时候又有值？</p>
-<p>我们以CGLIB代理为例。我们知道它可以通过<strong>继承</strong>的方式去为我们生成非接口的动态代理。假如父类UserService里面有一个test方法，打印了依赖的bean OrderService，，这个代理对象就会这样：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> class 某某Proxy <span class="keyword">extends</span> <span class="title class_">UserService</span>&#123;</span><br><span class="line">    </span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">test</span><span class="params">()</span>&#123;</span><br><span class="line">        执行我们定义的切面逻辑……</span><br><span class="line">        调用原生的test方法……</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>看到调用原生的test方法，我们第一反应就是super.test()。但问题是，你依然没有对这个OrderService去进行依赖注入，调用父类的test方法仍然是null。所以肯定要调用有注入对象的对象方法。</p>
-<p>哪里有注入好的对象？从始至终就只有一个吧，那就是Spring在AOP创建前的那个对象。那代理对象又是怎么调用的呢？</p>
-<p>保存这个对象就好了。代理对象里面有一个字段target，表明被代理的对象是哪个，也就是 Private UserService target。</p>
-<p>这下我们就知道了：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> class 某某Proxy <span class="keyword">extends</span> <span class="title class_">UserService</span>&#123;</span><br><span class="line">    </span><br><span class="line">    Private UserService target;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">test</span><span class="params">()</span>&#123;</span><br><span class="line">        执行我们定义的切面逻辑……</span><br><span class="line">        target.test();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>这样就可以正常工作了。</p>
-<h3 id="Spring事务"><a href="#Spring事务" class="headerlink" title="Spring事务"></a>Spring事务</h3><p>事务其实也是一个代理对象。Spring会为开启了事务的类生成代理，然后执行类似于AOP的逻辑，在执行的前后插入事务控制逻辑。</p>
-<p>那怎么控制整体的事务呢？Spring让一个方法下的所有数据库操作都处于一个事务中，并用try-catch去判断是否要回滚。</p>
-<p>为了让一个方法下的所有操作都处于一个事务，肯定要把事务自动提交关闭，但是如果是JDBC原生连接，这个是默认开启的。所以Spring统一管理了一个jdbcTemplate bean，并且连接在创建的时候把自动提交关闭了。</p>
-<div class="callout callout--titled blue mb-4 rounded-small shadow-redefine-flat bg-(--callout-bg-color) p-3 pl-1 relative flex flex-row gap-2"><div role="none" class="rounded-full self-stretch w-0.5 bg-(--callout-primary-color) shrink-0 opacity-60"></div><div class="flex flex-col gap-2"><div class="callout__title flex items-center gap-2 font-semibold tracking-tight">注意</div><div class="callout__content markdown-body flex-1 min-w-0"><p>如果你自己建立了一个jdbc连接，即使加上@Transactional，事务仍然失效。</p></div></div></div>
-<p>事务执行流程：</p>
-<div class="code-container" data-rel="Plaintext"><figure class="iseeu highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">开启事务 --&gt; 事务管理器新建一个数据库连接connection，并关闭自动提交 --&gt; 业务SQL（jdbc bean需要拿到数据库连接） --&gt; 判断是否提交/回滚 </span><br></pre></td></tr></table></figure></div>
+			<p>前两天我们已经手写跑通了简易 Spring 的主干流程。这一篇暂时不堆新代码，而是把前两天一带而过的几个核心底层细节彻底拆解清楚。</p>
+<p>先回顾一下一个完整 Bean 的创建生命周期：</p>
+<div class="callout callout--titled info mb-4 rounded-small shadow-redefine-flat bg-(--callout-bg-color) p-3 pl-1 relative flex flex-row gap-2"><div role="none" class="rounded-full self-stretch w-0.5 bg-(--callout-primary-color) shrink-0 opacity-60"></div><div class="flex flex-col gap-2"><div class="callout__title flex items-center gap-2 font-semibold tracking-tight">Bean</div><div class="callout__content markdown-body flex-1 min-w-0"><p><code>UserService.class</code> → 推断构造方法 → 实例化（普通对象）→ 依赖注入（DI）→ <code>Aware</code> 回调 → 初始化前（<code>@PostConstruct</code>）→ 初始化（<code>InitializingBean</code>）→ 初始化后（AOP 动态代理）→ 放入单例池 → 完整 Bean</p></div></div></div>
 
-<h3 id="为什么内部调用导致事务传播失效？"><a href="#为什么内部调用导致事务传播失效？" class="headerlink" title="为什么内部调用导致事务传播失效？"></a>为什么内部调用导致事务传播失效？</h3><p>这个时候我们就可以来讨论一下为什么内部调用会导致SPring事务失效了。</p>
-<p>我们可以看一下这个：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Transactional</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">a</span><span class="params">()</span>&#123;</span><br><span class="line">    业务SQL；</span><br><span class="line">    b();</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="meta">@Transactional(propagation = Propagation.NEVER)</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">b</span><span class="params">()</span>&#123;</span><br><span class="line">    业务SQL；</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>我们配置了b这个方法当外部有事务存在时候，就抛异常。但是这个代码运行起来真的会抛异常吗？</p>
-<p>当然不会。因为已经Spring事务在b已经失效了。@Transactional(propagation &#x3D; Propagation.NEVER)相当于没有写。</p>
-<p>为什么呢？我们想想上面的AOP原理：当执行业务方法的时候，我们调用的是target里面的原生方法。那么在原生方法里面，调用b方法可以看作：</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">this</span>.b();</span><br></pre></td></tr></table></figure></div>
-<p>this是什么？是没有被代理的对象target吧？那对于必须要代理增强的事务来说，这个b没有被代理处理，自然b的事务就没有用了，也就相当于白写。</p>
-<p>那怎么破局？自然就是要让代理去执行吧。我们不能让this去做，那我们就去得到一个proxy。从单例池里面直接注入当前target的代理对象，用这个注入的代理对象再去调用b就行了，实际上就是套娃。</p>
-<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">userService</span>&#123;</span><br><span class="line">    <span class="meta">@Autowired</span></span><br><span class="line">    <span class="keyword">private</span> UserService userService; </span><br><span class="line"></span><br><span class="line">    <span class="meta">@Transactional</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">a</span><span class="params">()</span>&#123;</span><br><span class="line">        业务SQL；</span><br><span class="line">        userService.b();</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Transactional(propagation = Propagation.NEVER)</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">b</span><span class="params">()</span>&#123;</span><br><span class="line">        业务SQL；</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
-<p>这样就可以在代理的target里面再套一个代理，就能使用了，这个时候运行就会抛出异常。</p>
-<h3 id="Configuration是怎么影响Spring事务的？"><a href="#Configuration是怎么影响Spring事务的？" class="headerlink" title="@Configuration是怎么影响Spring事务的？"></a>@Configuration是怎么影响Spring事务的？</h3><p>在讲这个注解之前，回到最初的Spring事务准备流程。在正常使用事务功能前，是需要进行配置的。我们需要用bean声明连接，jdbc，数据源。其中，<strong>jdbc声明需要调用一次声明datasource bean的方法，连接声明也需要调用一次声明datasource bean的方法。</strong></p>
-<p>配置好了之后，如果在配置类APPconfig里面，不加上@Configuration，我们试着去执行一下事务的方法，发现事务直接就不能用了，而且不是像上面一样传播的时候才失效，而是从一开始就直接坏了。</p>
-<p>为什么呢？在分析原理之前，我们要先知道一下Spring是通过什么去管理连接的。因为jdbc这个类对于每一个数据都是一样的，不一样的是不同数据的connection，jdbc只要拿到提前设置好的connection，就可以对每一个不同的数据库进行操作。</p>
-<p>又由于在处理一个方法的时候肯定是单线程执行的，所以这里Spring存储管理用的是<strong>ThreadLocal</strong>，里面的类型为Map&lt;DataSource, Connection&gt;。这样jdbc在每一条线程执行的时候，根据需要拿到不同数据库的连接了。</p>
-<p>那现在回到最初的bean声明环节。我们发现jdbc bean声明要调用一次DataSource bean声明方法，Connection bean声明也要调用一次DataSource bean声明方法。这样就会导致一个很大的问题：DataSource return了两个new的对象。换句话说，jdbc得到的DataSource对象和Connection得到的DataSource对象不一样，这个时候，当jdbc从ThreadLocal里面拿Connection，就会拿不到，那没办法了，Spring只得重新建立一个jdbc和connection去执行sql，<strong>但是此时，自动提交就是开启了的</strong>。事务当然也就失效了。</p>
-<p>要解决这个方法，加上@Configuration就行了。根据这个原理分析，我们很容易推断出@Configuration的解决方案是什么，也就是把jdbc和connection里面的DataSource进行一个统一，那他是怎么做的呢？</p>
-<p>同样基于<strong>动态代理</strong>。动态代理继承类，并重写声明连接，jdbc，数据源的bean方法。<strong>注意这里的重写方法里面调用的是super，而不是target</strong>。</p>
-<p>声明连接，jdbc没什么好做手脚的，问题主要出在数据源的bean声明。为了不让数据源bean声明两次，动态代理会在调用数据源的bean声明方法时候，<strong>先去单例池里面找有没有需要的DataSource的bean</strong>。如果有，就直接返回单例池里面的，<strong>只有没有才会进行创建</strong>。</p>
-<p>所以，@Configuration依照动态代理的方式，解决了这个问题。</p>
-<p>循环依赖问题见单独文章：<a href="https://www.swissroll.homes/2025/10/04/%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96%E2%80%94%E2%80%94%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E4%B8%89%E7%BA%A7%E7%BC%93%E5%AD%98%EF%BC%9F/">循环依赖 —— 为什么是三级缓存？</a></p>
-<p>第三天的学习到这里也就结束了。</p>
+<h2 id="一、推断构造方法与构造参数查找"><a href="#一、推断构造方法与构造参数查找" class="headerlink" title="一、推断构造方法与构造参数查找"></a>一、推断构造方法与构造参数查找</h2><h3 id="1-Spring-如何选择构造方法？"><a href="#1-Spring-如何选择构造方法？" class="headerlink" title="1. Spring 如何选择构造方法？"></a>1. Spring 如何选择构造方法？</h3><p>Spring 官方更推荐使用<strong>构造方法注入</strong>（这也是为什么 IDE 常常在字段 <code>@Autowired</code> 上给出波浪线提示）。当一个类中存在多个构造方法时，Spring 会按以下规则推断唯一可用的构造器：</p>
+<ol>
+<li><strong>仅有一个构造方法</strong>：无论是否有参、是否标注 <code>@Autowired</code>，直接使用该构造方法。</li>
+<li><strong>存在多个构造方法</strong>：<ul>
+<li>先检查是否标注了 <code>@Autowired</code>：若恰好有一个构造方法标注了 <code>@Autowired</code>，则使用它；若有多个且均为 <code>required = true</code>，直接报错。</li>
+<li>若没有任何构造方法标注 <code>@Autowired</code>：检查是否存在无参构造方法。有则调用无参构造；没有则报错，因为容器无法确定该用哪一个。</li>
+</ul>
+</li>
+</ol>
+<h3 id="2-如何确定要注入的构造参数-Bean？"><a href="#2-如何确定要注入的构造参数-Bean？" class="headerlink" title="2. 如何确定要注入的构造参数 Bean？"></a>2. 如何确定要注入的构造参数 Bean？</h3><p>先明确一个容易忽略的前提：Spring 中的“单例”，指的是<strong>同一个 <code>beanName</code> 对应唯一对象</strong>，而不是同一个类型只能有一个 Bean。例如下面代码会在容器中注册出三个 <code>UserService</code> 类型的单例 Bean：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Component</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">UserService</span> &#123;</span><br><span class="line">&#125;</span><br><span class="line"></span><br><span class="line"><span class="meta">@Configuration</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">AppConfig</span> &#123;</span><br><span class="line">    <span class="meta">@Bean</span></span><br><span class="line">    <span class="keyword">public</span> UserService <span class="title function_">userService1</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">UserService</span>();</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Bean</span></span><br><span class="line">    <span class="keyword">public</span> UserService <span class="title function_">userService2</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="keyword">return</span> <span class="keyword">new</span> <span class="title class_">UserService</span>();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<p>再看构造注入的场景：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="title function_">UserService</span><span class="params">(OrderService service)</span> &#123;</span><br><span class="line">    <span class="built_in">this</span>.orderService = service;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<p>参数名 <code>service</code> 可以由开发者任意起名，未必与容器中的 <code>beanName</code> 一致。因此 Spring 查找构造参数 Bean 的策略是：<strong>先按类型（<code>byType</code>）筛选候选 Bean；若命中唯一一个直接注入；若命中多个，再按参数名（<code>byName</code>）精确匹配</strong>；若仍无法唯一确定则抛出异常。</p>
+<blockquote>
+<p>疑问：构造注入提前把依赖注入了，是否破坏了生命周期顺序？其实没有——这里只是为了满足实例化所需的必要参数，其余通过字段 <code>@Autowired</code> 声明的依赖依然会在后续的 DI 阶段完成注入。</p>
+</blockquote>
+<h3 id="3-为什么推荐构造方法注入？"><a href="#3-为什么推荐构造方法注入？" class="headerlink" title="3. 为什么推荐构造方法注入？"></a>3. 为什么推荐构造方法注入？</h3><ol>
+<li><strong>对象一经实例化即处于完整可用状态</strong>；</li>
+<li><strong>天然支持 <code>final</code> 不可变字段</strong>，更利于线程安全与代码设计；</li>
+<li><strong>快速失败（Fail-Fast）</strong>：依赖缺失会在容器启动期直接暴露，而不是拖到运行时抛出 <code>NullPointerException</code>。</li>
+</ol>
+<blockquote>
+<p>延伸思考：可以顺手对比一下 <code>@Autowired</code>（默认先 <code>byType</code> 再 <code>byName</code>）与 <code>@Resource</code>（默认先 <code>byName</code> 再 <code>byType</code>）的查找顺序差异。</p>
+</blockquote>
+<hr>
+<h2 id="二、-PostConstruct-的执行时机"><a href="#二、-PostConstruct-的执行时机" class="headerlink" title="二、@PostConstruct 的执行时机"></a>二、<code>@PostConstruct</code> 的执行时机</h2><p><code>@PostConstruct</code> 标注的方法运行在 <strong>依赖注入与 <code>Aware</code> 回调之后、初始化前（<code>postProcessBeforeInitialization</code>）阶段</strong>，底层由 <code>CommonAnnotationBeanPostProcessor</code> 负责扫描类上的 <code>@PostConstruct</code> 方法并通过反射调用执行。</p>
+<hr>
+<h2 id="三、AOP-代理对象中的属性为什么不是-null？"><a href="#三、AOP-代理对象中的属性为什么不是-null？" class="headerlink" title="三、AOP 代理对象中的属性为什么不是 null？"></a>三、AOP 代理对象中的属性为什么不是 <code>null</code>？</h2><p>在 Bean 生命周期中，AOP 代理是在初始化之后才创建的，代理对象本身并不会再走一遍依赖注入流程。也就是说，**代理对象自己继承下来的字段确实全都是 <code>null</code>**。</p>
+<p>那为什么通过代理对象调用业务方法打印依赖字段时，依然能拿到正常的值？</p>
+<p>以 CGLIB 代理（基于继承）为例，如果代理类只是简单调用 <code>super.test()</code>，父类方法访问的仍是代理对象自身未注入的字段，结果必然为 <code>null</code>。真正的实现方式是：**代理对象内部持有一个指向原始完整 Bean 的引用 <code>target</code>**，切面逻辑执行后，转而委托调用 <code>target.test()</code>：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">UserServiceProxy</span> <span class="keyword">extends</span> <span class="title class_">UserService</span> &#123;</span><br><span class="line"></span><br><span class="line">    <span class="keyword">private</span> UserService target;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Override</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">test</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="comment">// 1. 执行切面增强逻辑</span></span><br><span class="line">        <span class="comment">// 2. 委托调用已完成依赖注入的原始对象方法</span></span><br><span class="line">        target.test();</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<hr>
+<h2 id="四、Spring-事务原理与内部调用失效"><a href="#四、Spring-事务原理与内部调用失效" class="headerlink" title="四、Spring 事务原理与内部调用失效"></a>四、Spring 事务原理与内部调用失效</h2><h3 id="1-Transactional-的底层机制"><a href="#1-Transactional-的底层机制" class="headerlink" title="1. @Transactional 的底层机制"></a>1. <code>@Transactional</code> 的底层机制</h3><p>Spring 声明式事务同样基于动态代理实现。方法执行前由事务拦截器开启事务，事务管理器获取数据库连接并<strong>关闭自动提交（<code>autoCommit = false</code>）</strong>；业务 SQL 全部通过该连接执行；最后根据方法是否抛出需回滚异常决定提交（<code>commit</code>）还是回滚（<code>rollback</code>）。</p>
+<div class="code-container" data-rel="Text"><figure class="iseeu highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">开启事务 --&gt; 事务管理器获取 Connection 并关闭自动提交 --&gt; 执行业务 SQL（共享同一连接）--&gt; 提交 / 回滚</span><br></pre></td></tr></table></figure></div>
+
+<div class="callout callout--titled info mb-4 rounded-small shadow-redefine-flat bg-(--callout-bg-color) p-3 pl-1 relative flex flex-row gap-2"><div role="none" class="rounded-full self-stretch w-0.5 bg-(--callout-primary-color) shrink-0 opacity-60"></div><div class="flex flex-col gap-2"><div class="callout__title flex items-center gap-2 font-semibold tracking-tight">注意</div><div class="callout__content markdown-body flex-1 min-w-0"><p>如果你在业务方法里绕过 Spring 事务管理手动新建了一条原生 JDBC 连接，即使方法上标注了 <code>@Transactional</code>，该连接上的操作也不会受 Spring 事务控制。</p></div></div></div>
+
+<h3 id="2-为什么同类内部调用会导致事务失效？"><a href="#2-为什么同类内部调用会导致事务失效？" class="headerlink" title="2. 为什么同类内部调用会导致事务失效？"></a>2. 为什么同类内部调用会导致事务失效？</h3><p>观察下面这段代码：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Service</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">UserService</span> &#123;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Transactional</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">a</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="comment">// 业务 SQL</span></span><br><span class="line">        b();</span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Transactional(propagation = Propagation.NEVER)</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">b</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="comment">// 业务 SQL</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<p>方法 <code>b()</code> 配置了 <code>Propagation.NEVER</code>（存在外层事务就抛异常），但实际调用 <code>a()</code> 时<strong>并不会抛异常</strong>——<code>b()</code> 上的 <code>@Transactional</code> 失效了。</p>
+<p>原因就在于前面的代理 <code>target</code> 机制：执行 <code>a()</code> 时，代理对象把调用委托给了原始对象 <code>target</code>，在 <code>target.a()</code> 内部写 <code>b()</code> 等价于 <code>this.b()</code>。这里的 <code>this</code> 是<strong>未经代理增强的原始对象</strong>，直接调用它彻底绕过了事务代理拦截器。</p>
+<p><strong>常见解决思路</strong>：让调用重新经过代理对象，例如注入当前 Bean 自身的代理引用（或通过 <code>AopContext.currentProxy()</code> 获取当前代理，也可以把 <code>b()</code> 拆分到独立 Service 中）：</p>
+<div class="code-container" data-rel="Java"><figure class="iseeu highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@Service</span></span><br><span class="line"><span class="keyword">public</span> <span class="keyword">class</span> <span class="title class_">UserService</span> &#123;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Autowired</span></span><br><span class="line">    <span class="keyword">private</span> UserService userService; <span class="comment">// 注入代理对象</span></span><br><span class="line"></span><br><span class="line">    <span class="meta">@Transactional</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">a</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="comment">// 业务 SQL</span></span><br><span class="line">        userService.b(); <span class="comment">// 通过代理对象调用，事务传播机制生效</span></span><br><span class="line">    &#125;</span><br><span class="line"></span><br><span class="line">    <span class="meta">@Transactional(propagation = Propagation.NEVER)</span></span><br><span class="line">    <span class="keyword">public</span> <span class="keyword">void</span> <span class="title function_">b</span><span class="params">()</span> &#123;</span><br><span class="line">        <span class="comment">// 业务 SQL</span></span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure></div>
+
+<hr>
+<h2 id="五、-Configuration-如何影响-Spring-事务？"><a href="#五、-Configuration-如何影响-Spring-事务？" class="headerlink" title="五、@Configuration 如何影响 Spring 事务？"></a>五、<code>@Configuration</code> 如何影响 Spring 事务？</h2><p>在使用 JavaConfig 配置数据源、事务管理器（<code>DataSourceTransactionManager</code>）和 <code>JdbcTemplate</code> 时，往往会写出类似下面的配置：</p>
+<ul>
+<li><code>transactionManager()</code> 内部调用一次 <code>dataSource()</code>；</li>
+<li><code>jdbcTemplate()</code> 内部也调用一次 <code>dataSource()</code>。</li>
+</ul>
+<p>如果配置类 <code>AppConfig</code> **忘记加 <code>@Configuration</code>**，事务会直接失效！</p>
+<p>原因在于 Spring 管理线程绑定连接的方式：在事务执行线程中，Spring 使用 <code>ThreadLocal&lt;Map&lt;DataSource, Connection&gt;&gt;</code> 以 <code>DataSource</code> 对象为 Key 存放关闭了自动提交的 <code>Connection</code>。</p>
+<ul>
+<li><strong>未加 <code>@Configuration</code>（Lite 模式）</strong>：<code>dataSource()</code> 只是一个普通 Java 方法，被调用两次就会 <code>new</code> 出两个不同的 <code>DataSource</code> 实例。事务管理器用 <code>ds1</code> 开启事务并把连接存入 <code>ThreadLocal</code>，而 <code>JdbcTemplate</code> 用 <code>ds2</code> 去 <code>ThreadLocal</code> 里找连接自然找不到，只能重新新建一条默认开启自动提交的连接执行 SQL，事务随之失效。</li>
+<li><strong>加上 <code>@Configuration</code>（Full 模式）</strong>：Spring 会为配置类生成 <strong>CGLIB 动态代理</strong>，拦截所有 <code>@Bean</code> 方法。当 <code>jdbcTemplate()</code> 和 <code>transactionManager()</code> 再次调用 <code>dataSource()</code> 时，代理类不会直接执行 <code>new</code>，而是<strong>先去单例池查找是否已有 <code>dataSource</code> Bean</strong>——已有则直接复用，不存在才调用 <code>super.dataSource()</code> 创建。由此保证了事务管理器与 <code>JdbcTemplate</code> 持有的是同一个 <code>DataSource</code> 实例。</li>
+</ul>
+<blockquote>
+<p>关于生命周期中另一个高频难点——循环依赖，详见单独文章：<a href="https://www.swissroll.homes/2025/10/04/%E5%BE%AA%E7%8E%AF%E4%BE%9D%E8%B5%96%E2%80%94%E2%80%94%E4%B8%BA%E4%BB%80%E4%B9%88%E6%98%AF%E4%B8%89%E7%BA%A7%E7%BC%93%E5%AD%98%EF%BC%9F/">Spring 循环依赖：为什么需要三级缓存？</a></p>
+</blockquote>
+<p>到这里，第三天关于生命周期、代理与事务原理的底层细节就梳理完毕了。</p>
 
 		</div>
 
@@ -726,14 +752,14 @@
 		<div class="post-copyright-info w-full my-8 px-2 sm:px-6 md:px-8">
 			<div class="article-copyright-info-container">
     <ul>
-        <li><strong>标题:</strong> 手写Spring框架Day3</li>
+        <li><strong>标题:</strong> 手写 Spring 框架（Day 3）：Bean 生命周期细节、事务失效与 @Configuration 原理</li>
         <li><strong>作者:</strong> ylnxwlp</li>
         <li><strong>创建于
                 :</strong> 2025-10-03 12:44:57</li>
         
             <li>
                 <strong>更新于
-                    :</strong> 2026-12-17 01:30:49
+                    :</strong> 2026-12-17 02:10:21
             </li>
         
         <li>
@@ -759,7 +785,23 @@
 		<ul class="post-tags-box text-lg mt-1.5 flex-wrap justify-center flex md:hidden">
 			
 			<li class="tag-item mx-0.5">
-				<a href="/tags/%E5%BA%95%E5%B1%82%E5%8E%9F%E7%90%86/">#底层原理</a>&nbsp;
+				<a href="/tags/Spring/">#Spring</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E6%89%8B%E5%86%99%E6%A1%86%E6%9E%B6/">#手写框架</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/Bean%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F/">#Bean生命周期</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E4%BA%8B%E5%8A%A1%E7%AE%A1%E7%90%86/">#事务管理</a>&nbsp;
+			</li>
+			
+			<li class="tag-item mx-0.5">
+				<a href="/tags/%E5%8A%A8%E6%80%81%E4%BB%A3%E7%90%86/">#动态代理</a>&nbsp;
 			</li>
 			
 		</ul>
@@ -776,7 +818,7 @@
 						<i class="fa-solid fa-chevron-left"></i>
 					</span>
 					<span class="title flex justify-center items-center">
-						<span class="post-nav-title-item truncate max-w-48">循环依赖——为什么是三级缓存？</span>
+						<span class="post-nav-title-item truncate max-w-48">Spring 循环依赖：为什么需要三级缓存？</span>
 						<span class="post-nav-item">上一篇</span>
 					</span>
 				</a>
@@ -786,7 +828,7 @@
 			<div class="article-next border-border-color shadow-redefine-flat shadow-shadow-color-2 rounded-medium px-4 py-2 hover:shadow-redefine-flat-hover hover:shadow-shadow-color-2">
 				<a class="next" rel="next" href="/2025/10/02/%E6%89%8B%E5%86%99Spring%E6%A1%86%E6%9E%B6Day2/">
 					<span class="title flex justify-center items-center">
-						<span class="post-nav-title-item truncate max-w-48">手写Spring框架Day2</span>
+						<span class="post-nav-title-item truncate max-w-48">手写 Spring 框架（Day 2）：依赖注入、生命周期回调与 AOP 代理</span>
 						<span class="post-nav-item">下一篇</span>
 					</span>
 					<span class="right arrow-icon flex justify-center items-center">
@@ -869,8 +911,8 @@
 		<div class="post-toc-wrap">
 	<div class="post-toc">
 		<div class="toc-title">目录</div>
-		<div class="page-title">手写Spring框架Day3</div>
-		<ol class="nav"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%8E%A8%E6%96%AD%E6%9E%84%E9%80%A0%E5%87%BD%E6%95%B0"><span class="nav-text">推断构造函数</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E6%89%BE%E5%88%B0%E6%9E%84%E9%80%A0%E5%87%BD%E6%95%B0bean"><span class="nav-text">找到构造函数bean</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#PostConstruct"><span class="nav-text">@PostConstruct</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#AOP"><span class="nav-text">AOP</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Spring%E4%BA%8B%E5%8A%A1"><span class="nav-text">Spring事务</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%BA%E4%BB%80%E4%B9%88%E5%86%85%E9%83%A8%E8%B0%83%E7%94%A8%E5%AF%BC%E8%87%B4%E4%BA%8B%E5%8A%A1%E4%BC%A0%E6%92%AD%E5%A4%B1%E6%95%88%EF%BC%9F"><span class="nav-text">为什么内部调用导致事务传播失效？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Configuration%E6%98%AF%E6%80%8E%E4%B9%88%E5%BD%B1%E5%93%8DSpring%E4%BA%8B%E5%8A%A1%E7%9A%84%EF%BC%9F"><span class="nav-text">@Configuration是怎么影响Spring事务的？</span></a></li></ol>
+		<div class="page-title">手写 Spring 框架（Day 3）：Bean 生命周期细节、事务失效与 @Configuration 原理</div>
+		<ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%80%E3%80%81%E6%8E%A8%E6%96%AD%E6%9E%84%E9%80%A0%E6%96%B9%E6%B3%95%E4%B8%8E%E6%9E%84%E9%80%A0%E5%8F%82%E6%95%B0%E6%9F%A5%E6%89%BE"><span class="nav-text">一、推断构造方法与构造参数查找</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-Spring-%E5%A6%82%E4%BD%95%E9%80%89%E6%8B%A9%E6%9E%84%E9%80%A0%E6%96%B9%E6%B3%95%EF%BC%9F"><span class="nav-text">1. Spring 如何选择构造方法？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E5%A6%82%E4%BD%95%E7%A1%AE%E5%AE%9A%E8%A6%81%E6%B3%A8%E5%85%A5%E7%9A%84%E6%9E%84%E9%80%A0%E5%8F%82%E6%95%B0-Bean%EF%BC%9F"><span class="nav-text">2. 如何确定要注入的构造参数 Bean？</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#3-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%8E%A8%E8%8D%90%E6%9E%84%E9%80%A0%E6%96%B9%E6%B3%95%E6%B3%A8%E5%85%A5%EF%BC%9F"><span class="nav-text">3. 为什么推荐构造方法注入？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%8C%E3%80%81-PostConstruct-%E7%9A%84%E6%89%A7%E8%A1%8C%E6%97%B6%E6%9C%BA"><span class="nav-text">二、@PostConstruct 的执行时机</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%B8%89%E3%80%81AOP-%E4%BB%A3%E7%90%86%E5%AF%B9%E8%B1%A1%E4%B8%AD%E7%9A%84%E5%B1%9E%E6%80%A7%E4%B8%BA%E4%BB%80%E4%B9%88%E4%B8%8D%E6%98%AF-null%EF%BC%9F"><span class="nav-text">三、AOP 代理对象中的属性为什么不是 null？</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%9B%9B%E3%80%81Spring-%E4%BA%8B%E5%8A%A1%E5%8E%9F%E7%90%86%E4%B8%8E%E5%86%85%E9%83%A8%E8%B0%83%E7%94%A8%E5%A4%B1%E6%95%88"><span class="nav-text">四、Spring 事务原理与内部调用失效</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#1-Transactional-%E7%9A%84%E5%BA%95%E5%B1%82%E6%9C%BA%E5%88%B6"><span class="nav-text">1. @Transactional 的底层机制</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#2-%E4%B8%BA%E4%BB%80%E4%B9%88%E5%90%8C%E7%B1%BB%E5%86%85%E9%83%A8%E8%B0%83%E7%94%A8%E4%BC%9A%E5%AF%BC%E8%87%B4%E4%BA%8B%E5%8A%A1%E5%A4%B1%E6%95%88%EF%BC%9F"><span class="nav-text">2. 为什么同类内部调用会导致事务失效？</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E4%BA%94%E3%80%81-Configuration-%E5%A6%82%E4%BD%95%E5%BD%B1%E5%93%8D-Spring-%E4%BA%8B%E5%8A%A1%EF%BC%9F"><span class="nav-text">五、@Configuration 如何影响 Spring 事务？</span></a></li></ol>
 
 	</div>
 </div>
@@ -904,7 +946,7 @@
                     </span>
                     
                         <span>
-                            共 22.9k 字
+                            共 18.4k 字
                         </span>
                     
                 </p>
