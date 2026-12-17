@@ -2022,6 +2022,24 @@ html.dark .slip-face { filter: brightness(.9) saturate(.95); }
 .article-nav .article-next:hover { translate: 5px 0; }
 .article-nav :is(.article-prev, .article-next):hover { color: var(--primary-color); border-color: currentColor; box-shadow: none; }
 
+/* 留言簿（giscus）：嵌进来的一个小窗口。窗口里面的配色不在这里，在 css/giscus-day.css 和 giscus-night.css */
+.lake-comments-hint { margin: 2px 0 18px; color: var(--third-text-color); font-size: .92rem; }
+
+.lake-comments { position: relative; min-height: 150px; }
+.lake-comments .giscus-frame { display: block; width: 100%; border: 0; transition: opacity .6s ease; }
+
+.lake-comments:is(:empty, :has(.giscus-frame--loading))::before {
+  content: attr(data-wait);
+  position: absolute;
+  top: 26px;
+  left: 0;
+  right: 0;
+  color: var(--third-text-color);
+  font-size: .95rem;
+  letter-spacing: .14em;
+  text-align: center;
+}
+
 #waline {
   --waline-theme-color: var(--primary-color);
   --waline-active-color: var(--primary-color);

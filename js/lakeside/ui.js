@@ -113,6 +113,32 @@ export function toggleSky(x = window.innerWidth / 2, y = window.innerHeight / 2)
   );
 }
 
+/**
+ * 页面一直开着、钟走过了天亮或天黑的那一刻：天色自己换过去（和手动切换是同一个晕开的过程）。
+ * 刚打开页面时该是什么天色，由 scripts/lakeside.js 注入在 head 最前面的那一小段决定，算法和这里一样。
+ */
+export function followClock() {
+  const sky = { auto: true, dawn: 6, dusk: 18, ...(data.sky || {}) };
+  if (sky.auto === false) return;
+  const check = () => {
+    if (document.hidden) return;
+    const now = new Date();
+    const hour = now.getHours();
+    const day = hour >= sky.dawn && hour < sky.dusk;
+    if (hour < sky.dawn) now.setDate(now.getDate() - 1);
+    const id = (day ? "d" : "n") + now.toDateString();
+    try {
+      if (localStorage.getItem("lakeside-sky") === id) return;
+      localStorage.setItem("lakeside-sky", id);
+    } catch (_) {
+      return;
+    }
+    if (stage.night === day) toggleSky();
+  };
+  setInterval(check, 30000);
+  document.addEventListener("visibilitychange", check);
+}
+
 /* ---- 阅读进度条顶端的那一卷瑞士卷：页面滚多少，它就滚多少 ---- */
 export function rollCake() {
   const bar = document.querySelector(".progress-bar-container .scroll-progress-bar");

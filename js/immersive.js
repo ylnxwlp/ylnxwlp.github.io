@@ -9,13 +9,14 @@
  *   notes    第二种解释
  *   ui       昼夜、风、声、快捷键、点击
  *   glide    鼠标滚轮的惯性
+ *   comments 留言簿（giscus）
  *   ready    正文在了没有、整页在了没有
  *
  * 文案与开关在 source/_data/lakeside.yml，接线在 scripts/lakeside.js。
  */
 import { stage } from "./lakeside/stage.js";
 import { whenBody } from "./lakeside/ready.js";
-import { bindKeys, bindTouches, buildDock, resumeSound, rollCake } from "./lakeside/ui.js";
+import { bindKeys, bindTouches, buildDock, followClock, resumeSound, rollCake } from "./lakeside/ui.js";
 import { hero, isArriving, lost, lowerCurtain, markArrived } from "./lakeside/hero.js";
 import { confirmCopies, isShut, reading, toggleWindow } from "./lakeside/reading.js";
 import { dress, reveal } from "./lakeside/page.js";
@@ -23,6 +24,7 @@ import { passage } from "./lakeside/passage.js";
 import { nextNote } from "./lakeside/notes.js";
 import { sound } from "./lakeside/sound.js";
 import { glide } from "./lakeside/glide.js";
+import { comments } from "./lakeside/comments.js";
 
 let visit = null;
 
@@ -39,6 +41,7 @@ function enterPage() {
   hero(signal);
   lost(signal);
   reading(signal);
+  comments();
 }
 
 // 这个脚本取到就运行，页面可能还没解析完：湖面先在后台准备，正文在了再布置这一页
@@ -56,6 +59,7 @@ confirmCopies();
 buildDock();
 rollCake();
 glide();
+followClock();
 resumeSound();
 whenBody.then(() => {
   markArrived();

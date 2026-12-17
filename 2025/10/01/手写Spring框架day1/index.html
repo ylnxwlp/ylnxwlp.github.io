@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><!-- hexo injector head_begin start --><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><!-- hexo injector head_begin end -->
+<head><!-- hexo injector head_begin start --><link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin><script>(function(){try{var n=new Date(),h=n.getHours(),day=h>=6&&h<18;if(h<6)n.setDate(n.getDate()-1);var id=(day?"d":"n")+n.toDateString();if(localStorage.getItem("lakeside-sky")===id)return;localStorage.setItem("lakeside-sky",id);var k="REDEFINE-THEME-STATUS",s=null;try{s=JSON.parse(localStorage.getItem(k))}catch(e){}s=s||{isExpandPageWidth:false,fontSizeLevel:0,isOpenPageAside:true};s.isDark=!day;localStorage.setItem(k,JSON.stringify(s))}catch(e){}})()</script><!-- hexo injector head_begin end -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="keywords" content="Java, Spring, Elasticsearch, SQL, 后端开发, 技术博客">
@@ -176,7 +176,7 @@
     
     
     
-<!-- hexo injector head_end start --><link rel="modulepreload" href="/js/immersive.js?v=c95dff7e">
+<!-- hexo injector head_end start --><link rel="modulepreload" href="/js/immersive.js?v=6e3e8f92">
 <link rel="modulepreload" href="/js/lakeside/ready.js">
 <link rel="modulepreload" href="/js/lakeside/stage.js">
 <link rel="modulepreload" href="/js/lakeside/scene.js">
@@ -192,14 +192,15 @@
 <link rel="modulepreload" href="/js/lakeside/page.js">
 <link rel="modulepreload" href="/js/lakeside/passage.js">
 <link rel="modulepreload" href="/js/lakeside/glide.js">
-<link rel="stylesheet" href="/css/custom.css?v=bbec8791">
+<link rel="modulepreload" href="/js/lakeside/comments.js">
+<link rel="stylesheet" href="/css/custom.css?v=35702c0f">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/shippori-mincho@5.3.1/600.css" media="print" onload="this.media='all'">
 <script>(function(d){var n=d.documentElement.classList.contains("dark")?"dark":"light",l=d.createElement("link");l.rel="preload";l.as="image";l.href=n=="dark"?"/images/lake-night@2x.webp":"/images/lake-day@2x.webp";d.head.appendChild(l);d.documentElement.classList.add("lake-wait");setTimeout(function(){var c=d.documentElement.classList;if(c.contains("lake-wait")){c.remove("lake-wait");c.add("no-lake")}},6000)})(document)</script>
 <noscript><style>.home-banner-background{display:block!important}</style></noscript><!-- hexo injector head_end end --><meta name="generator" content="Hexo 7.3.0"><link rel="alternate" href="/atom.xml" title="和ミカの秘密学習小屋" type="application/atom+xml">
 </head>
 
 
-<body><!-- hexo injector body_begin start --><div id="lakeside" aria-hidden="true"><canvas id="lake"></canvas></div><script type="module" async src="/js/immersive.js?v=c95dff7e"></script><!-- hexo injector body_begin end -->
+<body><!-- hexo injector body_begin start --><div id="lakeside" aria-hidden="true"><canvas id="lake"></canvas></div><script type="module" async src="/js/immersive.js?v=6e3e8f92"></script><!-- hexo injector body_begin end -->
 	<div class="progress-bar-container">
 	
 	<span class="scroll-progress-bar"></span>
@@ -777,50 +778,20 @@
 
         
             
-    <div id="waline"></div>
-    <script type="module" data-swup-reload-script>
-      import { init } from '/js/libs/waline.js';
 
-      (function() {
-        const startPath = location.pathname;
-        const startTime = Date.now();
-        const retryDelay = 200;
-        const retryLimit = 5000;
 
-        const runWaline = () => {
-          if (location.pathname !== startPath) {
-            return;
-          }
-
-          const container = document.getElementById('waline');
-          if (!container) {
-            if (Date.now() - startTime < retryLimit) {
-              setTimeout(runWaline, retryDelay);
-            }
-            return;
-          }
-
-          if (window.redefineWalineInstance?.destroy) {
-            window.redefineWalineInstance.destroy();
-          }
-
-          container.innerHTML = '';
-          window.redefineWalineInstance = init({
-            el: '#waline',
-            serverURL: 'https://blog-comments-rosy-theta.vercel.app',
-            path: location.pathname,
-            dark: 'body[class~="dark-mode"]',
-            reaction: false,
-            requiredMeta: ['nick', 'mail'],
-            emoji: [],
-                      lang: 'zh-CN',
-          });
-        };
-
-        runWaline();
-      })();
-    </script>
-
+<p class="lake-comments-hint">留言寄存在 GitHub 上，用 GitHub 账号登录之后就能写。</p>
+<div id="lake-comments" class="lake-comments giscus"
+	data-repo="ylnxwlp/ylnxwlp.github.io" data-repo-id="R_kgDOO4vneQ"
+	data-category="Announcements" data-category-id="DIC_kwDOO4vnec4DNt2X"
+	data-term="2025/10/01/手写Spring框架day1" data-lang="zh-CN"
+	data-input-position="top"
+	data-reactions="1"
+	data-loading="lazy"
+	data-skin-day="/css/giscus-day.css?v=c0dfa77d"
+	data-skin-night="/css/giscus-night.css?v=2ab2d73f"
+	data-wait="留言簿还在路上"></div>
+<noscript><p class="lake-comments-hint">留言簿需要打开 JavaScript 才能看到。</p></noscript>
 
 
         
